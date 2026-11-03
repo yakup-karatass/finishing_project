@@ -1,13 +1,46 @@
-﻿# Local Docker CLI/buildx credentials and cache
-.docker-cli/
-
-# Local dependencies and secrets
-node_modules/
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
+.docker-cli/
 
-# Editor and OS metadata
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.npm/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# C/C++ build artifacts
+build/
+dist/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+*.pdb
+
+# Generated logs and test output
+*.log
+data/*-console.log
+data/*-compose.log
+coverage/
+.nyc_output/
+
+# Temporary and editor/OS files
+*.tmp
+*.bak
+*~
 .vscode/
 .idea/
 .DS_Store
