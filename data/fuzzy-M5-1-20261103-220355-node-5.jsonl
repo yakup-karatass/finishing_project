@@ -1,0 +1,6 @@
+{"time":1793732645983,"node":5,"event":{"type":"started","arch":"fuzzy","metrics":"M5","links":[4]}}
+{"time":1793732646493,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793732651494,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793732656494,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793732661494,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793732665992,"node":5,"event":{"type":"summary","arch":"fuzzy","metrics":"M5","node":5,"durationSeconds":20,"controlTx":20363,"controlRx":12850,"dataTx":0,"dataRx":24593,"controlTxPackets":183,"controlRxPackets":94,"dataTxPackets":0,"dataRxPackets":85,"generated":0,"ackReceived":0,"delivered":85,"duplicates":0,"hops":255,"delays":[3,3,2,2,3,2,2,2,2,2,3,2,2,2,2,3,3,3,3,3,3,3,2,3,3,2,2,1,4,3,2,2,2,3,3,3,2,2,2,2,3,2,3,3,3,3,2,2,3,3,2,2,3,3,2,2,4,2,3,2,3,3,2,3,2,3,2,2,2,2,2,2,2,2,3,3,3,2,2,3,3,2,2,3,2],"stateBytesPeak":0,"pending":0,"goodputPayloadBytes":13378,"meanDelayMs":2.4705882352941178,"p95DelayMs":3,"neighborRecords":1,"stateBytes":276,"estimatedUdpWireBytes":67942}}

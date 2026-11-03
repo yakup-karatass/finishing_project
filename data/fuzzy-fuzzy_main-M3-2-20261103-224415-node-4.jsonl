@@ -1,0 +1,6 @@
+{"time":1793735060346,"node":4,"event":{"type":"started","arch":"fuzzy_main","metrics":"M3","links":[2,3,5],"fuzzy":true,"fuzzyEngine":"Mamdani-min-max-centroid-v1"}}
+{"time":1793735060854,"node":4,"event":{"type":"discovery","routes":1}}
+{"time":1793735065854,"node":4,"event":{"type":"discovery","routes":1}}
+{"time":1793735070853,"node":4,"event":{"type":"discovery","routes":1}}
+{"time":1793735075854,"node":4,"event":{"type":"discovery","routes":1}}
+{"time":1793735080354,"node":4,"event":{"type":"summary","arch":"fuzzy_main","metrics":"M3","node":4,"durationSeconds":20,"controlTx":44839,"controlRx":43412,"dataTx":25136,"dataRx":24962,"controlTxPackets":376,"controlRxPackets":361,"dataTxPackets":87,"dataRxPackets":87,"generated":0,"ackReceived":0,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":3,"stateBytes":1171,"estimatedUdpWireBytes":163857,"fuzzyEvalCount":87,"meanSecurityRisk":0.16713644982713077,"meanNetworkSuitability":0.8447038269550745}}

@@ -1,0 +1,2 @@
+{"time":1793737463975,"node":3,"event":{"type":"started","arch":"fuzzy_main","lang":"python","metrics":"M2","fuzzy":"Mamdani-v1"}}
+{"time":1793737464475,"node":3,"event":{"type":"discovery","routes":0}}

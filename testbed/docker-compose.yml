@@ -1,0 +1,60 @@
+services:
+  node1:
+    build: .
+    environment: &common
+      NODE_ID: "1"
+      NODE_COUNT: "5"
+      PORT: "4400"
+      ARCH: "${ARCH:-fuzzy}"
+      METRICS: "${METRICS:-M5}"
+      RATE_PPS: "${RATE_PPS:-5}"
+      RUN_SECONDS: "${RUN_SECONDS:-60}"
+      RUN_ID: "${RUN_ID:-manual}"
+      LINKS: "2,3"
+      X: "0.0"
+      Y: "0.0"
+    networks: [manet]
+    volumes: ["../data:/data"]
+  node2:
+    build: .
+    environment:
+      <<: *common
+      NODE_ID: "2"
+      LINKS: "1,4"
+      X: "1.0"
+      Y: "0.0"
+    networks: [manet]
+    volumes: ["../data:/data"]
+  node3:
+    build: .
+    environment:
+      <<: *common
+      NODE_ID: "3"
+      LINKS: "1,4"
+      X: "1.0"
+      Y: "1.0"
+    networks: [manet]
+    volumes: ["../data:/data"]
+  node4:
+    build: .
+    environment:
+      <<: *common
+      NODE_ID: "4"
+      LINKS: "2,3,5"
+      X: "2.0"
+      Y: "0.5"
+    networks: [manet]
+    volumes: ["../data:/data"]
+  node5:
+    build: .
+    environment:
+      <<: *common
+      NODE_ID: "5"
+      LINKS: "4"
+      X: "3.0"
+      Y: "0.5"
+    networks: [manet]
+    volumes: ["../data:/data"]
+networks:
+  manet:
+    driver: bridge

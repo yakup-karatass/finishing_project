@@ -1,0 +1,3 @@
+{"time":1793732144303,"node":1,"event":{"type":"started","arch":"geo","metrics":"M5","links":[2,3]}}
+{"time":1793732144827,"node":1,"event":{"type":"discovery","routes":0}}
+{"time":1793732149326,"node":1,"event":{"type":"summary","arch":"geo","metrics":"M5","node":1,"durationSeconds":5,"controlTx":5573,"controlRx":7166,"dataTx":3401,"dataRx":0,"controlTxPackets":43,"controlRxPackets":57,"dataTxPackets":12,"dataRxPackets":0,"generated":12,"ackReceived":11,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"pdr":0.9166666666666666,"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":2,"stateBytes":571,"estimatedUdpWireBytes":19276}}

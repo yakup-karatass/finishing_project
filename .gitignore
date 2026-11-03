@@ -1,0 +1,14 @@
+﻿# Local Docker CLI/buildx credentials and cache
+.docker-cli/
+
+# Local dependencies and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

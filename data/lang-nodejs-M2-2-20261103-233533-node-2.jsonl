@@ -1,0 +1,5 @@
+{"time":1793738139938,"node":2,"event":{"type":"started","arch":"fuzzy_main","lang":"nodejs","metrics":"M2","fuzzy":"Mamdani-v1"}}
+{"time":1793738144942,"node":2,"event":{"type":"discovery","routes":0}}
+{"time":1793738149942,"node":2,"event":{"type":"discovery","routes":0}}
+{"time":1793738154941,"node":2,"event":{"type":"discovery","routes":0}}
+{"time":1793738159941,"node":2,"event":{"type":"summary","arch":"fuzzy_main","metrics":"M2","node":2,"durationSeconds":20,"controlTx":8991,"controlRx":8732,"dataTx":1955,"dataRx":2082,"generated":0,"acked":0,"delivered":0,"hops":0,"delays":[],"duplicates":0,"pdr":null,"meanDelayMs":null,"p95DelayMs":null,"fuzzyEvalCount":63,"meanSecurityRisk":0.1985661790669616,"meanNetworkSuitability":0.812158157409864,"neighborDebug":[{"n":1,"prr":1,"out":0.9473684210526315,"reverse":1,"consistency":0.9997566110847564,"consistencySamples":36,"samples":36,"rtt":0},{"n":4,"prr":1,"out":0.9473684210526315,"reverse":1,"consistency":0.9997566110847564,"consistencySamples":36,"samples":36,"rtt":0}],"trustDebug":[[4,{"a":63,"b":2,"obs":63}]],"stateBytes":1061,"rssKb":64900,"cpuSeconds":0.215867}}

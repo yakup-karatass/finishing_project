@@ -1,0 +1,5 @@
+{"time":1793737735992,"node":5,"event":{"type":"started","arch":"fuzzy_main","lang":"nodejs","metrics":"M2","fuzzy":"Mamdani-v1"}}
+{"time":1793737740995,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793737745996,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793737750996,"node":5,"event":{"type":"discovery","routes":0}}
+{"time":1793737755997,"node":5,"event":{"type":"summary","arch":"fuzzy_main","metrics":"M2","node":5,"durationSeconds":20,"controlTx":5977,"controlRx":3451,"dataTx":0,"dataRx":2797,"generated":0,"acked":0,"delivered":85,"hops":255,"delays":[12,3,2,2,1,1,3,1,3,1,1,2,2,2,1,2,1,2,4,2,4,2,4,3,1,2,2,2,2,1,2,4,1,2,2,2,4,1,4,2,2,1,3,1,2,2,5,2,2,3,3,1,2,1,3,2,1,2,2,2,1,2,1,3,1,3,1,1,3,4,3,2,1,2,5,2,3,2,2,3,2,1,1,2,1],"duplicates":0,"pdr":null,"meanDelayMs":2.223529411764706,"p95DelayMs":4,"fuzzyEvalCount":0,"meanSecurityRisk":null,"meanNetworkSuitability":null,"stateBytes":967,"rssKb":56800,"cpuSeconds":0.10609}}

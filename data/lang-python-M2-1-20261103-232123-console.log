@@ -1,0 +1,40 @@
+﻿node1-1  | Traceback (most recent call last):
+node3-1  | Traceback (most recent call last):
+node1-1  |   File "/app/agent.py", line 143, in <module>
+node1-1  |     else:run()
+node1-1  |          ^^^^^
+node2-1  | Traceback (most recent call last):
+node1-1  |   File "/app/agent.py", line 125, in run
+node4-1  | Traceback (most recent call last):
+node1-1  |     q=neighbors.get(n,{"sent":0,"out":1.0});q["sent"]+=1;q["out"]=q["ok"]/max(1,q["sent"]-1);neighbors[n]=q
+node2-1  |   File "/app/agent.py", line 143, in <module>
+node1-1  |                                                                   ~^^^^^^
+node2-1  |     else:run()
+node1-1  | KeyError: 'ok'
+node2-1  |          ^^^^^
+node3-1  |   File "/app/agent.py", line 143, in <module>
+node4-1  |   File "/app/agent.py", line 143, in <module>
+node4-1  |     else:run()
+node2-1  |   File "/app/agent.py", line 125, in run
+node3-1  |     else:run()
+node2-1  |     q=neighbors.get(n,{"sent":0,"out":1.0});q["sent"]+=1;q["out"]=q["ok"]/max(1,q["sent"]-1);neighbors[n]=q
+node2-1  |                                                                   ~^^^^^^
+node2-1  | KeyError: 'ok'
+node3-1  |          ^^^^^
+node3-1  |   File "/app/agent.py", line 125, in run
+node3-1  |     q=neighbors.get(n,{"sent":0,"out":1.0});q["sent"]+=1;q["out"]=q["ok"]/max(1,q["sent"]-1);neighbors[n]=q
+node5-1  | Traceback (most recent call last):
+node3-1  |                                                                   ~^^^^^^
+node3-1  | KeyError: 'ok'
+node5-1  |   File "/app/agent.py", line 143, in <module>
+node4-1  |          ^^^^^
+node5-1  |     else:run()
+node4-1  |   File "/app/agent.py", line 125, in run
+node5-1  |          ^^^^^
+node4-1  |     q=neighbors.get(n,{"sent":0,"out":1.0});q["sent"]+=1;q["out"]=q["ok"]/max(1,q["sent"]-1);neighbors[n]=q
+node4-1  |                                                                   ~^^^^^^
+node4-1  | KeyError: 'ok'
+node5-1  |   File "/app/agent.py", line 125, in run
+node5-1  |     q=neighbors.get(n,{"sent":0,"out":1.0});q["sent"]+=1;q["out"]=q["ok"]/max(1,q["sent"]-1);neighbors[n]=q
+node5-1  |                                                                   ~^^^^^^
+node5-1  | KeyError: 'ok'

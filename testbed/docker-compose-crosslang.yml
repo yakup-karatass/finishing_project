@@ -1,0 +1,54 @@
+services:
+  node1: &node
+    image: "manet-crosslang-${LANGUAGE:-nodejs}:test"
+    build:
+      context: .
+      dockerfile: Dockerfile.crosslang
+      target: "${TARGET:-node-run}"
+    environment: &common
+      NODE_ID: "1"
+      NODE_COUNT: "5"
+      PORT: "4401"
+      RATE_PPS: "5"
+      RUN_SECONDS: "${RUN_SECONDS:-20}"
+      RUN_ID: "${RUN_ID:-manual}"
+      LINKS: "2,3"
+      X: "0.0"
+      Y: "0.0"
+    networks: [manet]
+    volumes: ["../data:/data"]
+  node2:
+    <<: *node
+    environment:
+      <<: *common
+      NODE_ID: "2"
+      LINKS: "1,4"
+      X: "1.0"
+      Y: "0.0"
+  node3:
+    <<: *node
+    environment:
+      <<: *common
+      NODE_ID: "3"
+      LINKS: "1,4"
+      X: "1.0"
+      Y: "1.0"
+  node4:
+    <<: *node
+    environment:
+      <<: *common
+      NODE_ID: "4"
+      LINKS: "2,3,5"
+      X: "2.0"
+      Y: "0.5"
+  node5:
+    <<: *node
+    environment:
+      <<: *common
+      NODE_ID: "5"
+      LINKS: "4"
+      X: "3.0"
+      Y: "0.5"
+networks:
+  manet:
+    driver: bridge

@@ -1,0 +1,51 @@
+﻿node4-1  | Traceback (most recent call last):
+node5-1  | Traceback (most recent call last):
+node1-1  | Traceback (most recent call last):
+node4-1  |   File "/app/agent.py", line 145, in <module>
+node4-1  |     else:run()
+node4-1  |          ^^^^^
+node1-1  |   File "/app/agent.py", line 145, in <module>
+node4-1  |   File "/app/agent.py", line 140, in run
+node1-1  |     else:run()
+node4-1  |     sm={"type":"summary","arch":ARCH,"metrics":"M2","node":ID,"durationSeconds":DURATION,**c,"pdr":c["acked"]/max(1,c["generated"]),"meanDelayMs":sum(ds)/len(ds) if ds else None,"p95DelayMs":ds[min(len(ds)-1,int(len(ds)*.95))] if ds else None,"fuzzyEvalCount":ft["n"],"meanSecurityRisk":ft["risk"]/ft["n"] if ft["n"] else None,"meanNetworkSuitability":ft["suit"]/ft["n"] if ft["n"] else None,"stateBytes":len(json.dumps(state,separators=(",",":"))),"rssKb":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"cpuSeconds":resource.getrusage(resource.RUSAGE_SELF).ru_utime+resource.getrusage(resource.RUSAGE_SELF).ru_stime}
+node4-1  |                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node1-1  |          ^^^^^
+node5-1  |   File "/app/agent.py", line 145, in <module>
+node1-1  |   File "/app/agent.py", line 140, in run
+node5-1  |     else:run()
+node4-1  |   File "/usr/local/lib/python3.12/json/__init__.py", line 238, in dumps
+node1-1  |     sm={"type":"summary","arch":ARCH,"metrics":"M2","node":ID,"durationSeconds":DURATION,**c,"pdr":c["acked"]/max(1,c["generated"]),"meanDelayMs":sum(ds)/len(ds) if ds else None,"p95DelayMs":ds[min(len(ds)-1,int(len(ds)*.95))] if ds else None,"fuzzyEvalCount":ft["n"],"meanSecurityRisk":ft["risk"]/ft["n"] if ft["n"] else None,"meanNetworkSuitability":ft["suit"]/ft["n"] if ft["n"] else None,"stateBytes":len(json.dumps(state,separators=(",",":"))),"rssKb":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"cpuSeconds":resource.getrusage(resource.RUSAGE_SELF).ru_utime+resource.getrusage(resource.RUSAGE_SELF).ru_stime}
+node4-1  |     **kw).encode(obj)
+node5-1  |          ^^^^^
+node4-1  |           ^^^^^^^^^^^
+node5-1  |   File "/app/agent.py", line 140, in run
+node1-1  |                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node1-1  |   File "/usr/local/lib/python3.12/json/__init__.py", line 238, in dumps
+node1-1  |     **kw).encode(obj)
+node5-1  |     sm={"type":"summary","arch":ARCH,"metrics":"M2","node":ID,"durationSeconds":DURATION,**c,"pdr":c["acked"]/max(1,c["generated"]),"meanDelayMs":sum(ds)/len(ds) if ds else None,"p95DelayMs":ds[min(len(ds)-1,int(len(ds)*.95))] if ds else None,"fuzzyEvalCount":ft["n"],"meanSecurityRisk":ft["risk"]/ft["n"] if ft["n"] else None,"meanNetworkSuitability":ft["suit"]/ft["n"] if ft["n"] else None,"stateBytes":len(json.dumps(state,separators=(",",":"))),"rssKb":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"cpuSeconds":resource.getrusage(resource.RUSAGE_SELF).ru_utime+resource.getrusage(resource.RUSAGE_SELF).ru_stime}
+node1-1  |           ^^^^^^^^^^^
+node4-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 200, in encode
+node4-1  |     chunks = self.iterencode(o, _one_shot=True)
+node5-1  |                                                                                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node5-1  |   File "/usr/local/lib/python3.12/json/__init__.py", line 238, in dumps
+node5-1  |     **kw).encode(obj)
+node5-1  |           ^^^^^^^^^^^
+node1-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 200, in encode
+node4-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node5-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 200, in encode
+node4-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 258, in iterencode
+node1-1  |     chunks = self.iterencode(o, _one_shot=True)
+node4-1  |     return _iterencode(o, 0)
+node5-1  |     chunks = self.iterencode(o, _one_shot=True)
+node4-1  |            ^^^^^^^^^^^^^^^^^
+node1-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node4-1  | TypeError: keys must be str, int, float, bool or None, not tuple
+node5-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+node5-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 258, in iterencode
+node5-1  |     return _iterencode(o, 0)
+node5-1  |            ^^^^^^^^^^^^^^^^^
+node5-1  | TypeError: keys must be str, int, float, bool or None, not tuple
+node1-1  |   File "/usr/local/lib/python3.12/json/encoder.py", line 258, in iterencode
+node1-1  |     return _iterencode(o, 0)
+node1-1  |            ^^^^^^^^^^^^^^^^^
+node1-1  | TypeError: keys must be str, int, float, bool or None, not tuple

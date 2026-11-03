@@ -1,0 +1,2 @@
+{"time":1793731893106,"node":1,"event":{"type":"started","arch":"fuzzy","metrics":"M5","links":[2,3]}}
+{"time":1793731898109,"node":1,"event":{"type":"summary","arch":"fuzzy","metrics":"M5","node":1,"durationSeconds":5,"controlTx":5277,"controlRx":4992,"dataTx":0,"dataRx":0,"controlTxPackets":35,"controlRxPackets":35,"dataTxPackets":0,"dataRxPackets":0,"generated":0,"ackReceived":0,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"pdr":0,"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":2,"stateBytes":526,"estimatedUdpWireBytes":12229}}

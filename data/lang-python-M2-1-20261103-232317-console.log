@@ -1,0 +1,32 @@
+﻿node2-1  | Traceback (most recent call last):
+node2-1  |   File "/app/agent.py", line 144, in <module>
+node2-1  |     else:run()
+node2-1  |          ^^^^^
+node2-1  |   File "/app/agent.py", line 138, in run
+node2-1  |     ds=sorted(c["delays"]);state={"neighbors":neighbors,"incoming":incoming,"trust":trust,"routes":routes,"seen":seen}
+node2-1  |                                                                                                    ^^^^^^
+node2-1  | UnboundLocalError: cannot access local variable 'routes' where it is not associated with a value
+node5-1  | Traceback (most recent call last):
+node5-1  |   File "/app/agent.py", line 144, in <module>
+node1-1  | Traceback (most recent call last):
+node1-1  |   File "/app/agent.py", line 144, in <module>
+node5-1  |     else:run()
+node5-1  |          ^^^^^
+node1-1  |     else:run()
+node1-1  |          ^^^^^
+node1-1  |   File "/app/agent.py", line 129, in run
+node3-1  | Traceback (most recent call last):
+node1-1  |     seq+=1;nextdisc=now+5;routes=[];seen={k:v for k,v in seen.items() if v>time.time()};seen.clear()
+node3-1  |   File "/app/agent.py", line 144, in <module>
+node1-1  |                                                          ^^^^
+node3-1  |     else:run()
+node1-1  | UnboundLocalError: cannot access local variable 'seen' where it is not associated with a value
+node3-1  |          ^^^^^
+node3-1  |   File "/app/agent.py", line 129, in run
+node5-1  |   File "/app/agent.py", line 129, in run
+node3-1  |     seq+=1;nextdisc=now+5;routes=[];seen={k:v for k,v in seen.items() if v>time.time()};seen.clear()
+node3-1  |                                                          ^^^^
+node3-1  | UnboundLocalError: cannot access local variable 'seen' where it is not associated with a value
+node5-1  |     seq+=1;nextdisc=now+5;routes=[];seen={k:v for k,v in seen.items() if v>time.time()};seen.clear()
+node5-1  |                                                          ^^^^
+node5-1  | UnboundLocalError: cannot access local variable 'seen' where it is not associated with a value

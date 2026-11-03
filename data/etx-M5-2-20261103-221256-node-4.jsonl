@@ -1,0 +1,6 @@
+{"time":1793733181138,"node":4,"event":{"type":"started","arch":"etx","metrics":"M5","links":[2,3,5]}}
+{"time":1793733181647,"node":4,"event":{"type":"discovery","routes":0}}
+{"time":1793733186647,"node":4,"event":{"type":"discovery","routes":3}}
+{"time":1793733191648,"node":4,"event":{"type":"discovery","routes":3}}
+{"time":1793733196647,"node":4,"event":{"type":"discovery","routes":3}}
+{"time":1793733201146,"node":4,"event":{"type":"summary","arch":"etx","metrics":"M5","node":4,"durationSeconds":20,"controlTx":46595,"controlRx":44876,"dataTx":25415,"dataRx":25239,"controlTxPackets":377,"controlRxPackets":361,"dataTxPackets":88,"dataRxPackets":88,"generated":0,"ackReceived":0,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":3,"stateBytes":860,"estimatedUdpWireBytes":167717}}

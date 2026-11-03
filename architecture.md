@@ -1,0 +1,95 @@
++----------------------------------+
+                    |        MANET AĞ ORTAMI           |
+                    |  Hareketli düğümler, trafik,     |
+                    |  saldırılar, kablosuz kanal      |
+                    +-----------------+----------------+
+                                      |
+                                      v
+                    +----------------------------------+
+                    | 1. YEREL ÖLÇÜM ve KOMŞU TABLOSU  |
+                    |----------------------------------|
+                    | - ETX / ETT                      |
+                    | - PHY Rate / SINR               |
+                    | - Yerel Queue, λ, μ             |
+                    | - Channel Busy Ratio            |
+                    | - QoS bilgileri                 |
+                    | - Komşu raporları (düşük güven) |
+                    +-----------------+----------------+
+                                      |
+                     +----------------+----------------+
+                     |                                 |
+                     v                                 v
+     +----------------------------------+   +----------------------------------+
+     | 2A. GÜVEN ve DOĞRULAMA KATMANI   |   | 2B. TRAFİK TAHMİN KATMANI       |
+     |----------------------------------|   |----------------------------------|
+     | - Watchdog / gözlem              |   | - EWMA (V1 ana aday)            |
+     | - Seçili 2ACK                    |   | - İsteğe bağlı ARIMA/LSTM        |
+     | - Uçtan uca ACK                  |   | - Predicted Load                 |
+     | - Beta Trust                     |   | - Predicted Queue                |
+     | - Report Consistency             |   +-----------------+----------------+
+     | - Evidence Confidence            |                     |
+     +-----------------+----------------+                     |
+                       |                                      |
+                       +----------------+---------------------+
+                                        |
+                                        v
+                    +----------------------------------------------+
+                    | 3. FUZZY DEĞERLENDİRME KATMANI               |
+                    |----------------------------------------------|
+                    | A) Security Fuzzy                            |
+                    |    Girdiler: Trust, Consistency, Confidence, |
+                    |    Link Context                              |
+                    |    Çıktı: Security Risk Score                |
+                    |                                              |
+                    | B) Network Fuzzy                             |
+                    |    Girdiler: ETX, Predicted Queue, CBR,      |
+                    |    Progress                                  |
+                    |    Çıktı: Network Suitability Score          |
+                    +----------------------+-----------------------+
+                                           |
+                                           v
+                    +----------------------------------------------+
+                    | 4. ROTA KEŞFİ / ADAY NEXT-HOP BELİRLEME      |
+                    |----------------------------------------------|
+                    | - AODV-benzeri route discovery               |
+                    | - Hedefe ulaşabilecek komşu adayları         |
+                    | - Döngü önleme / hop limit / action mask     |
+                    +----------------------+-----------------------+
+                                           |
+                                           v
+                    +----------------------------------------------+
+                    | 5. MARL KARAR MOTORU (MAPPO)                 |
+                    |----------------------------------------------|
+                    | Gözlem:                                      |
+                    | - Yerel trafik durumu                        |
+                    | - QoS gereksinimi                            |
+                    | - Komşu bazlı ETX / ETT                      |
+                    | - Security Risk                              |
+                    | - Network Suitability                        |
+                    |                                              |
+                    | Karar:                                       |
+                    | - Next-hop seçimi                            |
+                    | - (V2/V3) trafik payı / kaynak tahsisi       |
+                    +----------------------+-----------------------+
+                                           |
+                                           v
+                    +----------------------------------------------+
+                    | 6. İLETİM ve KAYNAK TAHSİSİ                  |
+                    |----------------------------------------------|
+                    | - Paket gönderimi                            |
+                    | - Next-hop forwarding                        |
+                    | - QoS-aware scheduling                       |
+                    | - Trafik bölüştürme / airtime (ileride)      |
+                    +----------------------+-----------------------+
+                                           |
+                                           v
+                    +----------------------------------------------+
+                    | 7. GERİ BESLEME ve ÖĞRENME                   |
+                    |----------------------------------------------|
+                    | - PDR / Goodput / Delay / Jitter             |
+                    | - Loss / Congestion                          |
+                    | - End-to-end ACK sonuçları                   |
+                    | - Trust güncellemesi                         |
+                    | - MAPPO reward ve policy update              |
+                    +----------------------------------------------+
+

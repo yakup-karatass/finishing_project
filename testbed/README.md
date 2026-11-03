@@ -1,0 +1,47 @@
+﻿# Live Virtual Node Testbed
+
+This testbed runs five isolated Linux containers with real UDP sockets and the Linux network stack. It sends actual beacon, route-discovery, data and acknowledgement datagrams over a Docker bridge. The configured graph limits which node agents exchange or forward messages. It is a virtual-node application-level emulation, not an IEEE 802.11 radio or ns-3 PHY/MAC simulation.
+
+## Prerequisites
+
+- Docker Desktop for Windows with its Linux engine running.
+- Network access on the first run to pull the `node:24-alpine` image.
+- PowerShell 5.1 or later.
+
+## Run the comparison
+
+To run the architecture-aligned fuzzy comparison from the repository root:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\testbed\run-fuzzy-matrix.ps1
+```
+
+The matrix compares three architectures that all use both security and network Mamdani fuzzy inference, using M2–M5 metric bundles and three 20-second repetitions per cell (36 runs). For a short smoke run, specify `-RunSeconds 5 -Repeats 1 -MetricSets M2`.
+
+Raw per-node JSONL and console logs are written to `data/`; no logs are removed by the runner. Each run uses a unique ID. The runner removes only the containers and bridge network it created for that run.
+
+After the matrix finishes, summarize the raw records with:
+
+```powershell
+node .\testbed\summarize.js
+```
+
+This writes `data/summary.csv`, with one row per completed run. Preserve raw JSONL with the CSV so the reported values can be audited.
+
+The earlier non-fuzzy baseline comparison is kept in `data/full_matrix_runs.csv` and `data/architecture_summary.csv`. The fuzzy-enabled matrix writes `data/fuzzy_matrix_runs.csv` (one row per run) and `data/fuzzy_architecture_summary.csv` (one row per architecture/metric combination) after running `node .\testbed\summarize-fuzzy.js`. The architecture report is `reports/fuzzy_uyumlu_mimari_test_raporu.md`.
+
+## Measured fields
+
+- Control and data application bytes and datagram counts, counted from actual UDP sends and receives.
+- Per-node application PDR from end-to-end acknowledgements, delivery count, hop count and measured delay.
+- Direct-neighbor PRR from actual hello/ack exchanges; RTT from timestamps in those exchanges.
+- Node process CPU time and container cgroup memory use.
+- Forwarding send backlog as an application queue proxy.
+- Per-neighbor record count and serialized state bytes.
+
+Container coordinates and the logical neighbor graph are configured experimental topology. They are not measured data. A Docker bridge does not reproduce wireless interference, SINR, channel-busy ratio, radio PHY rate, mobility, or passive 802.11 watchdog overhearing. Results must be described as live network-stack emulation. Use ns-3 or physical Wi-Fi nodes for radio-level conclusions.
+
+The three new policies are `fuzzy_main`, `fuzzy_compact`, and `fuzzy_geo`; all invoke the same Mamdani security-risk and network-suitability inference module. The module uses fuzzy membership functions, a min-max rule base, and centroid defuzzification. The variants differ in neighbor-state representation and progress calculation. M2–M5 vary advertised/retained local metrics. The Docker bridge cannot measure wireless CBR, SINR, PHY rate, passive overhearing, or physical mobility; these are not fabricated. Trust is based on observed ACK success/failure, and report consistency compares a neighbor's claimed link estimate with local beacon sequence-gap observations. A benign Docker run does not validate attack detection; use ns-3 or physical Wi-Fi with controlled adversarial traffic for that claim.
+## Language comparison
+
+Run the same five-node Mamdani fuzzy M2 flow with Node.js 24, Python 3.12, and C++20: `powershell.exe -ExecutionPolicy Bypass -File .\testbed\run-language-matrix.ps1 -Language all -RunSeconds 20 -Repeats 3`. Summarize with `npm run summarize:language`. Results are written to `data/language_matrix_runs.csv` and `data/language_summary.csv`; detailed Turkish interpretation and SRS decision: `reports/dil_teknoloji_karsilastirma_raporu.md`. JSONL is used for logs; the test nodes exchange the same compact ASCII test messages over UDP.

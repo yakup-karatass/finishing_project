@@ -1,0 +1,2 @@
+{"time":1793734812483,"node":5,"event":{"type":"started","arch":"fuzzy_main","metrics":"M2","links":[4],"fuzzy":true,"fuzzyEngine":"Mamdani-min-max-centroid-v1"}}
+{"time":1793734812993,"node":5,"event":{"type":"discovery","routes":0}}

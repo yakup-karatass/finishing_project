@@ -1,0 +1,21 @@
+FROM node:24-alpine AS node-run
+WORKDIR /app
+COPY node-crosslang.js fuzzy-inference.js ./
+CMD ["node", "node-crosslang.js"]
+
+FROM python:3.12-alpine AS python-run
+WORKDIR /app
+COPY python-node.py ./agent.py
+CMD ["python", "agent.py"]
+
+FROM alpine:3.21 AS cpp-build
+RUN apk add --no-cache g++ musl-dev
+WORKDIR /app
+COPY cpp-node.cpp ./agent.cpp
+RUN g++ -std=c++20 -O2 -Wall -Wextra -pedantic agent.cpp -o agent
+
+FROM alpine:3.21 AS cpp-run
+RUN apk add --no-cache libstdc++ libgcc
+WORKDIR /app
+COPY --from=cpp-build /app/agent ./agent
+CMD ["/app/agent"]

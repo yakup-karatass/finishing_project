@@ -1,0 +1,6 @@
+{
+  "name": "manet-live-node-testbed",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "start": "node node.js" }
+}

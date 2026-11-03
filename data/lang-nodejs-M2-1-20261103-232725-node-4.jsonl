@@ -1,0 +1,3 @@
+{"time":1793737653388,"node":4,"event":{"type":"started","arch":"fuzzy_main","lang":"nodejs","metrics":"M2","fuzzy":"Mamdani-v1"}}
+{"time":1793737658391,"node":4,"event":{"type":"discovery","routes":0}}
+{"time":1793737658394,"node":4,"event":{"type":"summary","arch":"fuzzy_main","metrics":"M2","node":4,"durationSeconds":5,"controlTx":2977,"controlRx":2635,"dataTx":396,"dataRx":403,"generated":0,"acked":0,"delivered":0,"hops":0,"delays":[],"duplicates":0,"pdr":null,"meanDelayMs":null,"p95DelayMs":null,"fuzzyEvalCount":12,"meanSecurityRisk":0.5000000000000007,"meanNetworkSuitability":0.6738390618427149,"stateBytes":715,"rssKb":64072,"cpuSeconds":0.082559}}

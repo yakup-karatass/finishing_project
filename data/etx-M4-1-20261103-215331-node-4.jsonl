@@ -1,0 +1,3 @@
+{"time":1793732015287,"node":4,"event":{"type":"started","arch":"etx","metrics":"M4","links":[2,3,5]}}
+{"time":1793732015797,"node":4,"event":{"type":"discovery","routes":0}}
+{"time":1793732020298,"node":4,"event":{"type":"summary","arch":"etx","metrics":"M4","node":4,"durationSeconds":5,"controlTx":9322,"controlRx":9348,"dataTx":3736,"dataRx":3710,"controlTxPackets":83,"controlRxPackets":78,"dataTxPackets":13,"dataRxPackets":13,"generated":0,"ackReceived":0,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":3,"stateBytes":777,"estimatedUdpWireBytes":31352}}

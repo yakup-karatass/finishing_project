@@ -1,0 +1,12 @@
+{
+  "name": "manet-virtual-node-routing-testbed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three Mamdani-fuzzy routing variants and four live node-metric bundles for MANET emulation",
+  "scripts": {
+    "check": "node --check testbed/node.js && node --check testbed/node-crosslang.js && node --check testbed/fuzzy-inference.js && node --check testbed/summarize.js && node --check testbed/summarize-fuzzy.js && node --check testbed/summarize-language.js && node --check testbed/validate-fuzzy.js",
+    "summarize:fuzzy": "node testbed/summarize-fuzzy.js",
+    "validate:fuzzy": "node testbed/validate-fuzzy.js",
+    "summarize:language": "node testbed/summarize-language.js"
+  }
+}

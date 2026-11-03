@@ -1,0 +1,30 @@
+﻿node4-1  | Traceback (most recent call last):
+node3-1  | Traceback (most recent call last):
+node4-1  |   File "/app/agent.py", line 143, in <module>
+node3-1  |   File "/app/agent.py", line 143, in <module>
+node3-1  |     else:run()
+node3-1  |          ^^^^^
+node3-1  |   File "/app/agent.py", line 117, in run
+node3-1  |     raw,_=sock.recvfrom(4096);handle(raw)
+node4-1  |     else:run()
+node3-1  |                               ^^^^^^^^^^^
+node3-1  |   File "/app/agent.py", line 73, in handle
+node4-1  |          ^^^^^
+node4-1  |   File "/app/agent.py", line 128, in run
+node3-1  |     q["rtt"]=int(time.time()*1000)-int(a[2]);q["queue"]=.8*q["queue"]+.2*float(a[3]);q["consistency"]=.8*q["consistency"]+.2*float(a[5]);q["consistencyN"]+=1;q["samples"]+=1;q["last"]=int(time.time()*1000);q["x"]=float(a[6]);q["y"]=float(a[7]);neighbors[n]=q;return
+node3-1  |                                                            ~^^^^^^^^^
+node4-1  |     seq+=1;nextdisc=now+5;routes=[];seen={k:v for k,v in seen.items() if v>time.time()};seen.clear()
+node3-1  | KeyError: 'queue'
+node4-1  |     ^^^
+node4-1  | UnboundLocalError: cannot access local variable 'seq' where it is not associated with a value
+node1-1  | Traceback (most recent call last):
+node1-1  |   File "/app/agent.py", line 143, in <module>
+node1-1  |     else:run()
+node1-1  |          ^^^^^
+node1-1  |   File "/app/agent.py", line 117, in run
+node1-1  |     raw,_=sock.recvfrom(4096);handle(raw)
+node1-1  |                               ^^^^^^^^^^^
+node1-1  |   File "/app/agent.py", line 73, in handle
+node1-1  |     q["rtt"]=int(time.time()*1000)-int(a[2]);q["queue"]=.8*q["queue"]+.2*float(a[3]);q["consistency"]=.8*q["consistency"]+.2*float(a[5]);q["consistencyN"]+=1;q["samples"]+=1;q["last"]=int(time.time()*1000);q["x"]=float(a[6]);q["y"]=float(a[7]);neighbors[n]=q;return
+node1-1  |                                                            ~^^^^^^^^^
+node1-1  | KeyError: 'queue'
