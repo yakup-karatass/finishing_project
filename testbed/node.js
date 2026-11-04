@@ -6,15 +6,18 @@ const dgram = require("node:dgram");
 const fs = require("node:fs");
 const path = require("node:path");
 const fuzzy = require("./fuzzy-inference");
+const mappo = require("./mappo-inference");
 const ID = Number(process.env.NODE_ID), COUNT = Number(process.env.NODE_COUNT || 5);
 const PORT = Number(process.env.PORT || 4400), ARCH = process.env.ARCH || "fuzzy_main";
 const METRICS = process.env.METRICS || "M5", RATE = Number(process.env.RATE_PPS || 5);
 const DURATION = Number(process.env.RUN_SECONDS || 60), X = Number(process.env.X || 0), Y = Number(process.env.Y || 0);
+const POLICY_MODE = process.env.POLICY_MODE || "fuzzy_only";
+const mappoModel = POLICY_MODE === "mappo" ? mappo.load(process.env.MAPPO_MODEL_PATH || "/models/mappo-" + ARCH + ".json", ARCH) : null;
 const RUN_ID = process.env.RUN_ID || new Date().toISOString().replace(/[:.]/g,"-");
 const LINKS = (process.env.LINKS || "").split(",").filter(Boolean).map(Number);
 const socket = dgram.createSocket("udp4"), neighbors = new Map(), incomingLinks = new Map(), seen = new Map();
 const trust = new Map(), pendingForward = new Map();
-const counters = { controlTx: 0, controlRx: 0, dataTx: 0, dataRx: 0, controlTxPackets:0, controlRxPackets:0, dataTxPackets:0, dataRxPackets:0, generated: 0, ackReceived: 0, delivered: 0, duplicates: 0, hops: 0, delays: [], stateBytesPeak: 0, pending:0 };
+const counters = { controlTx: 0, controlRx: 0, dataTx: 0, dataRx: 0, controlTxPackets:0, controlRxPackets:0, dataTxPackets:0, dataRxPackets:0, generated: 0, ackReceived: 0, delivered: 0, duplicates: 0, hops: 0, delays: [], stateBytesPeak: 0, pending:0, resourceActions:0, resourceShareSum:0, resourceLevels:[0,0,0] };
 const isFuzzy = ARCH.startsWith("fuzzy_");
 const fuzzyTotals = {security:0,network:0,count:0};
 const logPath = path.join("/data", `${RUN_ID}-node-${ID}.jsonl`);
@@ -113,7 +116,7 @@ socket.on("message", (buf, remote) => {
       let i=p.length-2; if (i>=0) send(p[i], { kind:"ack", origin:m.origin, destination:ID, seq:m.seq, path:p, created:m.created }, false);
       return;
     }
-    const next=chooseNeighbor(p, m.destination); if (next) { trackPending(next,m.seq); send(next, { ...m, from:ID, path:p }, false); } return;
+    const action=chooseNeighbor(p, m.destination); if (action) { trackPending(action.next,m.seq); sendData(action.next, { ...m, from:ID, path:p, resourceShare:action.resourceShare }, action.resourceShare); } return;
   }
   if (m.kind === "ack") {
     const i=m.path.indexOf(ID);
@@ -143,7 +146,7 @@ function score(n, report, pathSoFar, destination) {
     const etx=1/Math.max(.01,effectivePrR),etxQuality=1/etx;
     const networkSuitability=fuzzy.network({link:etxQuality,queue:report.queueEwma??q,progress:routeProgress});
     fuzzyTotals.security+=securityRisk;fuzzyTotals.network+=networkSuitability;fuzzyTotals.count++;
-    report.lastFuzzy={securityRisk,networkSuitability,confidence};
+    report.lastFuzzy={securityRisk,networkSuitability,confidence,progress:routeProgress};
     return networkSuitability*(1-securityRisk);
   }
   if (ARCH === "geo") {
@@ -156,10 +159,24 @@ function score(n, report, pathSoFar, destination) {
   const suitability=.30*effectivePrR + .25*(1-Math.min(1,rtt/1000)) + .20*(1-q) + .15*(1-cpu) + .10*progress;
   return risk <= .55 ? suitability-risk : -1;
 }
-function chooseNeighbor(pathSoFar, destination) {
+function chooseNeighbor(pathSoFar, destination, packet = {}) {
   const reachable=new Set(routes.filter(r=>r[r.length-1]===destination).map(r=>r[1]));
-  const candidates=LINKS.filter(n=>reachable.has(n)&&!pathSoFar.includes(n)).map(n=>({n,s:score(n,neighbors.get(n)||{},pathSoFar,destination)})).filter(x=>x.s>=0);
-  candidates.sort((a,b)=>b.s-a.s); return candidates[0]?.n;
+  const candidates=LINKS.filter(n=>reachable.has(n)&&!pathSoFar.includes(n)).map(n=>{
+    const report=neighbors.get(n)||{}, s=score(n,report,pathSoFar,destination), f=report.lastFuzzy||{};
+    return {n,s,prr:report.prr??0,rtt:report.rtt??9999,queue:report.queueEwma??report.report?.queue??0,risk:f.securityRisk??.5,suitability:f.networkSuitability??0,progress:f.progress??0};
+  }).filter(x=>x.s>=0).sort((a,b)=>a.n-b.n);
+  if(!candidates.length)return null;
+  if(mappoModel){
+    const obs=mappo.observation({queue:Math.min(1,counters.pending/8),urgency:packet.qosUrgency??.5,progress:Math.max(0,1-(pathSoFar.length-1)/Math.max(1,COUNT-1)),node:ID,nodeCount:COUNT,candidates});
+    const selected=mappo.select(mappoModel,obs,candidates.length),candidate=candidates[selected.candidateIndex];
+    counters.resourceActions++;counters.resourceShareSum+=selected.resourceShare;counters.resourceLevels[selected.resourceIndex]++;
+    return {next:candidate.n,resourceShare:selected.resourceShare};
+  }
+  candidates.sort((a,b)=>b.s-a.s);counters.resourceActions++;counters.resourceShareSum++;counters.resourceLevels[1]++;return {next:candidates[0].n,resourceShare:1};
+}
+function sendData(to,message,resourceShare=1){
+  const queueDelay=Math.ceil((counters.pending+1)*8/Math.max(.5,resourceShare));
+  setTimeout(()=>send(to,message,false),queueDelay);
 }
 function sendHello() {
   const beaconSeq=++helloSeq;
@@ -172,18 +189,18 @@ function discover() {
 }
 function dataTick() {
   if (ID !== 1) return;
-  const next=chooseNeighbor([ID], COUNT);
-  if (next) { const id=++seq; counters.generated++;
+  const action=chooseNeighbor([ID], COUNT);
+  if (action) { const id=++seq; counters.generated++;
     const payload=JSON.stringify({sourceMetrics:ownMetrics(),sampledAt:Date.now()});
     const packet={kind:"data",from:ID,origin:ID,destination:COUNT,seq:id,created:Date.now(),payload,path:[ID]};
-    trackPending(next,id);send(next,packet,false);
+    trackPending(action.next,id);sendData(action.next,packet,action.resourceShare);
   }
 }
 function trackPending(next,id){const timer=setTimeout(()=>{if(pendingForward.has(id)){pendingForward.delete(id);updateTrust(next,false);}},700);pendingForward.set(id,{next,timer});}
 function finish() {
   const sorted=[...counters.delays].sort((a,b)=>a-b), p95=sorted.length?sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))]:null;
   const localState={neighbors:[...neighbors.entries()],incomingLinks:[...incomingLinks.entries()],trust:[...trust.entries()],routes,seen:[...seen.entries()],pending:[...pendingForward.entries()].map(([seq,p])=>[seq,p.next])};
-  const result={type:"summary",arch:ARCH,metrics:METRICS,node:ID,durationSeconds:DURATION,...counters,
+  const result={type:"summary",arch:ARCH,metrics:METRICS,node:ID,durationSeconds:DURATION,policy:POLICY_MODE,...counters,
     pdr: ID===1 ? counters.ackReceived/Math.max(1,counters.generated) : undefined, meanDelayMs:sorted.length?sorted.reduce((a,b)=>a+b,0)/sorted.length:null,p95DelayMs:p95,
     neighborRecords:neighbors.size, stateBytes:Buffer.byteLength(JSON.stringify(localState)),
     estimatedUdpWireBytes:(counters.controlTx+counters.controlRx+counters.dataTx+counters.dataRx) +

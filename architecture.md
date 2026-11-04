@@ -34,6 +34,10 @@
                                         |
                                         v
                     +----------------------------------------------+
+
+## Prototip test durumu (4 Kasım 2026)
+
+Üç Fuzzy varyantı için deneysel MAPPO aktörü eğitildi ve beş Docker UDP düğümünde çalıştırıldı. İlk 64 güncellemeli model kaynak seviyesini yüksek sınıfa yığmıştı; ödül düzenlenip 1.024 PPO güncellemesine çıkarıldıktan sonra üç kaynak seviyesi de testlerde seçildi. Canlı PDR/gecikme sonucu mimariye göre değişti; genellenebilir üstünlük gösterilmedi. Eğitim varsayımları, canlı UDP sonuçları ve sınırlar [MAPPO + Fuzzy tam sistem raporunda](reports/mappo_fuzzy_tam_sistem_raporu.md) verilmiştir. Docker deneyi kablosuz PHY/CBR/SINR veya saha saldırı doğrulaması değildir.
                     | 3. FUZZY DEĞERLENDİRME KATMANI               |
                     |----------------------------------------------|
                     | A) Security Fuzzy                            |

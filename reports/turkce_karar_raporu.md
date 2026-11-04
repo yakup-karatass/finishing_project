@@ -1,5 +1,7 @@
 ﻿# Bulanık Mantık Aşamasına Kadar Mimari ve Teknoloji Karar Raporu
 
+**Kapsam notu:** Bu rapor ilk fuzzy-only deneyleri belgelemektedir. MAPPO’nun sonradan eklendiği uçtan uca eğitim ve Docker UDP sonuçları için [MAPPO + Fuzzy tam sistem raporuna](mappo_fuzzy_tam_sistem_raporu.md) bakın. Aşağıdaki MAPPO “test dışı” ifadeleri bu raporun ilk deney kapsamını anlatır.
+
 ## 1. Karar özeti
 
 Dillerin karşılaştırması ve güncel SRS teknoloji kararı için [Dil ve teknoloji karşılaştırma raporuna](dil_teknoloji_karsilastirma_raporu.md) bakın. Önceki Node.js odaklı karar, bu yeni C++/Python/Node.js deneyinden sonra güncellenmiştir.

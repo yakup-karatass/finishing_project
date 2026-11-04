@@ -2,7 +2,7 @@
 
 Bu çalışma alanı, bitirme projesinin ana mimarisindeki güvenlik farkındalıklı dinamik yönlendirmeyi, **rota keşfi ve aday next-hop seçimi aşamasına kadar** sanal düğümler üzerinde incelemek için hazırlanmıştır. Proje, komşu düğümün ihtiyaç duyulan özet bilgilerini kullanıp gereksiz telemetri ve kontrol trafiği oluşturmamayı hedefler.
 
-> Bu depo tam MAPPO/RL sistemi veya kablosuz PHY simülatörü değildir. Üç düğüm uygulaması gerçek UDP soketleriyle Linux ağ yığınında çalışır; Docker ağı kablosuz radyo koşullarını modellemez. MAPPO eğitimi/çıkarımı ve gerçek CBR, SINR, PHY, hareket, kanal çakışması ile saldırgan düğüm deneyleri bu testlerin kapsamı dışındadır.
+> Depoda üç fuzzy varyantına eklenmiş deneysel bir MAPPO next-hop prototipi vardır. Doğrusal, parametre paylaşan aktör ve merkezi critic eğitilir; JSON modelleri canlı UDP düğümlerinde next-hop ve kaynak düzeyi seçer. İlk modelde kaynak seviyesi yüksek eyleme yığılmıştı; ödül dengesi değiştirilip eğitim uzatıldıktan sonra simülasyon ve Docker testlerinde üç kaynak seviyesi de seçildi. Performans mimariye bağlı ve radyo katmanı doğrulaması değildir. Tam değerlendirme [MAPPO + Fuzzy raporundadır](reports/mappo_fuzzy_tam_sistem_raporu.md).
 
 ## Mimari akış
 
@@ -67,6 +67,19 @@ npm run summarize:language
 ```
 
 Tek dili seçmek için `-Language nodejs`, `-Language python` veya `-Language cpp` verilebilir. Bu akış her tekrarda beş düğümden özet gelmesini bekler.
+
+### MAPPO eğitimi ve canlı test
+
+Üç fuzzy varyantı için MAPPO aktörlerini eğitin, stochastic ortamda Fuzzy-only ile karşılaştırın ve beş UDP düğümünde test edin:
+
+```powershell
+npm run train:mappo
+npm run evaluate:mappo
+npm run test:mappo:live -- -Architecture all -RunSeconds 20 -Repeats 3
+npm run summarize:mappo:live
+```
+
+Eğitim kısa denemeleri için `MAPPO_UPDATES`, `MAPPO_EPISODES_PER_UPDATE` ve `MAPPO_PACKETS_PER_EPISODE` ortam değişkenlerini düşürün. Canlı test Docker Desktop Linux Engine gerektirir. Eğitim simülatörü yapılandırılmış stochastic varsayımlar kullanır; canlı UDP koşuları ayrı veri olarak raporlanır.
 
 ### JavaScript kontrolü
 

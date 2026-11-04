@@ -1,0 +1,6 @@
+{"time":1793822297261,"node":3,"event":{"type":"started","arch":"fuzzy_compact","metrics":"M2","links":[1,4],"fuzzy":true,"fuzzyEngine":"Mamdani-min-max-centroid-v1"}}
+{"time":1793822297777,"node":3,"event":{"type":"discovery","routes":0}}
+{"time":1793822302778,"node":3,"event":{"type":"discovery","routes":2}}
+{"time":1793822307777,"node":3,"event":{"type":"discovery","routes":2}}
+{"time":1793822312774,"node":3,"event":{"type":"discovery","routes":1}}
+{"time":1793822317274,"node":3,"event":{"type":"summary","arch":"fuzzy_compact","metrics":"M2","node":3,"durationSeconds":20,"policy":"mappo","controlTx":25397,"controlRx":25503,"dataTx":19639,"dataRx":18167,"controlTxPackets":249,"controlRxPackets":251,"dataTxPackets":64,"dataRxPackets":64,"generated":0,"ackReceived":0,"delivered":0,"duplicates":0,"hops":0,"delays":[],"stateBytesPeak":0,"pending":0,"resourceActions":64,"resourceShareSum":41.59999999999995,"resourceLevels":[64,0,0],"meanDelayMs":null,"p95DelayMs":null,"neighborRecords":2,"stateBytes":991,"estimatedUdpWireBytes":106290,"fuzzyEvalCount":64,"meanSecurityRisk":0.15981283695488915,"meanNetworkSuitability":0.8447038269550754}}

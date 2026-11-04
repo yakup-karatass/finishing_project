@@ -1,6 +1,6 @@
 # Bulanık Mantık Aşamasına Kadar Uyumlu Mimari Varyantları
 
-Bu üç varyantın **tamamında** iki gerçek Mamdani bulanık çıkarım bloğu bulunur: Güvenlik Risk Puanı ve Ağ Uygunluk Puanı. Varyantlar bulanık mantığın bulunup bulunmamasına göre değil; düğümün hangi yerel/komşu bilgisini tuttuğu ve hedef ilerlemesini nasıl hesapladığına göre ayrılır. MAPPO/RL, `architecture.md` içindeki sonraki katman olduğu için bu karşılaştırmanın kapsamı dışındadır.
+Bu üç varyantın **tamamında** iki gerçek Mamdani bulanık çıkarım bloğu bulunur: Güvenlik Risk Puanı ve Ağ Uygunluk Puanı. Varyantlar bulanık mantığın bulunup bulunmamasına göre değil; düğümün hangi yerel/komşu bilgisini tuttuğu ve hedef ilerlemesini nasıl hesapladığına göre ayrılır. Bu belge ilk fuzzy-only karşılaştırmanın tanımını korur. Üç varyanta MAPPO eklenen sonraki uçtan uca deney ve sınırları [tam sistem raporunda](../reports/mappo_fuzzy_tam_sistem_raporu.md) yer alır.
 
 ## Ortak ana mimari akışı
 
@@ -8,7 +8,7 @@ Bu üç varyantın **tamamında** iki gerçek Mamdani bulanık çıkarım bloğu
 2. Güven kanıtı (Beta güncellemesi, ölçüm güveni ve rapor tutarlılığı) ve trafik/kuyruk EWMA'sı.
 3. Gerçek bulanık çıkarım: güven girdilerinden risk; bağlantı, tahmini kuyruk ve ilerleme girdilerinden ağ uygunluğu.
 4. AODV benzeri keşifle geçerli aday next-hop'ları belirleme; döngü ve hop sınırı denetimi.
-5. Testte durulur. MAPPO/RL eylemi veya öğrenmesi çalıştırılmaz.
+5. İlk karşılaştırmada test burada durmuştur. Sonraki MAPPO prototipi bu sınırın üstüne eklenip ayrı test edilmiştir.
 
 ## Varyant A — Ana mimariye sadık çift bulanık katman
 

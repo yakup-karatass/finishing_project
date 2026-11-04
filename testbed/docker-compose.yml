@@ -7,6 +7,8 @@ services:
       PORT: "4400"
       ARCH: "${ARCH:-fuzzy}"
       METRICS: "${METRICS:-M5}"
+      POLICY_MODE: "${POLICY_MODE:-fuzzy_only}"
+      MAPPO_MODEL_PATH: "/models/mappo-${ARCH:-fuzzy_main}.json"
       RATE_PPS: "${RATE_PPS:-5}"
       RUN_SECONDS: "${RUN_SECONDS:-60}"
       RUN_ID: "${RUN_ID:-manual}"
@@ -14,7 +16,7 @@ services:
       X: "0.0"
       Y: "0.0"
     networks: [manet]
-    volumes: ["../data:/data"]
+    volumes: ["../data:/data", "../models:/models:ro"]
   node2:
     build: .
     environment:
@@ -24,7 +26,7 @@ services:
       X: "1.0"
       Y: "0.0"
     networks: [manet]
-    volumes: ["../data:/data"]
+    volumes: ["../data:/data", "../models:/models:ro"]
   node3:
     build: .
     environment:
@@ -34,7 +36,7 @@ services:
       X: "1.0"
       Y: "1.0"
     networks: [manet]
-    volumes: ["../data:/data"]
+    volumes: ["../data:/data", "../models:/models:ro"]
   node4:
     build: .
     environment:
@@ -44,7 +46,7 @@ services:
       X: "2.0"
       Y: "0.5"
     networks: [manet]
-    volumes: ["../data:/data"]
+    volumes: ["../data:/data", "../models:/models:ro"]
   node5:
     build: .
     environment:
@@ -54,7 +56,7 @@ services:
       X: "3.0"
       Y: "0.5"
     networks: [manet]
-    volumes: ["../data:/data"]
+    volumes: ["../data:/data", "../models:/models:ro"]
 networks:
   manet:
     driver: bridge

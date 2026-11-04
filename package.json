@@ -4,9 +4,13 @@
   "private": true,
   "description": "Three Mamdani-fuzzy routing variants and four live node-metric bundles for MANET emulation",
   "scripts": {
-    "check": "node --check testbed/node.js && node --check testbed/node-crosslang.js && node --check testbed/fuzzy-inference.js && node --check testbed/summarize.js && node --check testbed/summarize-fuzzy.js && node --check testbed/summarize-language.js && node --check testbed/validate-fuzzy.js",
+    "check": "node --check testbed/node.js && node --check testbed/node-crosslang.js && node --check testbed/fuzzy-inference.js && node --check testbed/mappo-inference.js && node --check src/mappo.js && node --check src/routing-env.js && node --check src/train-mappo.js && node --check src/evaluate-mappo.js && node --check src/summarize-mappo-live.js && node --check testbed/summarize.js && node --check testbed/summarize-fuzzy.js && node --check testbed/summarize-language.js && node --check testbed/validate-fuzzy.js",
     "summarize:fuzzy": "node testbed/summarize-fuzzy.js",
     "validate:fuzzy": "node testbed/validate-fuzzy.js",
-    "summarize:language": "node testbed/summarize-language.js"
+    "summarize:language": "node testbed/summarize-language.js",
+    "train:mappo": "node src/train-mappo.js",
+    "evaluate:mappo": "node src/evaluate-mappo.js",
+    "summarize:mappo:live": "node src/summarize-mappo-live.js",
+    "test:mappo:live": "powershell.exe -ExecutionPolicy Bypass -File .\\testbed\\run-mappo-matrix.ps1"
   }
 }

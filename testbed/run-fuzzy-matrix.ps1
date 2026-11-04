@@ -11,13 +11,15 @@ $ErrorActionPreference = 'Continue'
 $compose = Join-Path $PSScriptRoot 'docker-compose.yml'
 $results = Join-Path (Split-Path $PSScriptRoot -Parent) 'data'
 $env:DOCKER_CONFIG = Join-Path (Split-Path $PSScriptRoot -Parent) '.docker-cli'
+$env:POLICY_MODE = 'fuzzy_only'
+$runPrefix = if ($env:RUN_PREFIX) { $env:RUN_PREFIX } else { 'fuzzy' }
 New-Item -ItemType Directory -Force -Path $results | Out-Null
 docker info --format '{{.ServerVersion}}'
 if ($LASTEXITCODE -ne 0) { throw 'Docker engine is not available. Start Docker Desktop, then rerun this script.' }
 foreach ($arch in $Architectures) {
   foreach ($metric in $MetricSets) {
     for ($rep = 1; $rep -le $Repeats; $rep++) {
-      $runId = 'fuzzy-{0}-{1}-{2}-{3}' -f $arch, $metric, $rep, (Get-Date -Format 'yyyyMMdd-HHmmss')
+      $runId = '{0}-{1}-{2}-{3}-{4}' -f $runPrefix, $arch, $metric, $rep, (Get-Date -Format 'yyyyMMdd-HHmmss')
       $env:ARCH = $arch
       $env:METRICS = $metric
       $env:RATE_PPS = [string]$RatePps

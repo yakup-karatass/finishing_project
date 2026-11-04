@@ -28,7 +28,7 @@ node .\testbed\summarize.js
 
 This writes `data/summary.csv`, with one row per completed run. Preserve raw JSONL with the CSV so the reported values can be audited.
 
-The earlier non-fuzzy baseline comparison is kept in `data/full_matrix_runs.csv` and `data/architecture_summary.csv`. The fuzzy-enabled matrix writes `data/fuzzy_matrix_runs.csv` (one row per run) and `data/fuzzy_architecture_summary.csv` (one row per architecture/metric combination) after running `node .\testbed\summarize-fuzzy.js`. The architecture report is `reports/fuzzy_uyumlu_mimari_test_raporu.md`.
+The earlier non-fuzzy baseline comparison is kept in `data/full_matrix_runs.csv` and `data/architecture_summary.csv`. The fuzzy-enabled matrix writes `data/fuzzy_matrix_runs.csv` (one row per run) and `data/fuzzy_architecture_summary.csv` (one row per architecture/metric combination) after running `node .\testbed\summarize-fuzzy.js`. The architecture report is `reports/turkce_karar_raporu.md`.
 
 ## Measured fields
 
@@ -45,3 +45,7 @@ The three new policies are `fuzzy_main`, `fuzzy_compact`, and `fuzzy_geo`; all i
 ## Language comparison
 
 Run the same five-node Mamdani fuzzy M2 flow with Node.js 24, Python 3.12, and C++20: `powershell.exe -ExecutionPolicy Bypass -File .\testbed\run-language-matrix.ps1 -Language all -RunSeconds 20 -Repeats 3`. Summarize with `npm run summarize:language`. Results are written to `data/language_matrix_runs.csv` and `data/language_summary.csv`; detailed Turkish interpretation and SRS decision: `reports/dil_teknoloji_karsilastirma_raporu.md`. JSONL is used for logs; the test nodes exchange the same compact ASCII test messages over UDP.
+
+## MAPPO + Fuzzy end-to-end prototype
+
+Train the three parameter-shared linear MAPPO actors with `npm run train:mappo` (default: 1,024 PPO updates per architecture), evaluate each against a Fuzzy-only policy with `npm run evaluate:mappo`, then run nine five-node Docker UDP actor tests using `npm run test:mappo:live -- -Architecture all -RunSeconds 20 -Repeats 3`. Aggregate the latest Fuzzy-only and MAPPO live runs with `npm run summarize:mappo:live`. The reward includes a configurable urgency-dependent resource cost; it is a simulator reward, not measured radio energy. Longer training selected all three resource levels, but performance varied by architecture and the compact variant regressed in live PDR. Full methodology, results, and limitations: `reports/mappo_fuzzy_tam_sistem_raporu.md`.
