@@ -1,5 +1,6 @@
 services:
   node1:
+    image: "${NODE_IMAGE:-finishing-project-node:attack-test}"
     build: .
     environment: &common
       NODE_ID: "1"
@@ -8,7 +9,13 @@ services:
       ARCH: "${ARCH:-fuzzy}"
       METRICS: "${METRICS:-M5}"
       POLICY_MODE: "${POLICY_MODE:-fuzzy_only}"
+      ATTACK_MODE: "${ATTACK_MODE:-none}"
+      ATTACK_NODE: "${ATTACK_NODE:-2}"
+      GRAY_DROP_FRACTION: "${GRAY_DROP_FRACTION:-0.5}"
+      ATTACK_FLOOD_PPS: "${ATTACK_FLOOD_PPS:-10}"
       MAPPO_MODEL_PATH: "/models/mappo-${ARCH:-fuzzy_main}.json"
+      ARBITER_SHIELD_RISK: "${ARBITER_SHIELD_RISK:-}"
+      ARBITER_ACCEPT_BELOW: "${ARBITER_ACCEPT_BELOW:-}"
       RATE_PPS: "${RATE_PPS:-5}"
       RUN_SECONDS: "${RUN_SECONDS:-60}"
       RUN_ID: "${RUN_ID:-manual}"
@@ -18,6 +25,7 @@ services:
     networks: [manet]
     volumes: ["../data:/data", "../models:/models:ro"]
   node2:
+    image: "${NODE_IMAGE:-finishing-project-node:attack-test}"
     build: .
     environment:
       <<: *common
@@ -28,6 +36,7 @@ services:
     networks: [manet]
     volumes: ["../data:/data", "../models:/models:ro"]
   node3:
+    image: "${NODE_IMAGE:-finishing-project-node:attack-test}"
     build: .
     environment:
       <<: *common
@@ -38,6 +47,7 @@ services:
     networks: [manet]
     volumes: ["../data:/data", "../models:/models:ro"]
   node4:
+    image: "${NODE_IMAGE:-finishing-project-node:attack-test}"
     build: .
     environment:
       <<: *common
@@ -48,6 +58,7 @@ services:
     networks: [manet]
     volumes: ["../data:/data", "../models:/models:ro"]
   node5:
+    image: "${NODE_IMAGE:-finishing-project-node:attack-test}"
     build: .
     environment:
       <<: *common

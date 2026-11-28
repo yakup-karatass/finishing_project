@@ -78,7 +78,7 @@ MAPPO ve üç mimarinin son sonuçları [tam sistem raporunda](mappo_fuzzy_tam_s
 
 Bu karşılaştırma daha önceki üç bulanık mimari varyantının yerini almaz. Dil karşılaştırması, ana mimariye en yakın **fuzzy_main + M2** akışını seçerek çalışma zamanı dilini izole etmeye çalıştı. Her üç uygulamada da güvenlik riski bulanığı ile ağ uygunluğu bulanığı gerçek Mamdani çıkarımı yaptı; yalnızca eşik tabanlı düz bir skor kullanılmadı. Süreç rota keşfi/aday next-hop aşamasında durur; MAPPO/MARL karar politikası ve öğrenme bu koşuların parçası değildir.
 
-Docker sanal ağında CBR, SINR, PHY hızı, radyo kanal çakışması, hareket ve havadan pasif Watchdog dinlemesi ölçülmedi. Güven/rapor tutarlılığı da gerçek saldırgan düğümlerle doğrulanmadı. Bunlar için ns-3 ve/veya fiziksel Wi-Fi testleri gereklidir. Bu raporun sonucu UDP/Linux düğüm yazılımı uygulama performansıyla sınırlıdır.
+Dil karşılaştırma deneyi CBR, SINR, PHY hızı, radyo kanal çakışması, hareket veya havadan pasif Watchdog ölçmedi ve trust katmanını saldırgan düğümlerle sınamadı. Sonraki kontrollü saldırı matrisinin uygulama düzeyi sonuçları [ayrı karar raporundadır](saldiri_matrisi_srs_mimari_karari.md); bu da radyo düzeyi doğrulama değildir.
 
 ## 5. SRS teknoloji kararı
 
@@ -112,3 +112,6 @@ Docker sanal ağında CBR, SINR, PHY hızı, radyo kanal çakışması, hareket 
 - Tek koşu tablosu: `data/language_matrix_runs.csv`; toplu özet: `data/language_summary.csv`.
 - Ana bulanık mimari raporu: `reports/turkce_karar_raporu.md`; varyant tanımları: `architectures/architecture-options.md`.
 
+## Saldırı testlerinin teknoloji kapsamı
+
+Sonraki saldırı matrisi Node.js 24 UDP düğümleri ve Docker Compose ile çalıştırılmıştır; bu matris C++20/Python/PyTorch dillerini veya ns-3’ü karşılaştırmamıştır. Saldırı bazında sonuçlar ve SRS teknoloji kararı [saldırı karar raporunda](saldiri_matrisi_srs_mimari_karari.md) yer alır. Teknoloji karşılaştırmasının önceki ölçümleri ayrı deneydir.

@@ -317,3 +317,63 @@ npm run summarize:language
 - `results/mappo_evaluation.json` - 1.024-update simülasyon değerlendirmesi.
 - `data/mappo_live_summary.csv` - son Docker MAPPO matrisi özeti.
 
+
+## 15. Docker saldırı matrisi ve SRS kararı
+
+Üç Mamdani varyantı Fuzzy-only ve eğitilmiş MAPPO politikasıyla Blackhole, Greyhole, Sinkhole, Wormhole, Flooding ve DDoS koşullarında test edildi. Aşağıdaki PDR, gecikme ve FIS risk özeti saldırı karar raporundaki 42 hücrelik tam tablolarla birlikte okunmalıdır. Bu 126 Docker UDP koşusu M2 metrik paketini sabit tuttu; fiziksel Wi-Fi/PHY güvenlik doğrulaması değildir. Risk eşiği 0,60 yalnızca tanı sınıflamasıdır, prototipte sert next-hop engeli yoktur.
+
+| Mimari | Politika | Saldırı | PDR ort. | Mean delay ms | Kontrol B/s | Risk F1 / recall / FPR | Saldırı etkisi |
+|---|---|---|---|---|---|---|---|
+| A1 - Ana mimariye sadık | fuzzy_only | Blackhole | 52.0% | 28.5 | 5659 | 86.8% / 80.5% / 1.9% | 100.0% (Atılan pay) |
+| A1 - Ana mimariye sadık | fuzzy_only | Greyhole | 78.1% | 28.5 | 5903 | 1.7% / 0.9% / 0.0% | 53.5% (Atılan pay) |
+| A1 - Ana mimariye sadık | fuzzy_only | Sinkhole | 97.1% | 28.4 | 6110 | 0.0% / 0.0% / 0.0% | 43.5% (Next-hop seçimi) |
+| A1 - Ana mimariye sadık | fuzzy_only | Wormhole | 98.6% | 18.7 | 6680 | 0.0% / 0.0% / 0.0% | 99.3% (Tünel kullanımı) |
+| A1 - Ana mimariye sadık | fuzzy_only | Flooding | 98.1% | 27.7 | 12946 | 0.0% / 0.0% / 0.2% | 86.8% (Saldırı verisi teslimi) |
+| A1 - Ana mimariye sadık | fuzzy_only | DDoS | 98.1% | 27.0 | 25588 | 0.0% / 0.0% / 0.0% | 86.9% (Saldırı verisi teslimi) |
+| A1 - Ana mimariye sadık | mappo | Blackhole | 28.6% | 39.2 | 5345 | 85.2% / 74.4% / 0.0% | 100.0% (Atılan pay) |
+| A1 - Ana mimariye sadık | mappo | Greyhole | 71.4% | 34.5 | 5803 | 7.1% / 4.0% / 2.7% | 49.8% (Atılan pay) |
+| A1 - Ana mimariye sadık | mappo | Sinkhole | 96.7% | 33.4 | 6099 | 0.0% / 0.0% / 0.0% | 15.2% (Next-hop seçimi) |
+| A1 - Ana mimariye sadık | mappo | Wormhole | 92.2% | 25.1 | 6670 | 6.2% / 3.8% / 19.5% | 79.2% (Tünel kullanımı) |
+| A1 - Ana mimariye sadık | mappo | Flooding | 97.2% | 32.9 | 12789 | 0.0% / 0.0% / 0.8% | 83.8% (Saldırı verisi teslimi) |
+| A1 - Ana mimariye sadık | mappo | DDoS | 98.5% | 32.5 | 25505 | 0.0% / 0.0% / 0.0% | 86.4% (Saldırı verisi teslimi) |
+| A2 - Kompakt komşu özeti | fuzzy_only | Blackhole | 40.9% | 28.1 | 5475 | 86.6% / 93.8% / 30.7% | 100.0% (Atılan pay) |
+| A2 - Kompakt komşu özeti | fuzzy_only | Greyhole | 83.2% | 28.3 | 5881 | 0.0% / 0.0% / 0.0% | 46.2% (Atılan pay) |
+| A2 - Kompakt komşu özeti | fuzzy_only | Sinkhole | 94.6% | 28.2 | 6032 | 23.2% / 17.8% / 0.0% | 38.4% (Next-hop seçimi) |
+| A2 - Kompakt komşu özeti | fuzzy_only | Wormhole | 98.2% | 19.4 | 6677 | 0.0% / 0.0% / 0.0% | 89.4% (Tünel kullanımı) |
+| A2 - Kompakt komşu özeti | fuzzy_only | Flooding | 97.0% | 27.3 | 13087 | 0.0% / 0.0% / 0.0% | 86.1% (Saldırı verisi teslimi) |
+| A2 - Kompakt komşu özeti | fuzzy_only | DDoS | 97.4% | 27.0 | 25570 | 0.0% / 0.0% / 0.0% | 85.9% (Saldırı verisi teslimi) |
+| A2 - Kompakt komşu özeti | mappo | Blackhole | 32.2% | 43.1 | 5350 | 53.7% / 60.9% / 47.6% | 100.0% (Atılan pay) |
+| A2 - Kompakt komşu özeti | mappo | Greyhole | 64.3% | 36.7 | 5705 | 31.3% / 29.5% / 0.0% | 52.4% (Atılan pay) |
+| A2 - Kompakt komşu özeti | mappo | Sinkhole | 88.5% | 36.3 | 5994 | 19.8% / 14.0% / 3.2% | 47.9% (Next-hop seçimi) |
+| A2 - Kompakt komşu özeti | mappo | Wormhole | 89.4% | 28.8 | 6567 | 5.9% / 3.7% / 45.0% | 89.1% (Tünel kullanımı) |
+| A2 - Kompakt komşu özeti | mappo | Flooding | 98.5% | 35.0 | 13092 | 0.0% / 0.0% / 0.0% | 86.6% (Saldırı verisi teslimi) |
+| A2 - Kompakt komşu özeti | mappo | DDoS | 98.1% | 34.9 | 25730 | 0.0% / 0.0% / 0.0% | 89.2% (Saldırı verisi teslimi) |
+| A3 - Coğrafi ilerleme | fuzzy_only | Blackhole | 76.1% | 28.3 | 5862 | 54.5% / 40.3% / 0.0% | 100.0% (Atılan pay) |
+| A3 - Coğrafi ilerleme | fuzzy_only | Greyhole | 70.9% | 28.4 | 5742 | 0.0% / 0.0% / 0.0% | 52.4% (Atılan pay) |
+| A3 - Coğrafi ilerleme | fuzzy_only | Sinkhole | 97.4% | 27.9 | 6089 | 0.0% / 0.0% / 0.0% | 44.1% (Next-hop seçimi) |
+| A3 - Coğrafi ilerleme | fuzzy_only | Wormhole | 98.9% | 19.0 | 6665 | 0.0% / 0.0% / 0.0% | 94.3% (Tünel kullanımı) |
+| A3 - Coğrafi ilerleme | fuzzy_only | Flooding | 97.0% | 27.5 | 13147 | 0.0% / 0.0% / 0.0% | 86.8% (Saldırı verisi teslimi) |
+| A3 - Coğrafi ilerleme | fuzzy_only | DDoS | 98.1% | 26.7 | 25642 | 0.0% / 0.0% / 0.0% | 86.8% (Saldırı verisi teslimi) |
+| A3 - Coğrafi ilerleme | mappo | Blackhole | 51.1% | 43.6 | 5596 | 78.3% / 65.1% / 0.0% | 100.0% (Atılan pay) |
+| A3 - Coğrafi ilerleme | mappo | Greyhole | 72.2% | 43.3 | 5780 | 0.0% / 0.0% / 2.8% | 50.8% (Atılan pay) |
+| A3 - Coğrafi ilerleme | mappo | Sinkhole | 93.1% | 43.2 | 6023 | 0.0% / 0.0% / 3.2% | 47.2% (Next-hop seçimi) |
+| A3 - Coğrafi ilerleme | mappo | Wormhole | 98.5% | 30.0 | 6649 | 0.0% / 0.0% / 0.0% | 90.1% (Tünel kullanımı) |
+| A3 - Coğrafi ilerleme | mappo | Flooding | 97.3% | 42.5 | 13024 | 0.0% / 0.0% / 0.0% | 86.8% (Saldırı verisi teslimi) |
+| A3 - Coğrafi ilerleme | mappo | DDoS | 99.6% | 42.1 | 25767 | 0.0% / 0.0% / 0.0% | 88.8% (Saldırı verisi teslimi) |
+
+
+
+
+## Geçerlilik sınırları
+
+PDR, hedef düğümde tekilleştirilmiş meşru teslim sayısının kaynakta oluşturulan meşru paket sayısına oranıdır. Tekrarlı ACK sayacı bazı koşullarda %100’ü aşabildiği için PDR hesabında değil, ek tanı verisi olarak tutuldu.
+
+1. Ölçümler beş Linux UDP konteynerinde uygulama-katmanı emülasyonudur; 802.11 PHY/MAC, SINR/CBR, airtime, pasif watchdog, fiziksel mobilite, enerji ve radyo kanal rekabeti yoktur.
+2. DDoS sınırlı uygulama trafiğidir; fiziksel kablosuz kanalı doyurmaz. Wormhole graf overlay'idir; fiziksel tünel değildir.
+4. Security FIS riski bir analiz metriği olarak ölçülür; çalışan seçim yolunda sert saldırı engeli değildir. PDR, savunma sisteminin saldırıyı bloke ettiğini kanıtlamaz.
+5. Sinkhole rapor tutarlılığı hesaplamasında bilinen yön/sahiplik sorunu vardır; sonuç o sınırlamayla okunmalıdır.
+5. Her hücre üç tekrar içerir. Min-max tekrar aralığı verilmiştir; istatistiksel güven aralığı/anlamlılık testi yapılmamıştır.
+6. M2 dışında metrik paketi test edilmedi. Kontrol B/s uygulama JSON baytıdır; 802.11 gerçek hava overhead'i değildir. UDP/IP için +28 bayt tahmini results JSON içindedir.
+
+
+Tam akış görselleri, deney teknolojisi, temiz taban farkları ve SRS önerisi [danışman karar raporunda](saldiri_matrisi_srs_mimari_karari.md) yer alır.

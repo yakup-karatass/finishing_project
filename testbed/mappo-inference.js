@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("node:fs");
+const { gate } = require("./fmappo-core");
 const MAX_NEIGHBORS = 4, RESOURCES = 3, OBS = 29;
 function load(modelPath, expectedArchitecture) {
   const model = JSON.parse(fs.readFileSync(modelPath, "utf8"));
@@ -21,11 +22,13 @@ function select(model, obs, candidateCount) {
   for (let a = 0; a < candidateCount * RESOURCES; a++) {
     let z = model.actorBias[a];
     for (let i = 0; i < OBS; i++) z += model.actor[a * OBS + i] * obs[i];
+    if (model.gateBeta) z += gate(obs, Math.floor(a / RESOURCES), model.gateBeta);
     logits[a] = z;
   }
   let best = 0;
   for (let a = 1; a < size; a++) if (logits[a] > logits[best]) best = a;
-  return { candidateIndex: Math.floor(best / RESOURCES), resourceIndex: best % RESOURCES, resourceShare: model.resources[best % RESOURCES] };
+  const max = logits[best], exp = logits.map(z => Number.isFinite(z) ? Math.exp(z - max) : 0), sum = exp.reduce((s, x) => s + x, 0) || 1;
+  return { candidateIndex: Math.floor(best / RESOURCES), resourceIndex: best % RESOURCES, resourceShare: model.resources[best % RESOURCES], probabilities: exp.map(x => x / sum) };
 }
 function clamp(x) { return Math.max(0, Math.min(1, Number.isFinite(Number(x)) ? Number(x) : 0)); }
 module.exports = { load, observation, select, RESOURCES };

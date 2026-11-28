@@ -1,0 +1,9 @@
+{
+  "shared_app": true,
+  "algorithms": ["aodv", "olsr", "random_routing", "etx_routing"],
+  "seeds": [42, 43, 44, 45, 46],
+  "scenarios": [
+    {"name": "chain_control", "scenario": "benchmark_chain.json", "range_m": 80},
+    {"name": "chain_background", "scenario": "benchmark_chain_loaded.json", "range_m": 80}
+  ]
+}

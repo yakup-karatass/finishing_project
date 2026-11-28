@@ -1,0 +1,82 @@
+{
+  "name": "Static chain fixed 20 dBm energy",
+  "description": "Shared UDP workload, same radio energy model and mobility.",
+  "nodes": [
+    {
+      "node_id": 0,
+      "role": "source",
+      "position": {
+        "x": 50,
+        "y": 100,
+        "z": 0
+      },
+      "tx_power_dbm": 20
+    },
+    {
+      "node_id": 1,
+      "role": "normal",
+      "position": {
+        "x": 105,
+        "y": 100,
+        "z": 0
+      },
+      "tx_power_dbm": 20
+    },
+    {
+      "node_id": 2,
+      "role": "normal",
+      "position": {
+        "x": 160,
+        "y": 100,
+        "z": 0
+      },
+      "tx_power_dbm": 20
+    },
+    {
+      "node_id": 3,
+      "role": "destination",
+      "position": {
+        "x": 215,
+        "y": 100,
+        "z": 0
+      },
+      "tx_power_dbm": 20
+    }
+  ],
+  "mobility": {
+    "model": "static"
+  },
+  "attack": {
+    "attack_type": "none"
+  },
+  "traffic": {
+    "flows": [
+      {
+        "flow_id": 0,
+        "source_id": 0,
+        "destination_id": 3,
+        "protocol": "udp",
+        "pattern": "cbr",
+        "packet_size_bytes": 512,
+        "data_rate_kbps": 100,
+        "start_time_s": 5,
+        "end_time_s": 29
+      }
+    ]
+  },
+  "simulation": {
+    "simulator": "ns3",
+    "algorithm_id": "aodv",
+    "duration_s": 30,
+    "decision_interval_s": 0.1,
+    "metrics_interval_s": 1,
+    "seed": 42,
+    "enable_visualization": false
+  },
+  "network": {
+    "tx_power_control_enabled": true,
+    "energy_initial_j": 100,
+    "min_tx_power_dbm": 10,
+    "max_tx_power_dbm": 25
+  }
+}

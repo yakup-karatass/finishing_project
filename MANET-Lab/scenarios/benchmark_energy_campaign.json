@@ -1,0 +1,28 @@
+{
+  "shared_app": true,
+  "algorithms": [
+    "aodv",
+    "olsr",
+    "random_routing",
+    "etx_routing"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "scenarios": [
+    {
+      "name": "chain_power_12",
+      "scenario": "benchmark_chain_energy_12.json",
+      "range_m": 80
+    },
+    {
+      "name": "chain_power_20",
+      "scenario": "benchmark_chain_energy_20.json",
+      "range_m": 80
+    }
+  ]
+}
