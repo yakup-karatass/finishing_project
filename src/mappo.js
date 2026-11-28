@@ -3,6 +3,7 @@
 // Small, dependency-free MAPPO implementation for the five-node routing
 // environment. Actors share parameters and act on local observations; a
 // centralized critic sees the full training state (CTDE).
+const { gate } = require("../testbed/fmappo-core");
 const OBS = 29, GLOBAL = 15, MAX_NEIGHBORS = 4, RESOURCES = 3, ACTIONS = MAX_NEIGHBORS * RESOURCES;
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 function zeros(n) { return new Float64Array(n); }
@@ -30,7 +31,8 @@ function adam(param, grad, state, lr, ascent = true) {
 function optimizer(n) { return { t: 0, m: zeros(n), v: zeros(n) }; }
 
 class MAPPO {
-  constructor(seed = 1) {
+  constructor(seed = 1, { gateBeta = 0 } = {}) {
+    this.gateBeta = gateBeta;
     let s = seed >>> 0;
     const rng = () => { s = (1664525 * s + 1013904223) >>> 0; return s / 4294967296; };
     this.actor = Float64Array.from({ length: OBS * ACTIONS }, () => randn(rng));
@@ -56,6 +58,7 @@ class MAPPO {
   logits(obs) {
     const out = Float64Array.from(this.actorBias);
     for (let a = 0; a < ACTIONS; a++) for (let j = 0; j < OBS; j++) out[a] += this.actor[a * OBS + j] * obs[j];
+    if (this.gateBeta) for (let a = 0; a < ACTIONS; a++) out[a] += gate(obs, Math.floor(a / RESOURCES), this.gateBeta);
     return out;
   }
   value(state) { let v = this.criticBias; for (let i = 0; i < GLOBAL; i++) v += this.critic[i] * state[i]; return v; }
@@ -112,7 +115,7 @@ class MAPPO {
     }
     return { transitions: samples.length, policyLoss: actorLoss / (samples.length * epochs), valueLoss: criticLoss / (samples.length * epochs) };
   }
-  toJSON(architecture) { return { algorithm: "MAPPO-shared-actor-centralized-critic", version: 1, architecture, obsDim: OBS, globalDim: GLOBAL, maxNeighbors: MAX_NEIGHBORS, resources: [0.65, 1, 1.35], actor: Array.from(this.actor), actorBias: Array.from(this.actorBias), critic: Array.from(this.critic), criticBias: this.criticBias }; }
+  toJSON(architecture) { return { algorithm: "MAPPO-shared-actor-centralized-critic", version: 1, architecture, obsDim: OBS, globalDim: GLOBAL, maxNeighbors: MAX_NEIGHBORS, resources: [0.65, 1, 1.35], gateBeta: this.gateBeta, actor: Array.from(this.actor), actorBias: Array.from(this.actorBias), critic: Array.from(this.critic), criticBias: this.criticBias }; }
 }
 
 module.exports = { MAPPO, OBS, GLOBAL, MAX_NEIGHBORS, RESOURCES, softmax };

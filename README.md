@@ -106,7 +106,7 @@ Kontrol/veri baytları UDP uygulama yükü sayaçlarıdır; IP/UDP başlıkları
 
 Docker bridge gerçek Linux ağ yığınını ve UDP soketlerini sağlar, ancak IEEE 802.11 PHY/MAC, kablosuz parazit, kanal kullanım oranı (CBR), SINR, PHY veri hızı, fiziksel hareketlilik veya havadan pasif watchdog dinlemesi üretmez. Koordinatlar ve bağlantı grafiği yapılandırılmış test girdileridir. Bu nedenle sonuçlar **canlı UDP sanal düğüm emülasyonu** olarak raporlanmalıdır.
 
-Bu deneylerde gerçek saldırgan/blackhole düğümleri ve MAPPO eğitimi yoktur. Saldırı tespiti, radyo fiziği ve MARL iddiaları için kontrollü ns-3 veya fiziksel Wi-Fi deneyleri ve ayrı RL deneyleri gereklidir. Dil karşılaştırmasının ayrıntıları ve SRS teknoloji önerisi [Türkçe dil/teknoloji raporunda](reports/dil_teknoloji_karsilastirma_raporu.md), mimari karşılaştırma [karar raporunda](reports/turkce_karar_raporu.md) açıklanır.
+Eski MAPPO canlı matrisi temiz ağ koşullarıydı. Üç mimarinin Blackhole, Greyhole, Sinkhole, Wormhole, Flooding ve DDoS altındaki ayrı Docker UDP sonuçları [saldırı karar raporunda](reports/saldiri_matrisi_srs_mimari_karari.md) bulunur. Bu emülasyon PHY/MAC kablosuz doğrulaması değildir.
 
 ## Depo yapısı
 
@@ -118,3 +118,5 @@ data/           Ham ölçümler ve CSV sonuçları
  architecture.md Ana proje mimarisi
  requirements.txt Python bağımlılık bildirimi (şu anda stdlib)
 ```
+
+Saldırı matrisi ve danışman raporu için [saldırı karar raporuna](reports/saldiri_matrisi_srs_mimari_karari.md) bakın. Tamamlanmış koşu kayıtlarından yeniden üretmek için npm run summarize:attacks, ardından npm run report:attacks çalıştırın. Sonuçlar Docker UDP uygulama emülasyonudur; fiziksel kablosuz güvenlik doğrulaması değildir.

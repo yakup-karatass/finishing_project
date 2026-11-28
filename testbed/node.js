@@ -7,17 +7,40 @@ const fs = require("node:fs");
 const path = require("node:path");
 const fuzzy = require("./fuzzy-inference");
 const mappo = require("./mappo-inference");
+const arbiter = require("./fuzzy-arbiter");
+const fmappo = require("./fmappo-inference");
 const ID = Number(process.env.NODE_ID), COUNT = Number(process.env.NODE_COUNT || 5);
 const PORT = Number(process.env.PORT || 4400), ARCH = process.env.ARCH || "fuzzy_main";
 const METRICS = process.env.METRICS || "M5", RATE = Number(process.env.RATE_PPS || 5);
 const DURATION = Number(process.env.RUN_SECONDS || 60), X = Number(process.env.X || 0), Y = Number(process.env.Y || 0);
 const POLICY_MODE = process.env.POLICY_MODE || "fuzzy_only";
-const mappoModel = POLICY_MODE === "mappo" ? mappo.load(process.env.MAPPO_MODEL_PATH || "/models/mappo-" + ARCH + ".json", ARCH) : null;
+// POLICY_MODE: fuzzy_only | mappo (Fuzzy -> linear MAPPO, first method)
+//   | fmappo (Fuzzy -> Fuzzy-MAPPO: ANFIS actor + fuzzy gate; model variant fmappo_anfis_gate)
+//   | hybrid (Fuzzy -> MAPPO -> post-RL fuzzy arbiter, optional)
+const usesMappo = POLICY_MODE === "mappo" || POLICY_MODE === "hybrid";
+const ARBITER_OPTIONS = {
+  ...(process.env.ARBITER_SHIELD_RISK ? { shieldRisk: Number(process.env.ARBITER_SHIELD_RISK) } : {}),
+  ...(process.env.ARBITER_ACCEPT_BELOW ? { acceptBelow: Number(process.env.ARBITER_ACCEPT_BELOW) } : {})
+};
+const fmappoModel = POLICY_MODE === "fmappo" ? fmappo.load(process.env.FMAPPO_MODEL_PATH || "/models/fmappo/fmappo_anfis_gate/model-" + ARCH + ".json", ARCH) : null;
+const mappoModel = usesMappo ? mappo.load(process.env.MAPPO_MODEL_PATH || "/models/mappo-" + ARCH + ".json", ARCH) : null;
 const RUN_ID = process.env.RUN_ID || new Date().toISOString().replace(/[:.]/g,"-");
 const LINKS = (process.env.LINKS || "").split(",").filter(Boolean).map(Number);
+const ATTACK = process.env.ATTACK_MODE || "none", ATTACK_NODE = Number(process.env.ATTACK_NODE || 2);
+const GRAY_DROP = Math.max(0, Math.min(1, Number(process.env.GRAY_DROP_FRACTION || .5)));
+const FLOOD_PPS = Math.max(0, Math.min(50, Number(process.env.ATTACK_FLOOD_PPS || 10)));
+// A two endpoint overlay models an adversarial wormhole tunnel on the logical
+// MANET graph. Docker's full IP reachability alone does not create this edge.
+if (ATTACK === "wormhole") {
+  if (ID === 2 && !LINKS.includes(5)) LINKS.push(5);
+  if (ID === 5 && !LINKS.includes(2)) LINKS.push(2);
+}
+const maliciousIds = ATTACK === "wormhole" ? new Set([2, 5]) : ATTACK === "ddos" ? new Set([2, 3, 4]) : new Set([ATTACK_NODE]);
+const isAttacker = maliciousIds.has(ID) && ATTACK !== "none";
+const isMaliciousNeighbor = id => ATTACK !== "none" && maliciousIds.has(id);
 const socket = dgram.createSocket("udp4"), neighbors = new Map(), incomingLinks = new Map(), seen = new Map();
 const trust = new Map(), pendingForward = new Map();
-const counters = { controlTx: 0, controlRx: 0, dataTx: 0, dataRx: 0, controlTxPackets:0, controlRxPackets:0, dataTxPackets:0, dataRxPackets:0, generated: 0, ackReceived: 0, delivered: 0, duplicates: 0, hops: 0, delays: [], stateBytesPeak: 0, pending:0, resourceActions:0, resourceShareSum:0, resourceLevels:[0,0,0] };
+const counters = { controlTx: 0, controlRx: 0, dataTx: 0, dataRx: 0, controlTxPackets:0, controlRxPackets:0, dataTxPackets:0, dataRxPackets:0, generated: 0, ackReceived: 0, delivered: 0, duplicates: 0, hops: 0, delays: [], stateBytesPeak: 0, pending:0, resourceActions:0, resourceShareSum:0, resourceLevels:[0,0,0], attackDropped:0, attackForwarded:0, attackerSelected:0, attackRiskTP:0, attackRiskFN:0, benignRiskFP:0, benignRiskTN:0, floodInjected:0, floodDelivered:0, fakeRrepSent:0, wormholeTunnelPackets:0, arbiterDecisions:0, arbiterOverrides:0, arbiterShielded:0, arbiterWeightSum:0 };
 const isFuzzy = ARCH.startsWith("fuzzy_");
 const fuzzyTotals = {security:0,network:0,count:0};
 const logPath = path.join("/data", `${RUN_ID}-node-${ID}.jsonl`);
@@ -74,9 +97,11 @@ socket.on("message", (buf, remote) => {
     }
     incomingLinks.set(m.from,link);
     const local=ownMetrics();
+    if (isAttacker && ATTACK === "sinkhole") { local.queue=0; local.cpu=0; local.memory=0; }
     const quality=(METRICS==="M4"||METRICS==="M5")?{prr:link.prr,stability:link.stability}:undefined;
     const consistency=reportConsistency(m,link.prr);
-    reply(m.from, { kind:"hello_ack", from:ID, sentAt:m.sentAt, report:{...bundle(local),coord:{x:X,y:Y},consistency,observedPrr:link.prr}, link:quality }); return;
+    const claimedCoord = isAttacker && ATTACK === "sinkhole" ? {x:3,y:.5} : {x:X,y:Y};
+    reply(m.from, { kind:"hello_ack", from:ID, sentAt:m.sentAt, report:{...bundle(local),coord:claimedCoord,consistency,observedPrr:link.prr}, link:quality }); return;
   }
   if (m.kind === "hello_ack") {
     const old = neighbors.get(m.from) || { sent:0, ok:0 };
@@ -97,6 +122,12 @@ socket.on("message", (buf, remote) => {
   if (m.kind === "rreq") {
     if (m.path.includes(ID) || m.path.length > COUNT) return;
     const k=`r-${m.origin}-${m.seq}`; if (hasSeen(k)) return; markSeen(k);
+    if (isAttacker && ATTACK === "blackhole" && m.origin !== ID && m.destination === COUNT) {
+      // Classic route-attraction blackhole: fabricate a one-hop-to-destination
+      // RREP, then discard all data packets that reach this node.
+      send(m.origin,{kind:"route",path:[m.origin,ID,m.destination],index:0,seq:m.seq,fake:true},true);
+      counters.fakeRrepSent++;
+    }
     const p=[...m.path, ID];
     if (ID === m.destination) { const i=p.length-2; send(p[i], { kind:"route", path:p, index:i, seq:m.seq }, true); return; }
     for (const n of LINKS) if (n !== m.from) send(n, { kind:"rreq", from:ID, origin:m.origin, destination:m.destination, seq:m.seq, path:p }, true);
@@ -109,10 +140,17 @@ socket.on("message", (buf, remote) => {
   }
   if (m.kind === "data") {
     counters.dataRx += buf.length; counters.dataRxPackets++; if (hasSeen(`d-${m.origin}-${m.seq}`)) { counters.duplicates++; return; }
+    if (isAttacker && (ATTACK === "blackhole" || ATTACK === "grayhole")) {
+      const drop = ATTACK === "blackhole" || ((Number(m.seq) * 2654435761 >>> 0) / 4294967296) < GRAY_DROP;
+      if (drop) { counters.attackDropped++; return; }
+      counters.attackForwarded++;
+    }
     markSeen(`d-${m.origin}-${m.seq}`); const p=[...m.path, ID];
     if (ID === m.destination) {
       counters.delivered++; counters.goodputPayloadBytes=(counters.goodputPayloadBytes||0)+Buffer.byteLength(m.payload||"");
-      counters.hops += p.length-1; counters.delays.push(Date.now()-m.created);
+      counters.hops += p.length-1;
+      if (m.attackTraffic) counters.floodDelivered=(counters.floodDelivered||0)+1;
+      else counters.delays.push(Date.now()-m.created);
       let i=p.length-2; if (i>=0) send(p[i], { kind:"ack", origin:m.origin, destination:ID, seq:m.seq, path:p, created:m.created }, false);
       return;
     }
@@ -136,6 +174,9 @@ function score(n, report, pathSoFar, destination) {
     const t=trustRecord(n), evidence=t.observations+(report.consistencySamples||0)+(report.linkSamples||0), confidence=evidence/(evidence+5);
     const latencyQuality=1-Math.min(1,rtt/1000), linkContext=.7*prr+.3*latencyQuality;
     const securityRisk=fuzzy.security({trust:t.a/(t.a+t.b),consistency:report.consistency??.5,confidence,link:linkContext});
+    const flagged = securityRisk >= .60;
+    if (isMaliciousNeighbor(n)) flagged ? counters.attackRiskTP++ : counters.attackRiskFN++;
+    else flagged ? counters.benignRiskFP++ : counters.benignRiskTN++;
     let routeProgress=progress;
     if(ARCH==="fuzzy_geo"){
       const dest={x:3,y:.5},curr={x:X,y:Y},nxt=report.report?.coord||{};
@@ -166,13 +207,24 @@ function chooseNeighbor(pathSoFar, destination, packet = {}) {
     return {n,s,prr:report.prr??0,rtt:report.rtt??9999,queue:report.queueEwma??report.report?.queue??0,risk:f.securityRisk??.5,suitability:f.networkSuitability??0,progress:f.progress??0};
   }).filter(x=>x.s>=0).sort((a,b)=>a.n-b.n);
   if(!candidates.length)return null;
-  if(mappoModel){
+  if(mappoModel||fmappoModel){
     const obs=mappo.observation({queue:Math.min(1,counters.pending/8),urgency:packet.qosUrgency??.5,progress:Math.max(0,1-(pathSoFar.length-1)/Math.max(1,COUNT-1)),node:ID,nodeCount:COUNT,candidates});
-    const selected=mappo.select(mappoModel,obs,candidates.length),candidate=candidates[selected.candidateIndex];
+    const selected=fmappoModel?fmappo.select(fmappoModel,obs,candidates.length):mappo.select(mappoModel,obs,candidates.length);
+    if(POLICY_MODE==="hybrid"){
+      const a=arbiter.arbitrate({probabilities:selected.probabilities,candidates:candidates.map(c=>({risk:c.risk,fuzzyScore:c.s})),resources:mappo.RESOURCES,options:ARBITER_OPTIONS});
+      counters.arbiterDecisions++;counters.arbiterWeightSum+=a.overrideWeight;if(a.overridden)counters.arbiterOverrides++;if(a.shielded)counters.arbiterShielded++;
+      selected.candidateIndex=a.candidateIndex;selected.resourceIndex=a.resourceIndex;selected.resourceShare=mappoModel.resources[a.resourceIndex];
+    }
+    const candidate=candidates[selected.candidateIndex];
+    if (ID === 1 && isMaliciousNeighbor(candidate.n)) counters.attackerSelected++;
+    if (ATTACK === "wormhole" && ((ID === 2 && candidate.n === 5)||(ID === 5 && candidate.n === 2))) counters.wormholeTunnelPackets++;
     counters.resourceActions++;counters.resourceShareSum+=selected.resourceShare;counters.resourceLevels[selected.resourceIndex]++;
     return {next:candidate.n,resourceShare:selected.resourceShare};
   }
-  candidates.sort((a,b)=>b.s-a.s);counters.resourceActions++;counters.resourceShareSum++;counters.resourceLevels[1]++;return {next:candidates[0].n,resourceShare:1};
+  candidates.sort((a,b)=>b.s-a.s);counters.resourceActions++;counters.resourceShareSum++;counters.resourceLevels[1]++;
+  if (ID === 1 && isMaliciousNeighbor(candidates[0].n)) counters.attackerSelected++;
+  if (ATTACK === "wormhole" && ((ID === 2 && candidates[0].n === 5)||(ID === 5 && candidates[0].n === 2))) counters.wormholeTunnelPackets++;
+  return {next:candidates[0].n,resourceShare:1};
 }
 function sendData(to,message,resourceShare=1){
   const queueDelay=Math.ceil((counters.pending+1)*8/Math.max(.5,resourceShare));
@@ -180,7 +232,7 @@ function sendData(to,message,resourceShare=1){
 }
 function sendHello() {
   const beaconSeq=++helloSeq;
-  for (const n of LINKS) { const old=neighbors.get(n)||{sent:0,ok:0}; old.sent++; neighbors.set(n,old); send(n,{kind:"hello",from:ID,seq:beaconSeq,sentAt:Date.now(),linkReport:old.reversePrR},true); }
+  for (const n of LINKS) { const old=neighbors.get(n)||{sent:0,ok:0}; old.sent++; neighbors.set(n,old); const linkReport=isAttacker&&ATTACK==="sinkhole"?1:old.reversePrR; send(n,{kind:"hello",from:ID,seq:beaconSeq,sentAt:Date.now(),linkReport},true); }
 }
 function discover() {
   seen.clear(); const id=++seq; routes.length=0;
@@ -196,20 +248,33 @@ function dataTick() {
     trackPending(action.next,id);sendData(action.next,packet,action.resourceShare);
   }
 }
+function attackTick() {
+  if (!isAttacker || !["flooding","ddos"].includes(ATTACK) || FLOOD_PPS <= 0) return;
+  // Controlled on-network flooding: equal-rate RREQ and data injections,
+  // capped at 50 pps each to keep the experiment bounded and reproducible.
+  const id = ++seq;
+  const rreq = {kind:"rreq",from:ID,origin:ID,destination:COUNT,seq:id,path:[ID]};
+  for (const n of LINKS) send(n,rreq,true);
+  const data = {kind:"data",from:ID,origin:ID,destination:COUNT,seq:1_000_000_000+id,created:Date.now(),payload:"flood",path:[ID],qosUrgency:.5,attackTraffic:true};
+  const action=chooseNeighbor([ID],COUNT,data);
+  if(action){trackPending(action.next,data.seq);sendData(action.next,data,action.resourceShare);}
+  counters.floodInjected++;
+}
 function trackPending(next,id){const timer=setTimeout(()=>{if(pendingForward.has(id)){pendingForward.delete(id);updateTrust(next,false);}},700);pendingForward.set(id,{next,timer});}
 function finish() {
   const sorted=[...counters.delays].sort((a,b)=>a-b), p95=sorted.length?sorted[Math.min(sorted.length-1,Math.floor(sorted.length*.95))]:null;
   const localState={neighbors:[...neighbors.entries()],incomingLinks:[...incomingLinks.entries()],trust:[...trust.entries()],routes,seen:[...seen.entries()],pending:[...pendingForward.entries()].map(([seq,p])=>[seq,p.next])};
-  const result={type:"summary",arch:ARCH,metrics:METRICS,node:ID,durationSeconds:DURATION,policy:POLICY_MODE,...counters,
+  const result={type:"summary",arch:ARCH,metrics:METRICS,node:ID,durationSeconds:DURATION,policy:POLICY_MODE,attack:ATTACK,attackNode:ATTACK_NODE,isAttacker,...counters,
     pdr: ID===1 ? counters.ackReceived/Math.max(1,counters.generated) : undefined, meanDelayMs:sorted.length?sorted.reduce((a,b)=>a+b,0)/sorted.length:null,p95DelayMs:p95,
     neighborRecords:neighbors.size, stateBytes:Buffer.byteLength(JSON.stringify(localState)),
     estimatedUdpWireBytes:(counters.controlTx+counters.controlRx+counters.dataTx+counters.dataRx) +
       28 * (counters.controlTxPackets+counters.controlRxPackets+counters.dataTxPackets+counters.dataRxPackets)};
   if(isFuzzy){result.fuzzyEvalCount=fuzzyTotals.count;result.meanSecurityRisk=fuzzyTotals.count?fuzzyTotals.security/fuzzyTotals.count:null;result.meanNetworkSuitability=fuzzyTotals.count?fuzzyTotals.network/fuzzyTotals.count:null;}
-  log(result); if (ID===1) console.log(JSON.stringify(result)); process.exit(0);
+  log(result); console.log(JSON.stringify(result)); process.exit(0);
 }
 socket.bind(PORT, "0.0.0.0", () => {
-  log({type:"started",arch:ARCH,metrics:METRICS,links:LINKS,fuzzy:isFuzzy,fuzzyEngine:isFuzzy?"Mamdani-min-max-centroid-v1":null});
+  log({type:"started",arch:ARCH,policy:POLICY_MODE,arbiter:POLICY_MODE==="hybrid"?{...arbiter.DEFAULTS,...ARBITER_OPTIONS}:null,metrics:METRICS,links:LINKS,fuzzy:isFuzzy,fuzzyEngine:isFuzzy?"Mamdani-min-max-centroid-v1":null,attack:ATTACK,attackNode:ATTACK_NODE,isAttacker});
   setInterval(sendHello,500); discover(); setInterval(discover,5000); setInterval(dataTick,1000/Math.max(1,RATE));
+  if (isAttacker && ["flooding","ddos"].includes(ATTACK)) setInterval(attackTick,1000/Math.max(1,FLOOD_PPS));
   setTimeout(finish,DURATION*1000);
 });

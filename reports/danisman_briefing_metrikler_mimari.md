@@ -47,7 +47,7 @@ Bu blok aday komşu `n` için aşağıdaki yerel değerlendirmeleri kullanır:
 3. **Confidence(n):** Trust ve consistency kararlarının kaç gözleme dayandığı; yeni komşuda belirsizliği ifade eder.
 4. **Link context(n):** Yerel PRR ve RTT’den türetilen, bağlantı bağlamı. Prototipte `0,7 × PRR + 0,3 × RTT kalite` biçiminde birleşik girdi kullanıldı.
 
-Çıktı **Security Risk Score [0,1]** olur. Bu çıktı, adayın rota açısından risk sıralamasına girer; tek başına saldırı kanıtı değildir. Güvenlik FIS’i gerçek blackhole/greyhole saldırganı ile Docker’da doğrulanmadı.
+Çıktı **Security Risk Score [0,1]** olur. Sonraki kontrollü Docker saldırı matrisi risk skorunu F1/recall/FPR ile inceledi; risk tek başına saldırı kanıtı değildir ve çalışan seçim yolunda sert next-hop bloklama yoktur. Sonuçlar [saldırı karar raporundadır](saldiri_matrisi_srs_mimari_karari.md).
 
 ### B. Network Fuzzy → Network Suitability Score
 
@@ -141,3 +141,7 @@ Bu nedenle SRS teknoloji kararı “C++20 düğüm/FIS + Python/PyTorch eğitim 
 - M2–M5 ve üç Fuzzy varyantının ilk matrisi: `reports/turkce_karar_raporu.md`, `data/fuzzy_architecture_summary.csv`.
 - Dil/teknoloji ölçümü: `reports/dil_teknoloji_karsilastirma_raporu.md`, `data/language_summary.csv`.
 - MAPPO eğitim ve üç varyant Docker sonuçları: `reports/mappo_fuzzy_tam_sistem_raporu.md`, `results/mappo_evaluation.json`, `data/mappo_live_summary.csv`.
+
+## 11. Saldırı dayanıklılığı testleri
+
+Üç çift-Mamdani mimari ve iki politika, altı saldırı ile temiz taban koşulunda karşılaştırılmıştır. 126 koşunun PDR/gecikme/overhead ve FIS risk tanı sonuçları, teknoloji kararı ve sınırlamalar [danışman raporunda](saldiri_matrisi_srs_mimari_karari.md) verilir. Bu saldırı testi Node.js 24 ve Docker UDP ile uygulama düzeyinde yapılmıştır; gerçek kablosuz saldırı başarısı değildir.

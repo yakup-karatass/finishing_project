@@ -97,3 +97,6 @@
                     | - MAPPO reward ve policy update              |
                     +----------------------------------------------+
 
+## Saldırı matrisi ve prototip kanıtı
+
+Üç Mamdani mimari varyantı Fuzzy-only ve eğitilmiş MAPPO politikalarıyla Blackhole, Greyhole, Sinkhole, Wormhole, Flooding ve DDoS koşullarında Docker UDP sanal düğümlerinde test edilmiştir. Sonuçlar, saldırı tanımları ve deney sınırlamaları [saldırı karar raporunda](reports/saldiri_matrisi_srs_mimari_karari.md) yer alır. Bu matris M2’yi sabit tutar; PHY/MAC düzeyinde kablosuz saldırı doğrulaması değildir.
