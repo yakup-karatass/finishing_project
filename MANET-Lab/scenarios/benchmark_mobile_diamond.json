@@ -1,0 +1,76 @@
+{
+  "name": "Mobile two-hop diamond",
+  "description": "Random Walk at 0.15-0.30 m/s, matched 80 m range and UDP workload.",
+  "nodes": [
+    {
+      "node_id": 0,
+      "role": "source",
+      "position": {
+        "x": 50,
+        "y": 100,
+        "z": 0
+      }
+    },
+    {
+      "node_id": 1,
+      "role": "normal",
+      "position": {
+        "x": 100,
+        "y": 150,
+        "z": 0
+      }
+    },
+    {
+      "node_id": 2,
+      "role": "normal",
+      "position": {
+        "x": 100,
+        "y": 50,
+        "z": 0
+      }
+    },
+    {
+      "node_id": 3,
+      "role": "destination",
+      "position": {
+        "x": 150,
+        "y": 100,
+        "z": 0
+      }
+    }
+  ],
+  "mobility": {
+    "model": "random_walk",
+    "area_width_m": 500,
+    "area_height_m": 500,
+    "min_speed_mps": 0.15,
+    "max_speed_mps": 0.3
+  },
+  "attack": {
+    "attack_type": "none"
+  },
+  "traffic": {
+    "flows": [
+      {
+        "flow_id": 0,
+        "source_id": 0,
+        "destination_id": 3,
+        "protocol": "udp",
+        "pattern": "cbr",
+        "packet_size_bytes": 512,
+        "data_rate_kbps": 100,
+        "start_time_s": 5,
+        "end_time_s": 29
+      }
+    ]
+  },
+  "simulation": {
+    "simulator": "ns3",
+    "algorithm_id": "aodv",
+    "duration_s": 30,
+    "decision_interval_s": 0.1,
+    "metrics_interval_s": 1,
+    "seed": 42,
+    "enable_visualization": false
+  }
+}

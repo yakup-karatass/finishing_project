@@ -1,0 +1,40 @@
+QTabWidget::pane {
+    border: 1px solid #30445C;
+    background-color: #142131;
+}
+
+QTabBar::tab {
+    background-color: #182334;
+    color: #94A3B8;
+    padding: 10px 20px;
+    border: 1px solid #30445C;
+}
+
+QTabBar::tab:selected {
+    background-color: #254E78;
+    color: #FFFFFF;
+}
+
+QTableWidget {
+    background-color: #142131;
+    color: #E2E8F0;
+    gridline-color: #30445C;
+    border: 1px solid #30445C;
+    selection-background-color: #254E78;
+}
+
+QHeaderView::section {
+    background-color: #182334;
+    color: #CBD5E1;
+    border: 1px solid #30445C;
+    padding: 8px;
+    font-weight: bold;
+}
+
+QSplitter::handle {
+    background-color: #30445C;
+}
+
+QSplitter::handle:hover {
+    background-color: #438ACC;
+}

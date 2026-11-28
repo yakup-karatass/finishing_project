@@ -1,0 +1,11 @@
+{
+  "shared_app": true,
+  "algorithms": ["aodv", "olsr", "random_routing", "etx_routing"],
+  "seeds": [42, 43, 44, 45, 46],
+  "scenarios": [
+    {"name": "static_chain", "scenario": "benchmark_chain.json", "range_m": 80},
+    {"name": "static_diamond", "scenario": "benchmark_diamond.json", "range_m": 80},
+    {"name": "mobile_chain", "scenario": "benchmark_mobile_chain.json", "range_m": 80},
+    {"name": "mobile_diamond", "scenario": "benchmark_mobile_diamond.json", "range_m": 80}
+  ]
+}

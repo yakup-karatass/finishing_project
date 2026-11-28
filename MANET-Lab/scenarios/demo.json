@@ -1,0 +1,134 @@
+{
+    "schema_version": "1.0",
+    "name": "Demo MANET Scenario",
+    "description": "Six nodes with one malicious node",
+    "nodes": [
+        {
+            "node_id": 0,
+            "role": "source",
+            "position": {
+                "x": 50.0,
+                "y": 250.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        },
+        {
+            "node_id": 1,
+            "role": "normal",
+            "position": {
+                "x": 150.0,
+                "y": 100.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        },
+        {
+            "node_id": 2,
+            "role": "malicious",
+            "position": {
+                "x": 150.0,
+                "y": 400.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        },
+        {
+            "node_id": 3,
+            "role": "normal",
+            "position": {
+                "x": 300.0,
+                "y": 100.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        },
+        {
+            "node_id": 4,
+            "role": "normal",
+            "position": {
+                "x": 300.0,
+                "y": 400.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        },
+        {
+            "node_id": 5,
+            "role": "destination",
+            "position": {
+                "x": 450.0,
+                "y": 250.0,
+                "z": 0.0
+            },
+            "speed_mps": 0.0,
+            "tx_power_dbm": 20.0,
+            "enabled": true
+        }
+    ],
+    "attack": {
+        "attack_type": "grayhole",
+        "malicious_node_ids": [
+            2
+        ],
+        "start_time_s": 20.0,
+        "end_time_s": null,
+        "packet_drop_probability": 0.5
+    },
+    "mobility": {
+        "model": "static",
+        "area_width_m": 500.0,
+        "area_height_m": 500.0,
+        "min_speed_mps": 0.0,
+        "max_speed_mps": 5.0,
+        "pause_time_s": 1.0
+    },
+    "network": {
+        "wifi_standard": "802.11g",
+        "frequency_ghz": 2.4,
+        "channel_width_mhz": 20,
+        "tx_power_dbm": 20.0,
+        "noise_figure_db": 7.0,
+        "propagation_model": "log_distance",
+        "fading_model": "none",
+        "path_loss_exponent": 3.0,
+        "max_queue_packets": 100
+    },
+    "traffic": {
+        "flows": [
+            {
+                "flow_id": 0,
+                "source_id": 0,
+                "destination_id": 5,
+                "protocol": "udp",
+                "pattern": "cbr",
+                "packet_size_bytes": 512,
+                "data_rate_kbps": 100.0,
+                "start_time_s": 1.0,
+                "end_time_s": null
+            }
+        ]
+    },
+    "simulation": {
+        "simulator": "mock",
+        "algorithm_id": "random_routing",
+        "mode": "evaluation",
+        "duration_s": 120.0,
+        "decision_interval_s": 0.1,
+        "metrics_interval_s": 1.0,
+        "seed": 42,
+        "repetitions": 1,
+        "enable_visualization": true,
+        "enable_pcap": false
+    }
+}

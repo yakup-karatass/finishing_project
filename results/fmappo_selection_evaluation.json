@@ -1,0 +1,488 @@
+{
+  "protocol": "synthetic stochastic forwarding env, attackModel v2 (30% episodes: route-attraction blackhole or 30-80% grayhole on node 2 or 3), greedy policies, held-out seeds",
+  "seed": 9100000,
+  "episodes": 2000,
+  "packetsPerEpisode": 20,
+  "rows": [
+    {
+      "architecture": "fuzzy_main",
+      "policy": "fuzzy_only",
+      "episodes": 2000,
+      "pdr": 0.58695,
+      "pdrBenign": 0.6314578910120311,
+      "pdrBlackhole": 0.4398360655737705,
+      "pdrGrayhole": 0.5230496453900709,
+      "attackerPathRate": 0.31090289608177174,
+      "meanDelayMs": 208.43343291584102,
+      "p95DelayMs": 291.4106884691492,
+      "meanHops": 2.492400000000004,
+      "meanResource": 1,
+      "resourceLevels": [
+        0,
+        1,
+        0
+      ],
+      "meanRisk": 0.3301662560832921
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "mappo_v1 (first method)",
+      "episodes": 2000,
+      "pdr": 0.6015,
+      "pdrBenign": 0.6369780608634111,
+      "pdrBlackhole": 0.4837704918032787,
+      "pdrGrayhole": 0.551063829787234,
+      "attackerPathRate": 0.262350936967632,
+      "meanDelayMs": 224.47607180022365,
+      "p95DelayMs": 388.0875446950587,
+      "meanHops": 2.524900000000003,
+      "meanResource": 0.9272816666666656,
+      "resourceLevels": [
+        0.5421798883124084,
+        0.0740425363380728,
+        0.3837775753495188
+      ],
+      "meanRisk": 0.32280952984935307
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "mappo_v2",
+      "episodes": 2000,
+      "pdr": 0.612675,
+      "pdrBenign": 0.6390304317055909,
+      "pdrBlackhole": 0.5450819672131147,
+      "pdrGrayhole": 0.5537234042553192,
+      "attackerPathRate": 0.19940374787052811,
+      "meanDelayMs": 227.6173295059796,
+      "p95DelayMs": 390.96586993733274,
+      "meanHops": 2.5533249999999987,
+      "meanResource": 0.9387237499999996,
+      "resourceLevels": [
+        0.5471199318535634,
+        0.03973250565439182,
+        0.4131475624920447
+      ],
+      "meanRisk": 0.31426868307701644
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "mappo_v2_freward",
+      "episodes": 2000,
+      "pdr": 0.586575,
+      "pdrBenign": 0.607997169143666,
+      "pdrBlackhole": 0.5267213114754098,
+      "pdrGrayhole": 0.5439716312056737,
+      "attackerPathRate": 0.1540885860306644,
+      "meanDelayMs": 256.4117925645687,
+      "p95DelayMs": 517.1179697064825,
+      "meanHops": 2.523349999999999,
+      "meanResource": 1.098854583333334,
+      "resourceLevels": [
+        0.35716408742346484,
+        0,
+        0.6428359125765352
+      ],
+      "meanRisk": 0.3150383322293778
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "mappo_v2_gate",
+      "episodes": 2000,
+      "pdr": 0.612325,
+      "pdrBenign": 0.6406581740976646,
+      "pdrBlackhole": 0.5321311475409836,
+      "pdrGrayhole": 0.5570921985815603,
+      "attackerPathRate": 0.20996592844974446,
+      "meanDelayMs": 227.57859725738894,
+      "p95DelayMs": 386.84647835018546,
+      "meanHops": 2.552399999999999,
+      "meanResource": 0.9399297916666655,
+      "resourceLevels": [
+        0.5473867732330355,
+        0.03704356683905344,
+        0.415569659927911
+      ],
+      "meanRisk": 0.31514044694434523
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "fmappo_anfis",
+      "episodes": 2000,
+      "pdr": 0.61,
+      "pdrBenign": 0.6290870488322717,
+      "pdrBlackhole": 0.5531147540983606,
+      "pdrGrayhole": 0.5758865248226951,
+      "attackerPathRate": 0.1362862010221465,
+      "meanDelayMs": 227.7523059069612,
+      "p95DelayMs": 388.4356958803076,
+      "meanHops": 2.5526499999999968,
+      "meanResource": 1.0093537500000003,
+      "resourceLevels": [
+        0.3369145789669559,
+        0.2903845023798797,
+        0.37270091865316435
+      ],
+      "meanRisk": 0.30681420842688034
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "fmappo_anfis_gate",
+      "episodes": 2000,
+      "pdr": 0.612275,
+      "pdrBenign": 0.6334041047416844,
+      "pdrBlackhole": 0.5478688524590164,
+      "pdrGrayhole": 0.576063829787234,
+      "attackerPathRate": 0.14420783645655877,
+      "meanDelayMs": 230.36970969790138,
+      "p95DelayMs": 394.45323983202314,
+      "meanHops": 2.5552749999999995,
+      "meanResource": 0.9853145833333324,
+      "resourceLevels": [
+        0.4067859623719561,
+        0.21815655849174748,
+        0.3750574791362965
+      ],
+      "meanRisk": 0.305587057716331
+    },
+    {
+      "architecture": "fuzzy_main",
+      "policy": "fmappo_full",
+      "episodes": 2000,
+      "pdr": 0.581975,
+      "pdrBenign": 0.5964614295824487,
+      "pdrBlackhole": 0.5440983606557377,
+      "pdrGrayhole": 0.550354609929078,
+      "attackerPathRate": 0.10434412265758092,
+      "meanDelayMs": 250.71055285107465,
+      "p95DelayMs": 491.5988703310604,
+      "meanHops": 2.5222000000000033,
+      "meanResource": 1.1309437500000004,
+      "resourceLevels": [
+        0.2948219808104036,
+        0.025116961382919672,
+        0.6800610578066767
+      ],
+      "meanRisk": 0.31639556881567343
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "fuzzy_only",
+      "episodes": 2000,
+      "pdr": 0.590275,
+      "pdrBenign": 0.6367383512544803,
+      "pdrBlackhole": 0.44735973597359735,
+      "pdrGrayhole": 0.5190397350993378,
+      "attackerPathRate": 0.31495867768595043,
+      "meanDelayMs": 208.4195669807716,
+      "p95DelayMs": 292.1267988152802,
+      "meanHops": 2.494575000000002,
+      "meanResource": 1,
+      "resourceLevels": [
+        0,
+        1,
+        0
+      ],
+      "meanRisk": 0.32626327705147656
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "mappo_v1 (first method)",
+      "episodes": 2000,
+      "pdr": 0.59655,
+      "pdrBenign": 0.6340501792114696,
+      "pdrBlackhole": 0.48316831683168315,
+      "pdrGrayhole": 0.5370860927152318,
+      "attackerPathRate": 0.26520661157024794,
+      "meanDelayMs": 223.74607366020558,
+      "p95DelayMs": 391.0639214010681,
+      "meanHops": 2.515900000000004,
+      "meanResource": 1.0296450000000001,
+      "resourceLevels": [
+        0.42359592988592554,
+        0.0308835804284749,
+        0.5455204896855996
+      ],
+      "meanRisk": 0.31692162139237456
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "mappo_v2",
+      "episodes": 2000,
+      "pdr": 0.60935,
+      "pdrBenign": 0.6352688172043011,
+      "pdrBlackhole": 0.5463696369636963,
+      "pdrGrayhole": 0.5528145695364238,
+      "attackerPathRate": 0.20710743801652892,
+      "meanDelayMs": 228.1282377932521,
+      "p95DelayMs": 402.09226159682635,
+      "meanHops": 2.5403750000000005,
+      "meanResource": 0.9686297916666663,
+      "resourceLevels": [
+        0.5116469025242336,
+        0.02400236185602519,
+        0.46435073561974116
+      ],
+      "meanRisk": 0.3123556058442761
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "mappo_v2_freward",
+      "episodes": 2000,
+      "pdr": 0.582025,
+      "pdrBenign": 0.6021146953405018,
+      "pdrBlackhole": 0.5429042904290429,
+      "pdrGrayhole": 0.528476821192053,
+      "attackerPathRate": 0.16272727272727272,
+      "meanDelayMs": 249.22376399556083,
+      "p95DelayMs": 509.02117697831534,
+      "meanHops": 2.5077749999999996,
+      "meanResource": 1.1478283333333366,
+      "resourceLevels": [
+        0.29575021682567215,
+        0.000009968996421130285,
+        0.7042398141779067
+      ],
+      "meanRisk": 0.3139772198704891
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "mappo_v2_gate",
+      "episodes": 2000,
+      "pdr": 0.607725,
+      "pdrBenign": 0.6373835125448029,
+      "pdrBlackhole": 0.526072607260726,
+      "pdrGrayhole": 0.5526490066225166,
+      "attackerPathRate": 0.22950413223140495,
+      "meanDelayMs": 225.9741785072268,
+      "p95DelayMs": 394.0404175607631,
+      "meanHops": 2.5336749999999983,
+      "meanResource": 0.9542841666666658,
+      "resourceLevels": [
+        0.5424531559888305,
+        0,
+        0.4575468440111696
+      ],
+      "meanRisk": 0.3159084606964868
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "fmappo_anfis",
+      "episodes": 2000,
+      "pdr": 0.61045,
+      "pdrBenign": 0.634910394265233,
+      "pdrBlackhole": 0.5437293729372937,
+      "pdrGrayhole": 0.5644039735099338,
+      "attackerPathRate": 0.18066115702479338,
+      "meanDelayMs": 228.34321849956217,
+      "p95DelayMs": 403.44145542165404,
+      "meanHops": 2.545674999999998,
+      "meanResource": 0.9945225000000022,
+      "resourceLevels": [
+        0.391742857984621,
+        0.21583666414605163,
+        0.3924204778693274
+      ],
+      "meanRisk": 0.3073780835210693
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "fmappo_anfis_gate",
+      "episodes": 2000,
+      "pdr": 0.61365,
+      "pdrBenign": 0.6326881720430108,
+      "pdrBlackhole": 0.5731023102310231,
+      "pdrGrayhole": 0.5663907284768211,
+      "attackerPathRate": 0.13008264462809918,
+      "meanDelayMs": 224.4336232293577,
+      "p95DelayMs": 375.6761766135693,
+      "meanHops": 2.5550999999999964,
+      "meanResource": 1.0075250000000004,
+      "resourceLevels": [
+        0.28835466322257447,
+        0.39654025282767796,
+        0.31510508394974757
+      ],
+      "meanRisk": 0.3013696245391314
+    },
+    {
+      "architecture": "fuzzy_compact",
+      "policy": "fmappo_full",
+      "episodes": 2000,
+      "pdr": 0.5975,
+      "pdrBenign": 0.6131899641577061,
+      "pdrBlackhole": 0.5702970297029702,
+      "pdrGrayhole": 0.552317880794702,
+      "attackerPathRate": 0.11652892561983472,
+      "meanDelayMs": 245.32825111526247,
+      "p95DelayMs": 481.7942814126353,
+      "meanHops": 2.5363749999999987,
+      "meanResource": 1.0809418750000026,
+      "resourceLevels": [
+        0.34419200630821545,
+        0.06793159528855157,
+        0.5878763984032329
+      ],
+      "meanRisk": 0.3063926323788189
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "fuzzy_only",
+      "episodes": 2000,
+      "pdr": 0.608625,
+      "pdrBenign": 0.6322400558269365,
+      "pdrBlackhole": 0.5277372262773723,
+      "pdrGrayhole": 0.5687713310580205,
+      "attackerPathRate": 0.15264550264550264,
+      "meanDelayMs": 221.24187729843803,
+      "p95DelayMs": 329.9524314963444,
+      "meanHops": 2.545749999999999,
+      "meanResource": 1,
+      "resourceLevels": [
+        0,
+        1,
+        0
+      ],
+      "meanRisk": 0.30466540116508334
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "mappo_v1 (first method)",
+      "episodes": 2000,
+      "pdr": 0.61765,
+      "pdrBenign": 0.645324494068388,
+      "pdrBlackhole": 0.527007299270073,
+      "pdrGrayhole": 0.5670648464163822,
+      "attackerPathRate": 0.21984126984126984,
+      "meanDelayMs": 233.1110941209686,
+      "p95DelayMs": 408.3153447059484,
+      "meanHops": 2.553675000000004,
+      "meanResource": 0.916333958333335,
+      "resourceLevels": [
+        0.5933018101363721,
+        0.015125260653763694,
+        0.3915729292098642
+      ],
+      "meanRisk": 0.3109562241685956
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "mappo_v2",
+      "episodes": 2000,
+      "pdr": 0.6172,
+      "pdrBenign": 0.6415212840195395,
+      "pdrBlackhole": 0.5363138686131387,
+      "pdrGrayhole": 0.5738907849829351,
+      "attackerPathRate": 0.1865079365079365,
+      "meanDelayMs": 233.1843647132955,
+      "p95DelayMs": 410.5011020575578,
+      "meanHops": 2.560525000000001,
+      "meanResource": 0.9058995833333353,
+      "resourceLevels": [
+        0.5577664736723914,
+        0.09889573427324475,
+        0.3433377920543639
+      ],
+      "meanRisk": 0.3079689960539573
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "mappo_v2_freward",
+      "episodes": 2000,
+      "pdr": 0.579125,
+      "pdrBenign": 0.6054082344731333,
+      "pdrBlackhole": 0.4864963503649635,
+      "pdrGrayhole": 0.5372013651877133,
+      "attackerPathRate": 0.20908289241622574,
+      "meanDelayMs": 250.6814827061298,
+      "p95DelayMs": 503.27149937797253,
+      "meanHops": 2.4975000000000023,
+      "meanResource": 1.118270833333335,
+      "resourceLevels": [
+        0.3350950950950951,
+        0,
+        0.664904904904905
+      ],
+      "meanRisk": 0.32032730047114283
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "mappo_v2_gate",
+      "episodes": 2000,
+      "pdr": 0.61255,
+      "pdrBenign": 0.6411025819958129,
+      "pdrBlackhole": 0.5167883211678832,
+      "pdrGrayhole": 0.562457337883959,
+      "attackerPathRate": 0.2070546737213404,
+      "meanDelayMs": 232.13370390087732,
+      "p95DelayMs": 414.47899766860087,
+      "meanHops": 2.5506000000000046,
+      "meanResource": 0.942610208333331,
+      "resourceLevels": [
+        0.4996765466948953,
+        0.12640163098878696,
+        0.3739218223163177
+      ],
+      "meanRisk": 0.31043293324588606
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "fmappo_anfis",
+      "episodes": 2000,
+      "pdr": 0.6107,
+      "pdrBenign": 0.63182135380321,
+      "pdrBlackhole": 0.535948905109489,
+      "pdrGrayhole": 0.5773037542662116,
+      "attackerPathRate": 0.1742504409171076,
+      "meanDelayMs": 236.77615138559088,
+      "p95DelayMs": 439.3832252717311,
+      "meanHops": 2.5458250000000033,
+      "meanResource": 0.9610216666666646,
+      "resourceLevels": [
+        0.42445965453242074,
+        0.2531104848133709,
+        0.32242986065420837
+      ],
+      "meanRisk": 0.30550247064826996
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "fmappo_anfis_gate",
+      "episodes": 2000,
+      "pdr": 0.600825,
+      "pdrBenign": 0.6231332868108862,
+      "pdrBlackhole": 0.5173357664233577,
+      "pdrGrayhole": 0.5697952218430035,
+      "attackerPathRate": 0.18059964726631395,
+      "meanDelayMs": 236.8082298850213,
+      "p95DelayMs": 459.1488415360566,
+      "meanHops": 2.5311000000000026,
+      "meanResource": 1.0122718750000002,
+      "resourceLevels": [
+        0.36269803642685,
+        0.23152976966536287,
+        0.4057721939077871
+      ],
+      "meanRisk": 0.3082076138574185
+    },
+    {
+      "architecture": "fuzzy_geo",
+      "policy": "fmappo_full",
+      "episodes": 2000,
+      "pdr": 0.5865,
+      "pdrBenign": 0.6100488485694348,
+      "pdrBlackhole": 0.5078467153284671,
+      "pdrGrayhole": 0.5448805460750853,
+      "attackerPathRate": 0.1810405643738977,
+      "meanDelayMs": 244.3622813064927,
+      "p95DelayMs": 476.71189535018084,
+      "meanHops": 2.5124500000000003,
+      "meanResource": 1.0888285416666668,
+      "resourceLevels": [
+        0.3398077573683058,
+        0.05664789349041772,
+        0.6035443491412764
+      ],
+      "meanRisk": 0.3136252901184353
+    }
+  ]
+}

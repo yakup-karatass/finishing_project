@@ -67,7 +67,7 @@ Her politika/varyantta **3 tekrar × 20 saniye**, saniyede 5 kaynak paketi hedef
 
 ### Ana Fuzzy + MAPPO
 
-Ana `architecture.md` yapısına en yakın uygulamadır: trust, rapor tutarlılığı, kanıt güveni, PRR/RTT bağlamı, ağ uygunluğu, rota keşfi ve MAPPO eylemi aynı veri yolunda çalışır. Canlı PDR fuzzy-only tabana çok yakındır; gecikme düşüktür. SRS prototipi için ana aday olarak tutulabilir, ancak öğrenilmiş politikanın üstünlüğü kanıtlanmış değildir.
+SRS prototipi için ana architecture.md varyantı referans tutulabilir; MAPPO ölçümleri mimariye göre değişti. Önceki Docker MAPPO temiz ağ koşusu saldırgan kullanmadı; yeni saldırı matrisi ve sonuçları [ayrı karar raporundadır](saldiri_matrisi_srs_mimari_karari.md). Gerçek enerji maliyeti ve kablosuz davranış ns-3 veya fiziksel Wi-Fi ile kalibre edilmelidir.
 
 ### Kompakt Fuzzy + MAPPO
 
@@ -79,7 +79,7 @@ Konumdan hedefe ilerlemeyi fuzzy uygunluk ve aktör gözleminde kullanır. Canl�
 
 ## 6. Karar ve SRS önerisi
 
-Bu çalışma, **Mamdani Fuzzy + MAPPO next-hop prototipinin üç varyantta da eğitilip çalıştırılabildiğini** gösterir. Tam sistemin üretim/akademik doğrulaması tamamlandı denemez: kaynak eylemi tek düzeye yığıldı, Docker ağında saldırgan düğüm yok, fiziksel kablosuz kanal yok ve MAPPO eğitim ortamının PRR/kayıp değerleri gerçek ölçümden öğrenilmedi.
+Bu raporun ilk Mamdani Fuzzy + MAPPO karşılaştırması, üç varyantın eğitilip çalıştırılabildiğini gösterir. O sürümde kaynak eylemi tek düzeye yığıldı ve Docker saldırgan içermiyordu. Ayrı Blackhole/Greyhole/Sinkhole/Wormhole/Flooding/DDoS matrisi [saldırı karar raporunda](saldiri_matrisi_srs_mimari_karari.md) bulunur.
 
 SRS’de şu an için şu ayrım önerilir:
 
@@ -91,7 +91,7 @@ SRS’de şu an için şu ayrım önerilir:
 
 ## 7. Testin sınırları
 
-Docker köprüsü gerçek UDP soket ve Linux süreç davranışını sağlar, kablosuz PHY/MAC emülasyonu değildir. CBR, SINR, kanal çakışması, PHY hızı, fiziksel hareket ve pasif Watchdog ölçülmedi. Canlı Docker koşularında blackhole/greyhole saldırısı yoktur. Kötü niyetli kayıp yalnızca stochastic eğitim ortamında modellendi. Bu nedenle güvenlik saldırısı tespiti sonucu veya saha kablosuz performansı olarak yorumlanamaz.
+MAPPO temiz ağ Docker matrisi saldırgan içermiyordu; sonraki kontrollü saldırı matrisi [ayrı raporda](saldiri_matrisi_srs_mimari_karari.md) yer alır. Bu Docker testleri PHY/MAC emülasyonu değildir; CBR, SINR, kanal çakışması, PHY hızı, fiziksel hareket ve pasif Watchdog ölçülmedi.
 
 Yalnız üç tekrar vardır; farkların güven aralıkları ve istatistiksel anlamlılığı hesaplanmadı. Mevcut kontrol/aktör karşılaştırması, sabit beş düğüm topolojisinde uygulama düzeyi PoC’dir.
 
@@ -157,6 +157,6 @@ Canlı Docker sonucu mimariye bağlı: ana mimaride PDR aynı düzeyde, gecikme 
 
 Daha fazla eğitim ve daha dengeli kaynak cezası, tek düzeyli eylem çökmesini giderdi; fakat tüm mimarileri iyileştirmedi. Stokastik simülatörde küçük PDR artışı gecikme artışıyla geldi. UDP testinde ana mimari gecikme açısından olumlu, kompakt mimari PDR açısından olumsuz, coğrafi mimari PDR açısından olumlu sonuç verdi. Bu nedenle “daha uzun eğitim her zaman daha iyi” sonucu çıkarılamaz ve üç varyant için tek bir kazanan ilan edilemez.
 
-SRS prototipi için ana `architecture.md` varyantını referans tutup MAPPO'yu devam ettirmek uygundur; ancak enerji maliyeti gerçek radyo ölçümleriyle kalibre edilmeli, trafik urgency/yük seviyeleri çeşitlendirilmeli ve en az 10–20 bağımsız tekrar veya ns-3/Mininet-WiFi gibi radyo/ağ emülasyonu ile yeniden ölçülmelidir. Mevcut Docker testi gerçek UDP süreçleri kullanır, fiziksel kablosuz kanal, airtime, enerji tüketimi veya saldırgan düğüm kullanmaz.
+SRS prototipi için ana architecture.md varyantı referans tutup MAPPO’yu devam ettirmek uygundur; enerji maliyeti gerçek radyo ölçümleriyle kalibre edilmelidir. Önceki MAPPO Docker temiz ağ testi saldırgan kullanmadı; kontrollü saldırı matrisi ve sonuçları ayrı [karar raporundadır](saldiri_matrisi_srs_mimari_karari.md). Fiziksel kablosuz kanal, airtime, enerji ve saldırı savunması için ns-3/fiziksel Wi-Fi gerekir.
 
 Yeni değerlendirme verisi: `results/mappo_1024_evaluation.json`. Üç tohumlu 256 güncelleme doğrulamaları: `results/validation-seed-4952037.json` ve `results/validation-seed-4952049.json`. Canlı matris özeti: `data/mappo_live_summary.csv`; ham kayıtlar `data/mappo-fuzzy_*` JSONL dosyalarıdır.

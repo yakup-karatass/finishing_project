@@ -121,3 +121,6 @@ Pooled PDR, üç tekrar boyunca kaynak ACK sayısının üretilen paket sayısı
 - Mimari varyantları ve metriklerin açıklaması: `architectures/architecture-options.md`.
 - Deney sınırları: `testbed/README.md`.
 
+## 10. Sonraki güvenlik doğrulaması
+
+Üç Fuzzy mimariyi Fuzzy-only ve MAPPO politikalarıyla saldırı altında test eden ek matrisin ayrıntılı sonuçları [saldırı karar raporunda](saldiri_matrisi_srs_mimari_karari.md) bulunur. İlk Fuzzy/M2-M5 sonuçlarıyla karıştırılmamalıdır: saldırı matrisi yalnızca M2 kullanır ve Docker UDP uygulama emülasyonudur.

@@ -62,4 +62,4 @@ const networkRules = [
 ];
 function security(input) { return infer(input,securityRules,"risk"); }
 function network(input) { return infer(input,networkRules,"suitability"); }
-module.exports={security,network,trap,sets,securityRules,networkRules};
+module.exports={security,network,infer,trap,sets,securityRules,networkRules};
