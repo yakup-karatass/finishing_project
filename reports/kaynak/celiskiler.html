@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SDD Çelişki Raporu</title>
+<style>
+@page { size: A4; margin: 2.2cm 2cm 2cm 2.2cm; }
+body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; text-align: justify; }
+h1 { font-size: 15pt; text-align: center; margin: 0 0 6pt 0; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt 0; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt 0; }
+p { margin: 0 0 6pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt 0; }
+th { background: #0B4F8C; color: #FFFFFF; font-weight: normal; border: 1px solid #000; padding: 3pt 4pt; font-size: 10.5pt; text-align: center; }
+td { border: 1px solid #000; padding: 3pt 4pt; font-size: 10.5pt; vertical-align: top; text-align: left; }
+tr.alt td { background: #CFE2F3; }
+td.c { text-align: center; }
+.list td { border: none; font-size: 12pt; padding: 1pt 2pt; }
+.list td.pg { text-align: right; width: 1.2cm; }
+.list { margin-bottom: 4pt; }
+.note { font-size: 10.5pt; }
+.box { border: 1px solid #0B4F8C; padding: 5pt 7pt; margin: 4pt 0 10pt 0; font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<h1>SDD Raporu – Çelişki Kontrolü ve Liste Sayfaları</h1>
+<p style="text-align:center">Kontrol edilen belge: SDD_Raporu-1.pdf (52 sayfa) · 28 Kasım 2026</p>
+
+<h2>1. Özet</h2>
+<p>Bölüm 3 diğer bölümlerle büyük ölçüde uyumlu: sayılar (HELLO 1 s / 3,5 s, 384–448 bayt/s, 0,1 s karar aralığı, 120 s zaman aşımı, risk kapısı gücü 4, 12/16/20 dBm, 10–22 dBm, tohumlar 1001–1010 / 42–51, 236 test) Bölüm 4, 5 ve 6 ile aynı. Kalan sorunların çoğu Bölüm 1'de ve Bölüm 4–6 arasındaki tablo uyumunda. Aşağıda 31 madde var: 12 içerik çelişkisi (önce düzeltilmeli), 11 sayı/atıf uyumsuzluğu, 8 biçim sorunu. Sayfa numaraları PDF sayfa numaralarıdır.</p>
+
+<h2>2. İçerik Çelişkileri (öncelikli)</h2>
+<table>
+<tr><th style="width:4%">No</th><th style="width:16%">Yer</th><th style="width:40%">Sorun</th><th style="width:40%">Düzeltme önerisi</th></tr>
+
+<tr><td class="c">1</td><td>1.2 "Planlanan / Doğrulanacak Bileşenler" (s.11)</td><td>Fuzzy-MAPPO'nun Test Ortamı'na bağlanması ve PyTorch eğitim hattı "planlanan" diye yazılmış. Bölüm 3.2, Tablo 4.1 (SC-07 "Test edildi"), 5.7, 6.4.6 ve NS3-TC-P08 ise bunların yapıldığını ve test edildiğini söylüyor.</td><td>Madde başlığını "Belirsiz/Planlanan Bileşenler" yerine "Bileşenlerin Durumu" yapın. Metin: "Fuzzy-MAPPO karar çekirdeği Test Ortamı'na eklenti olarak bağlanmış ve ns-3'te test edilmiştir. PyTorch tabanlı ns-3 içi eğitim hattı kurulmuş ve 10 bölümlük eğitimle doğrulanmıştır (Bölüm 6.4.6). ns-3 Python bağları kullanılmamaktadır."</td></tr>
+
+<tr class="alt"><td class="c">2</td><td>Şekil 4.1 açıklaması (s.28)</td><td>Şeklin altında "turuncu = ekip algoritması (Python/PyTorch, entegrasyon aşamasında)" yazıyor. Tablo 4.1'de aynı bileşenler "Test edildi".</td><td>Şekildeki yazıyı "turuncu = ekip algoritması (Python/PyTorch)" yapın.</td></tr>
+
+<tr><td class="c">3</td><td>1.1 tablo (s.8) ve 1.3 kanıt sınıfları (s.13)</td><td>"bütünleşik hedef sürümü" ve "üretilen ve üretilecek sonuçlar" ifadeleri işin bitmediğini anlatıyor. Bölüm 6 ise 1254 koşunun tamamlandığını söylüyor.</td><td>1.1: "v1.0 – Test Ortamı (ns-3.47) ile Fuzzy-MAPPO eklentisinin bütünleşik sürümü; ns-3.47 üzerinde test edildi." 1.3: "üretilen sonuçlar".</td></tr>
+
+<tr class="alt"><td class="c">4</td><td>Tablo 6.2 (s.42) ↔ 6.5 (s.49)</td><td>SRS 1.2.9 (Eğitim ve model yönetimi) Tablo 6.2'de "Geçti". Bölüm 6.5 ise aynı gereksinimi "karşılığı eksik kalan" olarak listeliyor.</td><td>Tablo 6.2'de 1.2.9'u "Kısmen" yapın (eğitim hattı çalışıyor, sonucu iyileştirmedi). İsterseniz "Geçti" bırakıp 6.5'teki maddeyi "açık konu" diye yazın; ikisi birlikte olmamalı.</td></tr>
+
+<tr><td class="c">5</td><td>4.1 metni ve Tablo 4.1 (s.26) ↔ Tablo 6.2</td><td>4.1 metni "'Kısmen' eksikleri bulunan bileşenleri belirtir" diyor ama Tablo 4.1'de hiç "Kısmen" yok. Tablo 6.2 ise 1.2.8, 1.8.2 ve 1.8.4'ü "Kısmen" sayıyor (SC-05, SC-06, SC-08 bileşenleri).</td><td>Tablo 4.1'de SC-05 ve SC-06'yı "Kısmen (Grayhole ayırt edilemiyor, Bölüm 6.5)" yapın. Yoksa 4.1 metnindeki "Kısmen" cümlesini silin.</td></tr>
+
+<tr class="alt"><td class="c">6</td><td>1.2 (s.9), 1.3 (s.12) ↔ Bölüm 3 ve Tablo 6.3</td><td>1.3, Bölüm 3'ün "doğrusal MAPPO'dan Fuzzy-MAPPO'ya geçişin gerekçesini" anlattığını söylüyor ama Bölüm 3'te bu gerekçe yok. Tablo 6.3'te MAPPO v1, Fuzzy-MAPPO'dan yüksek (93,3–82,6 ve 74,2–54,4). Okuyucu "ana yöntem neden daha kötü?" diye soracaktır.</td><td>Bölüm 3.2'nin sonuna aşağıdaki kutudaki paragrafı ekleyin (Öneri A).</td></tr>
+
+<tr><td class="c">7</td><td>6.3, üçüncü madde (s.45)</td><td>"Grayhole altında ekip yöntemlerimiz saldırganı fark edemedi" deniyor. Ama MAPPO v1 de bir ekip yöntemi ve %74,2 teslim etti.</td><td>"Grayhole altında Fuzzy-MAPPO ve yalnız bulanık mantık saldırganı fark edemedi." MAPPO v1'in yüksek sonucunun güvenden değil, dürüst komşuyu baştan tercih etmesinden geldiğini bir cümleyle ekleyin.</td></tr>
+
+<tr class="alt"><td class="c">8</td><td>3.2 (s.18–19), 3.4.4, 5.7 ↔ Tablo 6.4 (s.47)</td><td>Karar süresi bir yerde "ortalama 0,095 ms", başka yerde "0,081–0,093 ms" deniyor. 0,095 ortalaması bu aralığın dışında; iki değer çelişki gibi görünüyor.</td><td>İki ölçümün kaynağını yazın. Örnek: "0,095 ms (P06, yalnız karar süresi ölçümü); 0,081–0,093 ms (P04, 10/20/50 düğümlü koşularda düğüm başına)". Ya da tek bir değer kullanın.</td></tr>
+
+<tr><td class="c">9</td><td>Bölüm 6 girişi, Tablo 6.1, Tablo 7.2</td><td>"1254 simülasyon koşusu" yazıyor. Tablo 6.1'deki deney sayılarının toplamı ise P07 hariç 1282 (12+16+80+40+40+160+480+120+54+100+180). Ayrıca "bütün testler ns-3.47'de yapılmıştır" deniyor ama aynı tabloda Docker (ÖN-01) ve pytest (TC-01) var.</td><td>Toplamı kontrol edin; bazı deneyler iki testte ortak sayılıyorsa bunu yazın. Cümleyi şöyle yapın: "ÖN-01 dışındaki bütün testler Ubuntu 24.04 üzerinde yapılmıştır; simülasyon testleri ns-3.47 ile çalıştırılmıştır."</td></tr>
+
+<tr class="alt"><td class="c">10</td><td>NS3-TC-P08 (s.41) ↔ 5.7, 6.4.6</td><td>Tabloda "10 + 6 eğitim bölümü" var. 5.7 ve 6.4.6 yalnızca 10 bölümden söz ediyor.</td><td>6 bölümün ne olduğunu 6.4.6'ya bir cümleyle ekleyin ya da tablodan çıkarın.</td></tr>
+
+<tr><td class="c">11</td><td>Tablo 4.3, ikinci satır (s.30) ↔ Tablo 3.2</td><td>Düğümün komşu başına "gecikme" bilgisini kullandığı yazıyor. Tablo 3.2'de gecikme diye bir gözlem alanı yok.</td><td>"gecikme" yerine "bilginin yaşı" yazın.</td></tr>
+
+<tr class="alt"><td class="c">12</td><td>Tablo 4.1 SRS sütunu ↔ 5.x "b. SRS" satırları ↔ Tablo 6.2</td><td>Aynı bileşen için üç yerde farklı SRS listesi var. Örneğin SC-01: Tablo 4.1'de 1.1.1, 1.2.1, 1.3.5; Bölüm 5.1'de bunlara ek olarak 1.1.7 ve 1.6. Tablo 6.2 bazı gereksinimleri, Bölüm 5'te o gereksinimi hiç yazmayan bileşenlere bağlıyor (1.1.2, 1.1.6, 1.7.3, 1.10.4, 1.12).</td><td>Tablo 4.1'i ve Bölüm 5'teki "b. SRS" satırlarını Öneri B'deki birleşik listeyle değiştirin.</td></tr>
+</table>
+
+<div class="box">
+<b>Öneri A – Bölüm 3.2'ye eklenecek paragraf</b><br>
+<b>Ana yöntemin Fuzzy-MAPPO olarak seçilmesi:</b> Ön çalışmadaki 189 Docker koşusunda Fuzzy-MAPPO ortalama %89,5, MAPPO v1 ise %86,9 teslim oranı verdi. Blackhole ve Grayhole koşularında fark %74,4'e %63,3 oldu; MAPPO v1 bir ağda Blackhole altında hiç paket teslim edemedi. ns-3'te sonuç karışıktır. Elmas ağda MAPPO v1 daha yüksek teslim oranı verdi (Tablo 6.3). Bunun nedeni güven mekanizması değil, modelin saldırıdan önce de dürüst komşuyu tercih etmesidir. 10 düğümlü Ağ 2'de ise MAPPO v1 bir tohumda %54,5'e düştü, Fuzzy-MAPPO bütün tohumlarda %100 teslim etti (Şekil 6.1). Fuzzy-MAPPO'nun kararları bulanık kurallarla açıklanabilir ve risk kapısı güvenlik bilgisini doğrudan karara bağlar. Enerji tüketimi de biraz daha azdır (99,4 J; MAPPO v1 ve yalnız bulanık mantık 100,4 J). Bu nedenlerle ana yöntem Fuzzy-MAPPO olarak korunmuştur. Ancak ns-3 sonuçları Fuzzy-MAPPO'nun MAPPO v1'den üstün olduğunu göstermemektedir.
+</div>
+
+<h3>Öneri B – Bileşenlerin birleşik SRS listesi (Tablo 4.1 ve Bölüm 5 "b. SRS" satırları için)</h3>
+<p class="note">Liste Tablo 4.1, Bölüm 5 ve Tablo 6.2'nin birleşimidir. Tablo 6.2'deki her eşleştirme bu listede vardır.</p>
+<table>
+<tr><th style="width:12%">Bileşen</th><th>SRS gereksinimleri</th></tr>
+<tr><td class="c">SC-01</td><td>1.1.1, 1.1.7, 1.2.1, 1.3.5, 1.6, 1.10.4</td></tr>
+<tr class="alt"><td class="c">SC-02</td><td>1.1.1, 1.2.1, 1.3.3, 1.9</td></tr>
+<tr><td class="c">SC-03</td><td>1.1.3, 1.1.4, 1.2.4, 1.3.4</td></tr>
+<tr class="alt"><td class="c">SC-04</td><td>1.1.1, 1.1.2, 1.1.4, 1.1.6, 1.2.2, 1.4.1, 1.5.1, 1.5.2, 1.7.2, 1.8.4</td></tr>
+<tr><td class="c">SC-05</td><td>1.1.2, 1.1.5, 1.2.2, 1.2.8, 1.4.4, 1.5.5, 1.8.2, 1.8.3</td></tr>
+<tr class="alt"><td class="c">SC-06</td><td>1.1.2, 1.2.5, 1.4.1, 1.4.2, 1.5.3, 1.8.2</td></tr>
+<tr><td class="c">SC-07</td><td>1.1.2, 1.1.7, 1.2.6, 1.2.9, 1.5.4, 1.12</td></tr>
+<tr class="alt"><td class="c">SC-08</td><td>1.1.2, 1.2.7, 1.2.8, 1.4.2, 1.4.3, 1.7.2, 1.8.4, 1.12</td></tr>
+<tr><td class="c">SC-09</td><td>1.1.2, 1.1.6, 1.2.3, 1.2.4, 1.4.3, 1.4.5, 1.5.6, 1.7.1, 1.10.4</td></tr>
+<tr class="alt"><td class="c">SC-10</td><td>1.1.5, 1.2.8, 1.8.1</td></tr>
+<tr><td class="c">SC-11</td><td>1.1.3, 1.1.7, 1.2.4, 1.2.9, 1.2.10, 1.3.6, 1.4.6, 1.5.7, 1.7.3, 1.8.1, 1.8.5, 1.10.2</td></tr>
+<tr class="alt"><td class="c">SC-12</td><td>1.1.7, 1.2.10, 1.9</td></tr>
+</table>
+
+<h2>3. Sayı ve Atıf Uyumsuzlukları</h2>
+<table>
+<tr><th style="width:4%">No</th><th style="width:16%">Yer</th><th style="width:40%">Sorun</th><th style="width:40%">Düzeltme önerisi</th></tr>
+<tr><td class="c">13</td><td>1.1 (s.8), Tablo 2.1 [D9], İntihal Beyanı (s.52)</td><td>Tarihler farklı: 27 Kasım 2026, 27.11.2026 ve 29.11.2026.</td><td>Tek bir teslim tarihi seçin ve 1.1'e onu yazın. [D9] test tarihi olarak 27.11.2026 kalabilir.</td></tr>
+<tr class="alt"><td class="c">14</td><td>1.2 "İlgili Belgeler" (s.11) ↔ Tablo 2.1</td><td>BM495 Proje Planı ve Literatür Taraması 1.2'de var, Tablo 2.1'de yok.</td><td>Tablo 2.1'e [D10] BM495 Proje Planı ve [D11] BM495 Literatür Taraması satırlarını ekleyin ya da 1.2'den çıkarın.</td></tr>
+<tr><td class="c">15</td><td>1.2 "Çalıştırma Bağlamı ve Dış Yazılımlar" ↔ Tablo 3.1, Tablo 6.2 (1.9)</td><td>PyTorch 1.2'deki yazılım listesinde yok; Tablo 3.1'de ve 1.9 satırında var.</td><td>Listeye "PyTorch (yalnızca ns-3 içi eğitim için)" ekleyin.</td></tr>
+<tr class="alt"><td class="c">16</td><td>1.3 doküman yapısı (s.12)</td><td>Bölüm adları gerçek başlıklarla aynı değil. Bölüm 7 ve 8 hiç anılmıyor. Bölüm 5 açıklamasında sayılan konular (IPC mesajları, gözlem kodlaması) aslında 3.2–3.3'te.</td><td>Şu adları kullanın: Bölüm 2 "İlgili Dokümanlar", Bölüm 4 "YKE'nin Yapısal Tasarımı", Bölüm 5 "YKE Detaylı Planı" (bileşen bazında tasarım), Bölüm 6 "Gereksinimlerin İzlenebilirliği". Ekleyin: "Bölüm 7 (Notlar): terimler, kanıt türleri, varsayımlar ve sınırlamalar. Bölüm 8 (Ekler): intihal beyanı."</td></tr>
+<tr><td class="c">17</td><td>1.3 kanıt sınıfları, madde 1 (s.13) ↔ 1.2 (s.9)</td><td>1.3, 189 koşuyu "Docker ortamında ve sentetik simülatörde" diye yazıyor. 1.2 ve Tablo 6.1'e göre 189 koşunun tamamı canlı Docker koşusu.</td><td>"5 düğümlü Docker UDP ortamında yapılan 189 canlı koşu ve sentetik simülatördeki ek değerlendirmeler".</td></tr>
+<tr class="alt"><td class="c">18</td><td>5.5 "c. Durum" (s.35)</td><td>"Yanlış alarm oranı Bölüm 6.4'te ölçüldü" yazıyor. Doğru alt bölüm 6.4.5.</td><td>"Bölüm 6.4.5".</td></tr>
+<tr><td class="c">19</td><td>6.4.1 (s.46) ↔ Şekil 6.3 ↔ TC-11</td><td>Metin Greedy ETX için yalnızca "zincirde %31,4" diyor; şekilde hareketli zincir %43. TC-11'deki (statik ARP kapalı) değerler de farklı: sabit %25,7, hareketli %19,0.</td><td>"…Greedy ETX ise döngüler nedeniyle sabit zincirde %31,4, hareketli zincirde %43 teslim etti. Bu koşularda statik ARP açıktır; TC-11 değerleri bu yüzden farklıdır (Bölüm 7.3)."</td></tr>
+<tr class="alt"><td class="c">20</td><td>Tablo 5.1 "Deney süresi" (s.39)</td><td>Saldırı zamanları "10,5–22,5 s veya 8–28 s" yazıyor. TC-05'teki 12 kontrollü deneyde saldırı 10–20 s arasındaydı.</td><td>"…10,5–22,5 s, 8–28 s veya 10–20 s (TC-05) arasında".</td></tr>
+<tr><td class="c">21</td><td>Şekil 6.5 (s.48) ↔ 6.4.5 ve 5.5</td><td>Yoğun trafikte dürüst komşuların en düşük güven değeri şekilde yaklaşık 0,81. Oysa metin %7,8 yanlış alarm (0,5 altı) diyor. Ayrıca Grayhole ve Blackhole sütunlarında saldırgan kutusu yok; 5.5'te ise 0,70 ve 0,04 değerleri veriliyor.</td><td>Şeklin altına not ekleyin: "Kutular 5.–95. yüzdeliği gösterir; 0,5'in altındaki aykırı değerler çizilmemiştir. Sabit ağlarda saldırgan yol üzerinde olmadığından saldırgan için kanıt oluşmamıştır." (Bu açıklamayı ham sonuçlarla doğrulayın.)</td></tr>
+<tr class="alt"><td class="c">22</td><td>3.2 (s.19), 6.5 (s.49)</td><td>Aralık işaretleri eksik: "0,081 0,093 ms" ve "%5,7 %7,8".</td><td>"0,081–0,093 ms" ve "%5,7–%7,8".</td></tr>
+<tr><td class="c">23</td><td>3.3 (s.21) ↔ Tablo 4.2, 5.11</td><td>3.3 sonuç biçimlerini "JSON, CSV ve JSONL" diye sayıyor. Tablo 4.2 ve 5.11'de yalnızca "JSON, CSV" var.</td><td>Tablo 4.2 ve 5.11'e JSONL'yi ekleyin.</td></tr>
+</table>
+
+<h2>4. Biçim ve Adlandırma</h2>
+<table>
+<tr><th style="width:4%">No</th><th style="width:16%">Yer</th><th style="width:40%">Sorun</th><th style="width:40%">Düzeltme önerisi</th></tr>
+<tr><td class="c">24</td><td>Bölüm 1.2–1.3</td><td>Bölüm 2–7'de kod ve dosya adları kullanılmıyor. Bölüm 1'de ise şu adlar geçiyor: snapshot.security, manet-ipc, ManetRoutingProtocol, observation_builder, ResourceAction, Policy Plug-in / Episode API, core / simulators/ns3 / algorithms / gui.</td><td>Sade karşılıkları kullanın: "saldırgan bilgisi", "Python–ns-3 bağlantı programı", "ekibin yönlendirme protokolü", "gözlem oluşturucu", "gönderim gücü kararı", "eklenti arayüzü", "Test Ortamı'nın katmanları".</td></tr>
+<tr class="alt"><td class="c">25</td><td>Bölüm 2 (s.14) ↔ 3.1 (s.17)</td><td>"Test Ortamı" adı Bölüm 2'de kullanılıyor ama ancak 3.1'de tanımlanıyor.</td><td>1.2'de MANET-Lab ilk geçtiği yere "(bu belgede 'Test Ortamı')" ekleyin.</td></tr>
+<tr><td class="c">26</td><td>5.7, 5.8, 5.11, 5.12 başlıkları ve İçindekiler</td><td>Bu başlıklarda SC kodu yok. Bileşen adları Tablo 4.1 ile aynı değil ("bileşeni" ↔ "Modülü", "Ölçüm ve kayıt" ↔ "Ölçüm ve Kayıtlar"). SC-07 "MAPPO" diye adlandırılmış ama yöntem Fuzzy-MAPPO.</td><td>"5.7 SC-07 Fuzzy-MAPPO Karar Bileşeni", "5.8 SC-08 Hibrit Karar Birleştirici", "5.11 SC-11 Ölçüm ve Kayıt", "5.12 SC-12 Karşılaştırma Yöntemleri". Tablo 4.1, Şekil 4.1 ve İçindekiler'i de bu adlarla güncelleyin.</td></tr>
+<tr class="alt"><td class="c">27</td><td>Tablo 4.1 SC-12, Şekil 4.1 ↔ 5.12</td><td>SC-12 yalnızca AODV, OLSR, Rastgele ve Greedy ETX'i sayıyor. 5.12 ise ekip karşılaştırmalarını da (yalnız bulanık, MAPPO v1, güvensiz, ns-3'te eğitilmiş) içeriyor.</td><td>Tablo 4.1'deki görev metnine "ve ekip karşılaştırma politikalarını" ekleyin.</td></tr>
+<tr><td class="c">28</td><td>Tablo 4.4 IF-02 (s.32), 5.12 "d. Kaynak" (s.38)</td><td>Yazım: "ns-3 de" ve "–-".</td><td>"ns-3'te" ve "–" (ya da "Ek kaynak gerektirmez").</td></tr>
+<tr class="alt"><td class="c">29</td><td>Bütün tablolar ↔ "ÇİZELGELERİN LİSTESİ" sayfası</td><td>Tablo yazıları "Tablo" diyor, liste sayfası "Çizelgeler" diyor. 1.1'deki tablonun yazısı yok. Bölüm 5'teki bileşen tablolarının da yazısı yok.</td><td>Ya bütün yazıları "Çizelge X.Y" yapın ya da sayfa başlığını "TABLOLARIN LİSTESİ" yapın. Bu PDF "Tablo" adlarıyla hazırlandı. 1.1'deki tabloya "Tablo 1.1 – Belge kimlik bilgileri" yazısını ekleyin; aşağıdaki liste bunu içeriyor.</td></tr>
+<tr><td class="c">30</td><td>Kapak, "SİMGELER VE KISALTMALAR" (s.7), Tablo 7.1</td><td>Kelime sayısı boş. Simgeler ve Kısaltmalar sayfası boş. Tablo 7.1'de metinde geçen bazı kısaltmalar yok.</td><td>Kelime sayısını Word'den alıp yazın. Simgeler sayfasını Ek'teki listeyle doldurun.</td></tr>
+<tr class="alt"><td class="c">31</td><td>Tablo 6.2 yazısı (s.43)</td><td>Yazıda yalnızca "(TC = NS3-TC)" açıklanıyor. Tabloda "P01" gibi kısaltmalar da kullanılıyor.</td><td>"(TC = NS3-TC, P = NS3-TC-P)".</td></tr>
+</table>
+
+<h2>5. Liste Sayfaları</h2>
+<p class="note">Sayfa numaraları gönderdiğiniz PDF'e göredir. Metne ekleme yaptıktan sonra sayfaları yeniden kontrol edin. Tablo 1.1, 29. maddedeki yazı eklenirse geçerli olur.</p>
+
+<h3>ÇİZELGELERİN LİSTESİ</h3>
+<table class="list">
+<tr><td>Tablo 1.1 – Belge kimlik bilgileri</td><td class="pg">8</td></tr>
+<tr><td>Tablo 2.1 – Proje içi belgeler ve standartlar</td><td class="pg">14</td></tr>
+<tr><td>Tablo 3.1 – Testlerin yapıldığı yazılım ortamı</td><td class="pg">17</td></tr>
+<tr><td>Tablo 3.2 – Karar bileşeninin kullandığı yerel gözlem alanları</td><td class="pg">20</td></tr>
+<tr><td>Tablo 4.1 – Sistem bileşenleri ve görevleri</td><td class="pg">26</td></tr>
+<tr><td>Tablo 4.2 – Bileşenlerin aldığı ve ürettiği bilgiler, kaynak kullanımı</td><td class="pg">27</td></tr>
+<tr><td>Tablo 4.3 – Çalıştırma ile ilgili tasarım kararları</td><td class="pg">30</td></tr>
+<tr><td>Tablo 4.4 – Arayüzler</td><td class="pg">32</td></tr>
+<tr><td>Tablo 5.1 – Deneylerde kullanılan temel ayarlar</td><td class="pg">39</td></tr>
+<tr><td>Tablo 6.1 – Test vakaları, nasıl yapıldıkları ve sonuçları</td><td class="pg">40</td></tr>
+<tr><td>Tablo 6.2 – SRS gereksinimlerinin bileşenlere ve testlere bağlanması</td><td class="pg">42</td></tr>
+<tr><td>Tablo 6.3 – Elmas ağda saldırı sonuçları (ortalama ± standart sapma, 10 tekrar)</td><td class="pg">46</td></tr>
+<tr><td>Tablo 6.4 – Ağ büyüdükçe süre, bellek ve kontrol mesajı yükü</td><td class="pg">47</td></tr>
+<tr><td>Tablo 7.1 – Terimler ve kısaltmalar</td><td class="pg">50</td></tr>
+<tr><td>Tablo 7.2 – Kanıt türleri</td><td class="pg">51</td></tr>
+</table>
+
+<h3>ŞEKİLLERİN LİSTESİ</h3>
+<table class="list">
+<tr><td>Şekil 4.1 – Sistemin bileşenleri</td><td class="pg">28</td></tr>
+<tr><td>Şekil 4.2 – Bir deneyin adım adım çalıştırılması</td><td class="pg">29</td></tr>
+<tr><td>Şekil 4.3 – Arayüzler (IF-01 … IF-08)</td><td class="pg">31</td></tr>
+<tr><td>Şekil 6.1 – 10 düğümlü iki ağda saldırısız, Blackhole ve Grayhole durumlarında teslim oranı (10 tekrar, ortalama ± standart sapma)</td><td class="pg">44</td></tr>
+<tr><td>Şekil 6.2 – Saldırganın yol üstünde olduğu elmas ağda teslim oranı (10 tekrar)</td><td class="pg">45</td></tr>
+<tr><td>Şekil 6.3 – Saldırısız temel ağlarda teslim oranı (5 tekrar)</td><td class="pg">46</td></tr>
+<tr><td>Şekil 6.4 – Ağ büyüklüğüne göre simülasyon süresi ve haberleşme/karar süreleri</td><td class="pg">48</td></tr>
+<tr><td>Şekil 6.5 – Dürüst ve saldırgan komşulara verilen güven skorları</td><td class="pg">48</td></tr>
+</table>
+
+<h3>RESİMLERİN LİSTESİ</h3>
+<p>Bu raporda resim (fotoğraf) bulunmamaktadır.</p>
+<p class="note">Rapordaki bütün görseller çizim veya grafiktir ve Şekiller Listesi'nde yer alır. Kapaktaki üniversite logosu listelere alınmaz. Şablon bu sayfayı zorunlu tutmuyorsa sayfayı İçindekiler'den ve rapordan çıkarabilirsiniz.</p>
+
+<h2>Ek – "Simgeler ve Kısaltmalar" sayfası için öneri</h2>
+<table>
+<tr><th style="width:22%">Kısaltma</th><th>Açıklama</th></tr>
+<tr><td>ANFIS</td><td>Uyarlanabilir ağ tabanlı bulanık çıkarım sistemi (Adaptive Neuro-Fuzzy Inference System)</td></tr>
+<tr class="alt"><td>AODV</td><td>İsteğe bağlı mesafe vektörü yönlendirme protokolü (Ad hoc On-demand Distance Vector)</td></tr>
+<tr><td>ARP</td><td>Adres çözümleme protokolü (Address Resolution Protocol)</td></tr>
+<tr class="alt"><td>CBR</td><td>Sabit hızlı trafik (Constant Bit Rate)</td></tr>
+<tr><td>CTDE</td><td>Merkezi Eğitim – Dağıtık Yürütme (Centralized Training, Decentralized Execution)</td></tr>
+<tr class="alt"><td>dBm</td><td>1 mW'a göre desibel cinsinden güç</td></tr>
+<tr><td>ETX</td><td>Beklenen gönderim sayısı (Expected Transmission Count)</td></tr>
+<tr class="alt"><td>IPC</td><td>Süreçler arası iletişim (Inter-Process Communication)</td></tr>
+<tr><td>JSON / JSONL</td><td>JavaScript nesne gösterimi / satır başına bir JSON kaydı</td></tr>
+<tr class="alt"><td>MAC / PHY</td><td>Ortam erişim denetimi katmanı / fiziksel katman</td></tr>
+<tr><td>MANET</td><td>Mobil ad hoc ağ (Mobile Ad hoc Network)</td></tr>
+<tr class="alt"><td>MAPPO</td><td>Çok ajanlı yakınsal politika optimizasyonu (Multi-Agent PPO)</td></tr>
+<tr><td>MARL</td><td>Çok ajanlı pekiştirmeli öğrenme (Multi-Agent Reinforcement Learning)</td></tr>
+<tr class="alt"><td>OLSR</td><td>Optimize edilmiş bağlantı durumu yönlendirme (Optimized Link State Routing)</td></tr>
+<tr><td>PDR</td><td>Paket teslim oranı (Packet Delivery Ratio)</td></tr>
+<tr class="alt"><td>PPO</td><td>Yakınsal politika optimizasyonu (Proximal Policy Optimization)</td></tr>
+<tr><td>PRR</td><td>Paket alım oranı (Packet Reception Ratio)</td></tr>
+<tr class="alt"><td>RSSI</td><td>Alınan sinyal gücü göstergesi (Received Signal Strength Indicator)</td></tr>
+<tr><td>SC / IF / TC</td><td>Bileşen / arayüz / test vakası kimlikleri</td></tr>
+<tr class="alt"><td>SDD / SRS</td><td>Yazılım Tasarım Dokümanı / Yazılım Gereksinim Belirtimi</td></tr>
+<tr><td>SHA-256</td><td>Dosya parmak izi için kullanılan özet fonksiyonu</td></tr>
+<tr class="alt"><td>SINR</td><td>Sinyal / (girişim + gürültü) oranı</td></tr>
+<tr><td>TCP / UDP</td><td>İletim denetim protokolü / kullanıcı veri birimi protokolü</td></tr>
+<tr class="alt"><td>TTL</td><td>Paketin geçebileceği en fazla atlama sayısı (Time To Live)</td></tr>
+<tr><td>YKE</td><td>Yazılım Konfigürasyon Elemanı</td></tr>
+</table>
+
+</body>
+</html>

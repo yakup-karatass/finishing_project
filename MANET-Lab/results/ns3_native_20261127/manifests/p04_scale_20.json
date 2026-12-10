@@ -1,0 +1,23 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "aodv",
+  "olsr",
+  "etx_routing",
+  "team_fuzzy_only",
+  "team_fmappo"
+ ],
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "scenarios": [
+  {
+   "name": "grid20_scale",
+   "scenario": "../scenarios/grid20_scale.json",
+   "range_m": 80
+  }
+ ]
+}

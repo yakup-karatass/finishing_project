@@ -1,0 +1,119 @@
+========================================
+MANET-Lab ns-3 Build System
+========================================
+Project: /home/manet/projects/MANET-Lab
+ns-3: /home/manet/tools/ns-3.47
+Target: all
+
+[1/3] Copying source files...
+
+[2/3] Building...
+-- Using default output directory /home/manet/tools/ns-3.47/build
+CMake Warning at build-support/3rd-party/colored-messages.cmake:84 (_message):
+  [33mTo prevent Windows path injection on WSL, append the following to
+  /etc/wsl.conf, then use `wsl --shutdown` to restart the WSL VM:
+
+  [interop]
+
+  appendWindowsPath = false[0m
+Call Stack (most recent call first):
+  build-support/custom-modules/ns3-platform-support.cmake:25 (message)
+  build-support/macros-and-definitions.cmake:41 (include)
+  CMakeLists.txt:119 (include)
+
+
+-- [33mProceeding without cmake-format[0m
+-- [33mPython: development libraries were not found[0m
+-- [33mBoost was not found[0m
+-- [33mdocs: doxygen documentation not enabled due to missing dependencies: doxygen dot dia[0m
+-- Failed to locate sphinx-build executable (missing: SPHINX_EXECUTABLE) 
+-- [33mdocs: sphinx documentation not enabled due to missing dependencies: Sphinx epstopdf pdflatex latexmk convert dvipng dia[0m
+-- Processing src/aodv
+-- Processing src/applications
+-- Processing src/core
+-- Boost Units are an optional feature of length.cc.  Ubuntu ships it within the libboost-dev package.  You may need to clean up the CMake cache after installing it to pass this check.
+-- Processing src/energy
+-- Processing src/flow-monitor
+-- Processing src/internet
+-- Processing src/mobility
+-- Processing src/network
+-- Processing src/olsr
+-- Processing src/propagation
+-- Processing src/wifi
+-- Processing src/bridge
+-- Processing src/stats
+-- Processing src/traffic-control
+-- Processing src/internet-apps
+-- Processing src/spectrum
+-- Processing src/antenna
+-- Standard library Bessel function has been found
+-- Processing src/buildings
+-- ---- Summary of ns-3 settings:
+Build profile                 : default
+Build directory               : /home/manet/tools/ns-3.47/build
+Build with runtime asserts    : [32mON[0m
+Build with runtime logging    : [32mON[0m
+Build version embedding       : OFF (not requested)
+BRITE Integration             : [31mOFF (missing dependency)[0m
+DES Metrics event collection  : OFF (not requested)
+DPDK NetDevice                : OFF (not requested)
+Emulation FdNetDevice         : [31mOFF (missing dependency)[0m
+Examples                      : OFF (not requested)
+File descriptor NetDevice     : [31mOFF (missing dependency)[0m
+GNU Scientific Library (GSL)  : [31mOFF (GSL was not found)[0m
+GtkConfigStore                : [31mOFF (Harfbuzz is required by GTK3 and was not found)[0m
+LibXml2 support               : [31mOFF (LibXML2 was not found)[0m
+MPI Support                   : OFF (not requested)
+ns-3 Click Integration        : [31mOFF (missing dependency)[0m
+ns-3 OpenFlow Integration     : [31mOFF (missing dependency)[0m
+Netmap emulation FdNetDevice  : [31mOFF (missing dependency)[0m
+PyViz visualizer              : [31mOFF (Python Bindings are disabled)[0m
+Python Bindings               : OFF (not requested)
+SQLite support                : [31mOFF (missing dependency)[0m
+Eigen3 support                : [31mOFF (Eigen was not found)[0m
+Tap Bridge                    : [32mON[0m
+Tap FdNetDevice               : [31mOFF (missing dependency)[0m
+Tests                         : OFF (not requested)
+
+
+Modules configured to be built:
+antenna                   aodv                      applications              
+bridge                    buildings                 core                      
+energy                    flow-monitor              internet                  
+internet-apps             mobility                  network                   
+olsr                      propagation               spectrum                  
+stats                     traffic-control           wifi                      
+
+
+
+-- Configuring done (25.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/manet/tools/ns-3.47/cmake-cache
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_manet-ipc.dir/manet-ipc.cc.o
+[2/2] Linking CXX executable /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-ipc-default
+Finished executing the following commands:
+/usr/bin/cmake --build /home/manet/tools/ns-3.47/cmake-cache -j 11 --target scratch_manet-ipc
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_manet-routing-test.dir/manet-routing-test.cc.o
+[2/2] Linking CXX executable /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-routing-test-default
+Finished executing the following commands:
+/usr/bin/cmake --build /home/manet/tools/ns-3.47/cmake-cache -j 11 --target scratch_manet-routing-test
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_manet-mobility-test.dir/manet-mobility-test.cc.o
+[2/2] Linking CXX executable /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-mobility-test-default
+Finished executing the following commands:
+/usr/bin/cmake --build /home/manet/tools/ns-3.47/cmake-cache -j 11 --target scratch_manet-mobility-test
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object scratch/CMakeFiles/scratch_manet-security-test.dir/manet-security-test.cc.o
+[2/2] Linking CXX executable /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-security-test-default
+Finished executing the following commands:
+/usr/bin/cmake --build /home/manet/tools/ns-3.47/cmake-cache -j 11 --target scratch_manet-security-test
+
+[3/3] Checking build output...
+-rwxr-xr-x 1 manet manet 11M Nov 27 15:11 /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-ipc-default
+-rwxr-xr-x 1 manet manet 1.4M Nov 27 15:11 /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-routing-test-default
+-rwxr-xr-x 1 manet manet 2.5M Nov 27 15:11 /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-mobility-test-default
+-rwxr-xr-x 1 manet manet 4.0M Nov 27 15:12 /home/manet/tools/ns-3.47/build/scratch/ns3.47-manet-security-test-default
+
+Build completed successfully.

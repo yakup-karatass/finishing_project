@@ -1,0 +1,1592 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T13:24:15.421203+00:00",
+  "source_scenario": {
+    "schema_version": "1.0",
+    "name": "20-node benchmark, topology seed 42, range 80 m",
+    "description": "Seeded, jittered grid with separate evaluation seeds.",
+    "nodes": [
+      {
+        "node_id": 0,
+        "role": "source",
+        "position": {
+          "x": 56.66924863259784,
+          "y": 53.7200516250688,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 1,
+        "role": "source",
+        "position": {
+          "x": 110.92014072817177,
+          "y": 54.671411543114345,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 2,
+        "role": "normal",
+        "position": {
+          "x": 169.13506182798727,
+          "y": 56.84815753962997,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 3,
+        "role": "normal",
+        "position": {
+          "x": 225.88246192498326,
+          "y": 54.017306396621194,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 4,
+        "role": "normal",
+        "position": {
+          "x": 279.6252247344893,
+          "y": 53.743026653302735,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 5,
+        "role": "normal",
+        "position": {
+          "x": 54.649462279057296,
+          "y": 112.02570538289613,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 6,
+        "role": "normal",
+        "position": {
+          "x": 109.72737265448255,
+          "y": 110.55442072329592,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 7,
+        "role": "normal",
+        "position": {
+          "x": 168.71944530134172,
+          "y": 112.21571910689543,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 8,
+        "role": "normal",
+        "position": {
+          "x": 222.65811498579535,
+          "y": 112.42847528260437,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 9,
+        "role": "normal",
+        "position": {
+          "x": 281.4852661920536,
+          "y": 109.6311940464547,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 10,
+        "role": "normal",
+        "position": {
+          "x": 57.46793240879748,
+          "y": 168.9510690959435,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 11,
+        "role": "normal",
+        "position": {
+          "x": 111.23320247928636,
+          "y": 166.34630159909656,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 12,
+        "role": "normal",
+        "position": {
+          "x": 170.19462274659256,
+          "y": 167.2156538165406,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 13,
+        "role": "normal",
+        "position": {
+          "x": 222.04518004822472,
+          "y": 166.06423860880062,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 14,
+        "role": "normal",
+        "position": {
+          "x": 281.66797295846783,
+          "y": 168.4978849505611,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 15,
+        "role": "normal",
+        "position": {
+          "x": 57.47421571171702,
+          "y": 225.10271257613033,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 16,
+        "role": "normal",
+        "position": {
+          "x": 112.17389483898256,
+          "y": 226.270955667101,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 17,
+        "role": "normal",
+        "position": {
+          "x": 167.4169650106001,
+          "y": 224.2497950301115,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 18,
+        "role": "destination",
+        "position": {
+          "x": 225.58114238841438,
+          "y": 224.56889481134837,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      },
+      {
+        "node_id": 19,
+        "role": "destination",
+        "position": {
+          "x": 281.73619312149174,
+          "y": 224.37129029723246,
+          "z": 0.0
+        },
+        "speed_mps": 0.0,
+        "tx_power_dbm": 20.0,
+        "enabled": true
+      }
+    ],
+    "attack": {
+      "attack_type": "none",
+      "malicious_node_ids": [],
+      "start_time_s": 10.5,
+      "end_time_s": 22.5,
+      "packet_drop_probability": 0.5,
+      "random_seed": null
+    },
+    "mobility": {
+      "model": "static",
+      "area_width_m": 336.0,
+      "area_height_m": 280.0,
+      "min_speed_mps": 1.0,
+      "max_speed_mps": 2.0,
+      "pause_time_s": 1.0
+    },
+    "network": {
+      "wifi_standard": "802.11g",
+      "frequency_ghz": 2.4,
+      "channel_width_mhz": 20,
+      "tx_power_dbm": 20.0,
+      "tx_power_control_enabled": false,
+      "static_arp": true,
+      "min_tx_power_dbm": 0.0,
+      "max_tx_power_dbm": 25.0,
+      "energy_initial_j": null,
+      "noise_figure_db": 7.0,
+      "propagation_model": "log_distance",
+      "fading_model": "none",
+      "path_loss_exponent": 3.0,
+      "max_queue_packets": 100
+    },
+    "traffic": {
+      "flows": [
+        {
+          "flow_id": 0,
+          "source_id": 0,
+          "destination_id": 19,
+          "protocol": "udp",
+          "pattern": "cbr",
+          "background_load": false,
+          "packet_size_bytes": 512,
+          "data_rate_kbps": 100.0,
+          "start_time_s": 4.5,
+          "end_time_s": 28.5
+        },
+        {
+          "flow_id": 1,
+          "source_id": 1,
+          "destination_id": 18,
+          "protocol": "udp",
+          "pattern": "cbr",
+          "background_load": false,
+          "packet_size_bytes": 512,
+          "data_rate_kbps": 100.0,
+          "start_time_s": 4.5,
+          "end_time_s": 28.5
+        }
+      ]
+    },
+    "simulation": {
+      "simulator": "ns3",
+      "algorithm_id": "aodv",
+      "mode": "evaluation",
+      "duration_s": 30.0,
+      "decision_interval_s": 0.1,
+      "metrics_interval_s": 1.0,
+      "seed": 42,
+      "repetitions": 1,
+      "enable_visualization": false,
+      "enable_pcap": false
+    }
+  },
+  "simulator_id": "ns3",
+  "communication_range_m": 80.0,
+  "algorithm_ids": [
+    "aodv",
+    "olsr",
+    "etx_routing",
+    "team_fuzzy_only",
+    "team_fmappo",
+    "team_mappo_v1"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "algorithm_configs": {
+    "team_fuzzy_only": {
+      "stats_path": "results/ns3_native_20261127/decision_stats/p04_scale_20.jsonl"
+    },
+    "team_fmappo": {
+      "stats_path": "results/ns3_native_20261127/decision_stats/p04_scale_20.jsonl"
+    }
+  },
+  "shared_application_traffic": true,
+  "destination_progress": true,
+  "route_diagnostics_scope": {
+    "route_trace_packets": "unique benchmark UDP datagrams observed at IPv4 SendOutgoing",
+    "route_loop_packets": "tagged datagrams received at the same Wi-Fi node more than once",
+    "ttl_drop_packets": "tagged datagrams with an explicit IPv4 TTL expiration"
+  },
+  "runs": [
+    {
+      "algorithm_id": "aodv",
+      "algorithm_name": "AODV",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 17,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 12.594643562393163,
+      "jitter_ms": 1.7875870881849314,
+      "routing_packets": 0,
+      "average_hop_count": 4.522222222222222,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 5.031602513000507
+    },
+    {
+      "algorithm_id": "olsr",
+      "algorithm_name": "OLSR",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 878,
+      "packets_dropped": 0,
+      "packets_pending": 292,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 4,
+      "received_payload_bytes": 449536,
+      "average_delay_ms": 6.171542410022778,
+      "jitter_ms": 0.8949245753424657,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 75.04273504273505,
+      "goodput_kbps": 119.87626666666667,
+      "runtime_s": 3.8533215440002095
+    },
+    {
+      "algorithm_id": "etx_routing",
+      "algorithm_name": "Greedy ETX Routing",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.etx_routing.algorithm:ETXRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 44,
+      "packets_dropped": 131,
+      "packets_pending": 995,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 1021,
+      "ttl_drop_packets": 131,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 160,
+      "mac_queue_peak_packets": 100,
+      "received_payload_bytes": 22528,
+      "average_delay_ms": 3725.95740275,
+      "jitter_ms": 2830.9112863255814,
+      "routing_packets": 0,
+      "average_hop_count": 23.272727272727273,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 3.7606837606837606,
+      "goodput_kbps": 6.007466666666666,
+      "runtime_s": 14.605291066000063
+    },
+    {
+      "algorithm_id": "team_fuzzy_only",
+      "algorithm_name": "team_fuzzy_only",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyOnlyAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.985984207692308,
+      "jitter_ms": 2.2032889606164385,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.5546869699992385
+    },
+    {
+      "algorithm_id": "team_fmappo",
+      "algorithm_name": "team_fmappo",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyMappoAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.985984207692308,
+      "jitter_ms": 2.2032889606164385,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 7.257597291999446
+    },
+    {
+      "algorithm_id": "team_mappo_v1",
+      "algorithm_name": "team_mappo_v1",
+      "seed": 42,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:MappoV1Algorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.647146701709402,
+      "jitter_ms": 1.292769174657534,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.806224057999316
+    },
+    {
+      "algorithm_id": "aodv",
+      "algorithm_name": "AODV",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 17,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 13.33852888119658,
+      "jitter_ms": 2.6725372602739728,
+      "routing_packets": 0,
+      "average_hop_count": 4.522222222222222,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 4.080444464999346
+    },
+    {
+      "algorithm_id": "olsr",
+      "algorithm_name": "OLSR",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 866,
+      "packets_dropped": 0,
+      "packets_pending": 304,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 7,
+      "received_payload_bytes": 443392,
+      "average_delay_ms": 6.643499936489607,
+      "jitter_ms": 1.0830006469907407,
+      "routing_packets": 0,
+      "average_hop_count": 4.497690531177829,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 74.01709401709402,
+      "goodput_kbps": 118.23786666666666,
+      "runtime_s": 3.8269872660002875
+    },
+    {
+      "algorithm_id": "etx_routing",
+      "algorithm_name": "Greedy ETX Routing",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.etx_routing.algorithm:ETXRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 0,
+      "packets_dropped": 61,
+      "packets_pending": 1109,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 1025,
+      "ttl_drop_packets": 61,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 157,
+      "mac_queue_peak_packets": 100,
+      "received_payload_bytes": 0,
+      "average_delay_ms": null,
+      "jitter_ms": null,
+      "routing_packets": 0,
+      "average_hop_count": null,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 0.0,
+      "goodput_kbps": 0.0,
+      "runtime_s": 13.280872904999342
+    },
+    {
+      "algorithm_id": "team_fuzzy_only",
+      "algorithm_name": "team_fuzzy_only",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyOnlyAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 3,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.563500665811966,
+      "jitter_ms": 1.1428056361301369,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.622332870999344
+    },
+    {
+      "algorithm_id": "team_fmappo",
+      "algorithm_name": "team_fmappo",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyMappoAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 3,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.582483301709402,
+      "jitter_ms": 1.1430878964041096,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 7.35580975799985
+    },
+    {
+      "algorithm_id": "team_mappo_v1",
+      "algorithm_name": "team_mappo_v1",
+      "seed": 43,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:MappoV1Algorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 3,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.504566036752136,
+      "jitter_ms": 1.1143600958904107,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.815575524000451
+    },
+    {
+      "algorithm_id": "aodv",
+      "algorithm_name": "AODV",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 17,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 12.831618858119658,
+      "jitter_ms": 2.029044131849315,
+      "routing_packets": 0,
+      "average_hop_count": 4.521367521367521,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 4.357274003999919
+    },
+    {
+      "algorithm_id": "olsr",
+      "algorithm_name": "OLSR",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.native_routing.algorithm:NativeRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 878,
+      "packets_dropped": 0,
+      "packets_pending": 292,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 4,
+      "received_payload_bytes": 449536,
+      "average_delay_ms": 5.7188152517084285,
+      "jitter_ms": 0.7212696860730594,
+      "routing_packets": 0,
+      "average_hop_count": 4.498861047835991,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 75.04273504273505,
+      "goodput_kbps": 119.87626666666667,
+      "runtime_s": 3.7981688820000272
+    },
+    {
+      "algorithm_id": "etx_routing",
+      "algorithm_name": "Greedy ETX Routing",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.etx_routing.algorithm:ETXRoutingAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 106,
+      "packets_dropped": 209,
+      "packets_pending": 855,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 808,
+      "ttl_drop_packets": 209,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 319,
+      "mac_queue_peak_packets": 100,
+      "received_payload_bytes": 54272,
+      "average_delay_ms": 118.26200678301888,
+      "jitter_ms": 139.71524241904763,
+      "routing_packets": 0,
+      "average_hop_count": 6.09433962264151,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 9.05982905982906,
+      "goodput_kbps": 14.472533333333333,
+      "runtime_s": 15.313238525999623
+    },
+    {
+      "algorithm_id": "team_fuzzy_only",
+      "algorithm_name": "team_fuzzy_only",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyOnlyAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.866735464102564,
+      "jitter_ms": 1.9778636986301366,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.540830323000591
+    },
+    {
+      "algorithm_id": "team_fmappo",
+      "algorithm_name": "team_fmappo",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:FuzzyMappoAlgorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.866735464102564,
+      "jitter_ms": 1.9778636986301366,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 7.222455916000399
+    },
+    {
+      "algorithm_id": "team_mappo_v1",
+      "algorithm_name": "team_mappo_v1",
+      "seed": 44,
+      "status": "completed",
+      "accounting_scope": "ns3_shared_udp_application",
+      "error": null,
+      "algorithm_class": "algorithms.team_fmappo:MappoV1Algorithm",
+      "simulation_time_s": 30.0,
+      "packets_sent": 1170,
+      "packets_received": 1170,
+      "packets_dropped": 0,
+      "packets_pending": 0,
+      "route_trace_packets": 1170,
+      "route_loop_packets": 0,
+      "ttl_drop_packets": 0,
+      "energy_consumed_j": null,
+      "energy_per_delivered_bit_j": null,
+      "background_packets_sent": null,
+      "background_packets_received": null,
+      "background_packets_dropped": null,
+      "background_packets_pending": null,
+      "background_received_payload_bytes": null,
+      "mac_queue_failed_enqueue_reports": 0,
+      "mac_queue_expired_reports": 0,
+      "mac_queue_peak_packets": 2,
+      "received_payload_bytes": 599040,
+      "average_delay_ms": 6.313707776923076,
+      "jitter_ms": 1.3219089092465757,
+      "routing_packets": 0,
+      "average_hop_count": 4.5,
+      "cpu_usage_percent": null,
+      "memory_usage_mb": null,
+      "pdr_percent": 100.0,
+      "goodput_kbps": 159.744,
+      "runtime_s": 6.8123560280000675
+    }
+  ],
+  "summary": {
+    "aodv": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 100.0,
+          "sample_sd": 0.0
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 159.744,
+          "sample_sd": 0.0
+        },
+        "average_delay_ms": {
+          "n": 3,
+          "mean": 12.9215971005698,
+          "sample_sd": 0.3800176377072888
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 4.48977366066659,
+          "sample_sd": 0.48922645812745497
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 17,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    "olsr": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 74.7008547008547,
+          "sample_sd": 0.5921541222457679
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 119.33013333333334,
+          "sample_sd": 0.9459306810402853
+        },
+        "average_delay_ms": {
+          "n": 3,
+          "mean": 6.177952532740271,
+          "sample_sd": 0.46237566850144357
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 3.8261592306668413,
+          "sample_sd": 0.027585653215243335
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 5,
+          "sample_sd": 1.7320508075688772
+        }
+      }
+    },
+    "etx_routing": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 4.273504273504273,
+          "sample_sd": 4.551633147245931
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 6.826666666666666,
+          "sample_sd": 7.270960854736539
+        },
+        "average_delay_ms": {
+          "n": 2,
+          "mean": 1922.1097047665094,
+          "sample_sd": 2551.025878943739
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 14.399800832333009,
+          "sample_sd": 1.0316477991327127
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 951.3333333333334,
+          "sample_sd": 124.14641893076632
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 133.66666666666666,
+          "sample_sd": 74.03602726600971
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 212,
+          "sample_sd": 92.67685795278129
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 100,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    "team_fuzzy_only": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 100.0,
+          "sample_sd": 0.0
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 159.744,
+          "sample_sd": 0.0
+        },
+        "average_delay_ms": {
+          "n": 3,
+          "mean": 6.805406779202279,
+          "sample_sd": 0.2178164169286569
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 6.572616721333058,
+          "sample_sd": 0.04360932606383284
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 2.3333333333333335,
+          "sample_sd": 0.5773502691896257
+        }
+      }
+    },
+    "team_fmappo": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 100.0,
+          "sample_sd": 0.0
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 159.744,
+          "sample_sd": 0.0
+        },
+        "average_delay_ms": {
+          "n": 3,
+          "mean": 6.811734324501424,
+          "sample_sd": 0.20729710393617282
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 7.278620988666565,
+          "sample_sd": 0.0691180776654482
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 2.3333333333333335,
+          "sample_sd": 0.5773502691896257
+        }
+      }
+    },
+    "team_mappo_v1": {
+      "accounting_scope": "ns3_shared_udp_application",
+      "completed": 3,
+      "unsupported": 0,
+      "failed": 0,
+      "metrics": {
+        "pdr_percent": {
+          "n": 3,
+          "mean": 100.0,
+          "sample_sd": 0.0
+        },
+        "goodput_kbps": {
+          "n": 3,
+          "mean": 159.744,
+          "sample_sd": 0.0
+        },
+        "average_delay_ms": {
+          "n": 3,
+          "mean": 6.488473505128205,
+          "sample_sd": 0.16730094536856535
+        },
+        "runtime_s": {
+          "n": 3,
+          "mean": 6.811385203333278,
+          "sample_sd": 0.004750721470769628
+        },
+        "route_trace_packets": {
+          "n": 3,
+          "mean": 1170,
+          "sample_sd": 0.0
+        },
+        "route_loop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "ttl_drop_packets": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "energy_consumed_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "energy_per_delivered_bit_j": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_sent": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_received": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_dropped": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_packets_pending": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "background_received_payload_bytes": {
+          "n": 0,
+          "mean": null,
+          "sample_sd": null
+        },
+        "mac_queue_failed_enqueue_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_expired_reports": {
+          "n": 3,
+          "mean": 0,
+          "sample_sd": 0.0
+        },
+        "mac_queue_peak_packets": {
+          "n": 3,
+          "mean": 2.3333333333333335,
+          "sample_sd": 0.5773502691896257
+        }
+      }
+    }
+  },
+  "provenance": {
+    "git_commit": null,
+    "git_dirty": null,
+    "python_version": "3.12.3",
+    "simulator_version": "3.47",
+    "plugin_references": [
+      "algorithms.team_fmappo:FuzzyOnlyAlgorithm",
+      "algorithms.team_fmappo:MappoV1Algorithm",
+      "algorithms.team_fmappo:FuzzyMappoAlgorithm"
+    ]
+  }
+}

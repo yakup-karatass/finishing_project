@@ -1,0 +1,1 @@
+bash /mnt/c/Users/krtsy/Desktop/bitirme_test/MANET-Lab/results/ns3_metrics_20261210/scripts/run.sh cost --only "yogun_50|1 s" --out /mnt/c/Users/krtsy/Desktop/bitirme_test/MANET-Lab/results/ns3_metrics_20261210/data/dense50.jsonl 2>/dev/null

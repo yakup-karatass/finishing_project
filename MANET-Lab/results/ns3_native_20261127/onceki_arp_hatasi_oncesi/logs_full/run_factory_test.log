@@ -1,0 +1,34 @@
+
+========================================
+Simulator: Mock Simulator
+Native routing: False
+
+Algorithm: Random Routing
+ID: random_routing
+Native: False
+
+Algorithm: Greedy ETX Routing
+ID: etx_routing
+Native: False
+
+========================================
+Simulator: ns-3 Network Simulator
+Native routing: True
+
+Algorithm: AODV
+ID: aodv
+Native: True
+
+Algorithm: OLSR
+ID: olsr
+Native: True
+
+Algorithm: Random Routing
+ID: random_routing
+Native: False
+Traceback (most recent call last):
+  File "/home/manet/projects/MANET-Lab/run_factory_test.py", line 50, in <module>
+    main()
+  File "/home/manet/projects/MANET-Lab/run_factory_test.py", line 41, in main
+    simulator.uses_native_routing
+AssertionError

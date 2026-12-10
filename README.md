@@ -111,12 +111,19 @@ Eski MAPPO canlı matrisi temiz ağ koşullarıydı. Üç mimarinin Blackhole, G
 ## Depo yapısı
 
 ```text
-architectures/  Mimari varyant tanımları
-data/           Ham ölçümler ve CSV sonuçları
- reports/        Türkçe karar ve teknoloji raporları
- testbed/        Düğüm uygulamaları, Docker tanımları ve çalıştırıcılar
- architecture.md Ana proje mimarisi
- requirements.txt Python bağımlılık bildirimi (şu anda stdlib)
+MANET-Lab/      ns-3.47 deney platformu (Python + C++), testler ve senaryolar
+MANET-Lab/results/
+  ns3_native_20261127/   SDD'deki ns-3 sonuçlarının ham kayıtları
+  ns3_metrics_20261210/  Veri, başarı ölçütü ve özgünlük testleri (betikler + sonuçlar)
+src/, testbed/  Bulanık mantık ve MAPPO kodu, Docker UDP test ortamı
+models/         Eğitilmiş modeller
+data/, results/ Docker deneylerinin ham ölçümleri ve özetleri
+reports/        Bütün raporlar (PDF, Word, Markdown)
+reports/sdd_gorseller/   SDD şekilleri ve grafikleri
+reports/kaynak/          Raporların kaynak dosyaları
+architecture.md, architectures/   Mimari tanımları
 ```
+
+Güncel raporlar: [veri, ölçüt ve özgünlük raporu](reports/Danisman_Raporu_Veri_Olcut_Ozgunluk.pdf), [danışman toplantı raporu](reports/Danisman_Toplanti_Raporu.pdf), [SDD](reports/SDD_Son_Surum_imzasiz.pdf). İmza içeren belgeler bu herkese açık depoda tutulmaz.
 
 Saldırı matrisi ve danışman raporu için [saldırı karar raporuna](reports/saldiri_matrisi_srs_mimari_karari.md) bakın. Tamamlanmış koşu kayıtlarından yeniden üretmek için npm run summarize:attacks, ardından npm run report:attacks çalıştırın. Sonuçlar Docker UDP uygulama emülasyonudur; fiziksel kablosuz güvenlik doğrulaması değildir.

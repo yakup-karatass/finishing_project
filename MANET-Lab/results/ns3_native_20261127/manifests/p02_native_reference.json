@@ -1,0 +1,32 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "aodv",
+  "olsr"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "scenarios": [
+  {
+   "name": "grid10_t42_none",
+   "scenario": "../scenarios/grid10_t42_none.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_t7_none",
+   "scenario": "../scenarios/grid10_t7_none.json",
+   "range_m": 80
+  }
+ ]
+}

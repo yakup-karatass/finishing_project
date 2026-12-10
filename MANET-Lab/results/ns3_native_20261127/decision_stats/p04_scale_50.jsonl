@@ -1,0 +1,6 @@
+{"algorithm": "team_fuzzy_only", "decisions": 29400, "drops": 294, "fallbacks": 0, "mean_ms": 0.027682934659863948, "p95_ms": 0.04006215, "max_ms": 0.212193, "model_sha256": null}
+{"algorithm": "team_fmappo", "decisions": 29400, "drops": 294, "fallbacks": 0, "mean_ms": 0.09011042761904763, "p95_ms": 0.13508489999999998, "max_ms": 0.910207, "model_sha256": "d309ec91675e1e3a838f76c6dd971ac1adbbc37f0ef11873a7fd130bfe68c99e"}
+{"algorithm": "team_fuzzy_only", "decisions": 29400, "drops": 298, "fallbacks": 0, "mean_ms": 0.028006540748299318, "p95_ms": 0.040779, "max_ms": 0.239889, "model_sha256": null}
+{"algorithm": "team_fmappo", "decisions": 29400, "drops": 298, "fallbacks": 0, "mean_ms": 0.09143980608843538, "p95_ms": 0.13664105000000001, "max_ms": 0.891298, "model_sha256": "d309ec91675e1e3a838f76c6dd971ac1adbbc37f0ef11873a7fd130bfe68c99e"}
+{"algorithm": "team_fuzzy_only", "decisions": 29400, "drops": 294, "fallbacks": 0, "mean_ms": 0.027383652380952382, "p95_ms": 0.03923309999999999, "max_ms": 0.79031, "model_sha256": null}
+{"algorithm": "team_fmappo", "decisions": 29400, "drops": 294, "fallbacks": 0, "mean_ms": 0.08965052625850341, "p95_ms": 0.13534144999999997, "max_ms": 0.646952, "model_sha256": "d309ec91675e1e3a838f76c6dd971ac1adbbc37f0ef11873a7fd130bfe68c99e"}

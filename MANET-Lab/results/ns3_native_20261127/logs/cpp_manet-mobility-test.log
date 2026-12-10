@@ -1,0 +1,371 @@
+
+========================================
+MOBILITY MODEL: static
+========================================
+
+================================
+Time: 0.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 5.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 10.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 15.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 20.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 25.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 30.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+FINAL MOBILITY RESULTS
+N0 sampled travel distance: 0.00 m
+N1 sampled travel distance: 0.00 m
+N2 sampled travel distance: 0.00 m
+N3 sampled travel distance: 0.00 m
+Total sampled travel distance: 0.00 m
+Maximum observed speed: 0.00 m/s
+Topology changes: 0
+Samples: 61
+[PASS] Initial positions preserved
+[PASS] All nodes stayed inside area
+[PASS] All measured speeds are valid
+[PASS] Inter-node distances are valid
+[PASS] Expected mobility samples collected
+[PASS] Static nodes did not move
+[PASS] Static topology remained unchanged
+
+========================================
+MOBILITY MODEL: random_waypoint
+========================================
+
+================================
+Time: 0.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      0.00        
+N1      100.00      150.00      0.00        
+N2      100.00      50.00       0.00        
+N3      150.00      100.00      0.00        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 5.00 s
+Node    X           Y           Speed       
+N0      34.91       85.67       5.20        
+N1      110.44      132.04      5.19        
+N2      103.04      79.84       7.50        
+N3      125.65      116.07      7.29        
+Geometric links: 4
+Topology changes: 2
+
+================================
+Time: 10.00 s
+Node    X           Y           Speed       
+N0      16.06       67.76       5.20        
+N1      123.03      131.28      7.52        
+N2      106.84      117.13      7.50        
+N3      95.20       136.15      7.29        
+Geometric links: 3
+Topology changes: 3
+
+================================
+Time: 15.00 s
+Node    X           Y           Speed       
+N0      13.05       64.70       6.70        
+N1      142.87      163.21      7.52        
+N2      110.63      154.42      7.50        
+N3      64.76       156.23      7.29        
+Geometric links: 3
+Topology changes: 3
+
+================================
+Time: 20.00 s
+Node    X           Y           Speed       
+N0      37.68       87.39       6.70        
+N1      136.00      168.74      4.27        
+N2      106.50      176.07      0.00        
+N3      47.42       151.71      4.95        
+Geometric links: 3
+Topology changes: 5
+
+================================
+Time: 25.00 s
+Node    X           Y           Speed       
+N0      62.31       110.08      6.70        
+N1      115.04      164.77      4.27        
+N2      104.91      143.88      7.46        
+N3      29.71       134.39      4.95        
+Geometric links: 5
+Topology changes: 7
+
+================================
+Time: 30.00 s
+Node    X           Y           Speed       
+N0      86.94       132.78      6.70        
+N1      94.09       160.81      4.27        
+N2      103.08      106.65      7.46        
+N3      27.39       111.96      5.92        
+Geometric links: 5
+Topology changes: 7
+
+FINAL MOBILITY RESULTS
+N0 sampled travel distance: 170.18 m
+N1 sampled travel distance: 146.47 m
+N2 sampled travel distance: 199.72 m
+N3 sampled travel distance: 172.80 m
+Total sampled travel distance: 689.17 m
+Maximum observed speed: 7.52 m/s
+Topology changes: 7
+Samples: 61
+[PASS] Initial positions preserved
+[PASS] All nodes stayed inside area
+[PASS] All measured speeds are valid
+[PASS] Inter-node distances are valid
+[PASS] Expected mobility samples collected
+[PASS] All dynamic nodes moved
+[PASS] Non-zero speed measured
+[INFO] Topology changes: 7
+
+========================================
+MOBILITY MODEL: random_walk
+========================================
+
+================================
+Time: 0.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      5.20        
+N1      100.00      150.00      3.16        
+N2      100.00      50.00       5.19        
+N3      150.00      100.00      5.92        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 5.00 s
+Node    X           Y           Speed       
+N0      58.16       119.64      6.90        
+N1      86.66       148.77      4.97        
+N2      107.80      50.34       7.87        
+N3      157.28      85.14       6.76        
+Geometric links: 2
+Topology changes: 2
+
+================================
+Time: 10.00 s
+Node    X           Y           Speed       
+N0      57.42       115.40      3.81        
+N1      106.16      154.74      4.53        
+N2      98.59       50.04       6.42        
+N3      153.32      97.62       5.56        
+Geometric links: 4
+Topology changes: 4
+
+================================
+Time: 15.00 s
+Node    X           Y           Speed       
+N0      71.22       112.26      3.20        
+N1      99.44       153.61      3.08        
+N2      88.17       31.03       4.80        
+N3      157.60      110.24      4.54        
+Geometric links: 2
+Topology changes: 8
+
+================================
+Time: 20.00 s
+Node    X           Y           Speed       
+N0      70.97       129.13      6.36        
+N1      85.63       155.20      7.29        
+N2      84.62       35.21       7.79        
+N3      162.49      117.53      7.57        
+Geometric links: 1
+Topology changes: 11
+
+================================
+Time: 25.00 s
+Node    X           Y           Speed       
+N0      77.03       130.38      4.55        
+N1      96.44       153.10      3.42        
+N2      77.09       43.68       7.05        
+N3      171.37      110.32      3.16        
+Geometric links: 1
+Topology changes: 15
+
+================================
+Time: 30.00 s
+Node    X           Y           Speed       
+N0      81.47       126.36      3.31        
+N1      104.31      156.85      6.47        
+N2      82.82       50.41       5.24        
+N3      158.91      103.06      6.72        
+Geometric links: 3
+Topology changes: 17
+
+FINAL MOBILITY RESULTS
+N0 sampled travel distance: 164.59 m
+N1 sampled travel distance: 171.37 m
+N2 sampled travel distance: 175.21 m
+N3 sampled travel distance: 156.21 m
+Total sampled travel distance: 667.37 m
+Maximum observed speed: 7.99 m/s
+Topology changes: 17
+Samples: 61
+[PASS] Initial positions preserved
+[PASS] All nodes stayed inside area
+[PASS] All measured speeds are valid
+[PASS] Inter-node distances are valid
+[PASS] Expected mobility samples collected
+[PASS] All dynamic nodes moved
+[PASS] Non-zero speed measured
+[INFO] Topology changes: 17
+
+========================================
+MOBILITY MODEL: gauss_markov
+========================================
+
+================================
+Time: 0.00 s
+Node    X           Y           Speed       
+N0      50.00       100.00      5.20        
+N1      100.00      150.00      5.92        
+N2      100.00      50.00       7.29        
+N3      150.00      100.00      6.45        
+Geometric links: 4
+Topology changes: 0
+
+================================
+Time: 5.00 s
+Node    X           Y           Speed       
+N0      75.18       106.15      5.20        
+N1      122.30      130.70      5.92        
+N2      95.30       85.39       7.29        
+N3      118.11      104.55      6.45        
+Geometric links: 6
+Topology changes: 1
+
+================================
+Time: 10.00 s
+Node    X           Y           Speed       
+N0      99.67       114.66      5.20        
+N1      145.79      112.72      5.92        
+N2      88.03       120.96      7.29        
+N3      86.57       110.89      6.45        
+Geometric links: 6
+Topology changes: 1
+
+================================
+Time: 15.00 s
+Node    X           Y           Speed       
+N0      123.49      125.04      5.20        
+N1      168.80      94.32       5.92        
+N2      77.24       155.65      7.29        
+N3      54.51       113.78      6.45        
+Geometric links: 4
+Topology changes: 3
+
+================================
+Time: 20.00 s
+Node    X           Y           Speed       
+N0      147.88      133.79      5.20        
+N1      191.30      75.13       5.92        
+N2      60.16       187.80      7.29        
+N3      22.33       112.69      6.45        
+Geometric links: 1
+Topology changes: 6
+
+================================
+Time: 25.00 s
+Node    X           Y           Speed       
+N0      173.52      137.62      5.20        
+N1      183.70      56.60       5.92        
+N2      45.61       167.70      7.29        
+N3      15.87       113.73      6.45        
+Geometric links: 1
+Topology changes: 10
+
+================================
+Time: 30.00 s
+Node    X           Y           Speed       
+N0      199.15      141.31      5.20        
+N1      158.14      41.83       5.92        
+N2      35.35       132.78      7.29        
+N3      47.20       106.17      6.45        
+Geometric links: 1
+Topology changes: 10
+
+FINAL MOBILITY RESULTS
+N0 sampled travel distance: 156.05 m
+N1 sampled travel distance: 177.57 m
+N2 sampled travel distance: 218.82 m
+N3 sampled travel distance: 193.63 m
+Total sampled travel distance: 746.07 m
+Maximum observed speed: 7.29 m/s
+Topology changes: 10
+Samples: 61
+[PASS] Initial positions preserved
+[PASS] All nodes stayed inside area
+[PASS] All measured speeds are valid
+[PASS] Inter-node distances are valid
+[PASS] Expected mobility samples collected
+[PASS] All dynamic nodes moved
+[PASS] Non-zero speed measured
+[INFO] Topology changes: 10
+
+========================================
+ALL SELECTED MOBILITY TESTS PASSED
+========================================

@@ -1,0 +1,257 @@
+[
+  {
+    "seed": 42,
+    "attempted": 585,
+    "delivered": 207,
+    "pdr_percent": 35.38461538461539,
+    "rejected": 0,
+    "pending": 209,
+    "acknowledged_loop_packets": 483,
+    "looped_and_delivered": 112,
+    "looped_and_never_delivered": 371,
+    "ttl_expired": 169,
+    "ttl_expired_after_observed_loop": 169,
+    "source_relay_cycle_decisions": 203,
+    "traffic_window_decisions": 240,
+    "relay_1_next_hop_counts": {
+      "0": 203,
+      "2": 37
+    },
+    "relay_1_backtracking_reasons": {
+      "equal_etx_lower_id": 3,
+      "reverse_etx_lower": 85,
+      "forward_etx_unknown": 115
+    },
+    "loop_examples": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "seed": 43,
+    "attempted": 585,
+    "delivered": 304,
+    "pdr_percent": 51.96581196581197,
+    "rejected": 0,
+    "pending": 118,
+    "acknowledged_loop_packets": 456,
+    "looped_and_delivered": 185,
+    "looped_and_never_delivered": 271,
+    "ttl_expired": 163,
+    "ttl_expired_after_observed_loop": 163,
+    "source_relay_cycle_decisions": 193,
+    "traffic_window_decisions": 240,
+    "relay_1_next_hop_counts": {
+      "0": 193,
+      "2": 47
+    },
+    "relay_1_backtracking_reasons": {
+      "equal_etx_lower_id": 3,
+      "reverse_etx_lower": 75,
+      "forward_etx_unknown": 115
+    },
+    "loop_examples": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "seed": 44,
+    "attempted": 585,
+    "delivered": 24,
+    "pdr_percent": 4.102564102564102,
+    "rejected": 0,
+    "pending": 367,
+    "acknowledged_loop_packets": 549,
+    "looped_and_delivered": 3,
+    "looped_and_never_delivered": 546,
+    "ttl_expired": 194,
+    "ttl_expired_after_observed_loop": 194,
+    "source_relay_cycle_decisions": 231,
+    "traffic_window_decisions": 240,
+    "relay_1_next_hop_counts": {
+      "0": 231,
+      "2": 9
+    },
+    "relay_1_backtracking_reasons": {
+      "equal_etx_lower_id": 5,
+      "reverse_etx_lower": 156,
+      "forward_etx_unknown": 70
+    },
+    "loop_examples": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "seed": 45,
+    "attempted": 585,
+    "delivered": 199,
+    "pdr_percent": 34.01709401709402,
+    "rejected": 0,
+    "pending": 243,
+    "acknowledged_loop_packets": 407,
+    "looped_and_delivered": 25,
+    "looped_and_never_delivered": 382,
+    "ttl_expired": 143,
+    "ttl_expired_after_observed_loop": 143,
+    "source_relay_cycle_decisions": 168,
+    "traffic_window_decisions": 240,
+    "relay_1_next_hop_counts": {
+      "0": 168,
+      "2": 72
+    },
+    "relay_1_backtracking_reasons": {
+      "equal_etx_lower_id": 32,
+      "reverse_etx_lower": 71,
+      "forward_etx_unknown": 65
+    },
+    "loop_examples": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "seed": 46,
+    "attempted": 585,
+    "delivered": 18,
+    "pdr_percent": 3.076923076923077,
+    "rejected": 56,
+    "pending": 193,
+    "acknowledged_loop_packets": 525,
+    "looped_and_delivered": 16,
+    "looped_and_never_delivered": 509,
+    "ttl_expired": 186,
+    "ttl_expired_after_observed_loop": 186,
+    "source_relay_cycle_decisions": 216,
+    "traffic_window_decisions": 240,
+    "relay_1_next_hop_counts": {
+      "0": 219,
+      "2": 21
+    },
+    "relay_1_backtracking_reasons": {
+      "equal_etx_lower_id": 14,
+      "reverse_etx_lower": 128,
+      "forward_etx_unknown": 77
+    },
+    "loop_examples": {
+      "1": [
+        0,
+        1,
+        0
+      ],
+      "2": [
+        0,
+        1,
+        0
+      ],
+      "3": [
+        0,
+        1,
+        0
+      ],
+      "4": [
+        0,
+        1,
+        0
+      ],
+      "5": [
+        0,
+        1,
+        0
+      ]
+    }
+  }
+]

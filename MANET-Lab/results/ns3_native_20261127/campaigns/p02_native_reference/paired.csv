@@ -1,0 +1,11 @@
+scenario,first,second,metric,first_scope,second_scope,paired_n,mean_delta,median_delta,sample_sd,positive,negative,ties,sign_test_p_unadjusted
+grid10_t42_none,aodv,olsr,pdr_percent,ns3_shared_udp_application,ns3_shared_udp_application,10,0.6837606837606842,0.0,2.1622411351578674,1,0,9,1
+grid10_t42_none,aodv,olsr,average_delay_ms,ns3_shared_udp_application,ns3_shared_udp_application,10,0.01223828934838871,0.012674448717948983,0.013137202414959241,8,2,0,0.109375
+grid10_t42_none,aodv,olsr,goodput_kbps,ns3_shared_udp_application,ns3_shared_udp_application,10,0.5461333333333329,0.0,1.7270252394732895,1,0,9,1
+grid10_t42_none,aodv,olsr,route_loop_packets,ns3_shared_udp_application,ns3_shared_udp_application,10,0,0.0,0.0,0,0,10,
+grid10_t42_none,aodv,olsr,ttl_drop_packets,ns3_shared_udp_application,ns3_shared_udp_application,10,0,0.0,0.0,0,0,10,
+grid10_t7_none,aodv,olsr,pdr_percent,ns3_shared_udp_application,ns3_shared_udp_application,10,0.6837606837606842,0.0,2.1622411351578674,1,0,9,1
+grid10_t7_none,aodv,olsr,average_delay_ms,ns3_shared_udp_application,ns3_shared_udp_application,10,0.009739387637418728,0.010014848717948777,0.0092005135771006,8,2,0,0.109375
+grid10_t7_none,aodv,olsr,goodput_kbps,ns3_shared_udp_application,ns3_shared_udp_application,10,0.5461333333333329,0.0,1.7270252394732895,1,0,9,1
+grid10_t7_none,aodv,olsr,route_loop_packets,ns3_shared_udp_application,ns3_shared_udp_application,10,0,0.0,0.0,0,0,10,
+grid10_t7_none,aodv,olsr,ttl_drop_packets,ns3_shared_udp_application,ns3_shared_udp_application,10,0,0.0,0.0,0,0,10,

@@ -1,0 +1,12 @@
+MANET IPC ERROR: [json.exception.type_error.304] cannot use at() with null
+Python server started: 51073
+ns-3 connected: ('127.0.0.1', 44686)
+Traceback (most recent call last):
+  File "/home/manet/projects/MANET-Lab/run_ns3_ipc.py", line 205, in <module>
+    main()
+  File "/home/manet/projects/MANET-Lab/run_ns3_ipc.py", line 75, in main
+    response = bridge.request(
+               ^^^^^^^^^^^^^^^
+  File "/home/manet/projects/MANET-Lab/simulators/ns3/socket_bridge.py", line 119, in request
+    raise RuntimeError(
+RuntimeError: [json.exception.type_error.304] cannot use at() with null

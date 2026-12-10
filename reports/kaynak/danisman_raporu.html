@@ -1,0 +1,306 @@
+<title>Fuzzy-MAPPO Danışman Raporu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: tek sütun rapor, 860px okuma genişliği; grafikler kendi kaydırma kutularında */
+:root {
+  --bg: #F7F9FC; --surface: #FFFFFF; --fg: #16202E; --muted: #5A6779; --line: #D9E1EC;
+  --accent: #0B5394; --accent-soft: #E3EDF8;
+  --m-fm: #1F4E8C; --m-v1: #C0504D; --m-fz: #5B9BD5; --m-rnd: #9AA3AE; --m-etx: #E07B26;
+  --m-aodv: #3E8E5A; --m-olsr: #2A9D9A; --m-unsafe: #6B6F76; --m-ns3: #0E2F57;
+  --hi: #CDEBD6; --lo: #F6D2CF; --na: #EEF1F5;
+  --font-d: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-b: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-m: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1520; --surface: #161E2B; --fg: #E6ECF4; --muted: #9AA8BA; --line: #2A3545;
+  --accent: #7DB3EE; --accent-soft: #1C2B40;
+  --m-fm: #6FA3E6; --m-v1: #E07572; --m-fz: #9CC7EE; --m-rnd: #8C96A3; --m-etx: #F0A05E;
+  --m-aodv: #6CC08A; --m-olsr: #5CCBC7; --m-unsafe: #A9AEB6; --m-ns3: #B8D2F2;
+  --hi: #1F4A33; --lo: #5A2725; --na: #1B2330; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F1520; --surface: #161E2B; --fg: #E6ECF4; --muted: #9AA8BA; --line: #2A3545;
+  --accent: #7DB3EE; --accent-soft: #1C2B40;
+  --m-fm: #6FA3E6; --m-v1: #E07572; --m-fz: #9CC7EE; --m-rnd: #8C96A3; --m-etx: #F0A05E;
+  --m-aodv: #6CC08A; --m-olsr: #5CCBC7; --m-unsafe: #A9AEB6; --m-ns3: #B8D2F2;
+  --hi: #1F4A33; --lo: #5A2725; --na: #1B2330; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-b); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
+header { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+.eyebrow { font-family: var(--font-m); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--font-d); font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.15; margin: 8px 0 10px; text-wrap: balance; }
+.meta { color: var(--muted); font-size: 14.5px; }
+h2 { font-family: var(--font-d); font-weight: 600; font-size: 23px; margin: 44px 0 12px; text-wrap: balance; display: flex; gap: 10px; align-items: baseline; }
+h2 .n { font-family: var(--font-m); font-size: 14px; color: var(--accent); font-weight: 500; }
+h3 { font-family: var(--font-d); font-weight: 600; font-size: 18px; margin: 26px 0 6px; }
+p { margin: 0 0 12px; max-width: 70ch; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; max-width: 72ch; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; }
+.num { font-family: var(--font-m); font-variant-numeric: tabular-nums; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 4px 0 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.stat b { display: block; font-family: var(--font-m); font-size: 24px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13.5px; color: var(--muted); line-height: 1.4; display: block; }
+
+.verdict { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+.verdict p:last-child { margin-bottom: 0; }
+
+.tbl { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-d); font-weight: 600; font-size: 13.5px; color: var(--muted); letter-spacing: .02em; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.r, th.r { text-align: right; }
+tr.pick td { background: var(--accent-soft); }
+.chip { display: inline-block; font-family: var(--font-m); font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.ok { border-color: var(--accent); color: var(--accent); }
+
+figure { margin: 14px 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 16px 10px; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+figcaption b { color: var(--fg); font-weight: 600; }
+.chart { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--muted); font-family: var(--font-b); font-size: 12px; }
+svg .val { fill: var(--fg); font-family: var(--font-m); font-size: 10.5px; }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+
+.heat td.v { text-align: center; font-family: var(--font-m); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+.heat td.na { background: var(--na); color: var(--muted); text-align: center; font-size: 12px; }
+.heat td.sit { white-space: nowrap; }
+.heat .tag { font-family: var(--font-m); font-size: 11px; color: var(--muted); display: block; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.two > * { min-width: 0; }
+@media (max-width: 680px) { .two { grid-template-columns: 1fr; } }
+.diamond svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.diamond .node { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+.diamond .bad { fill: var(--lo); stroke: var(--m-v1); }
+.diamond .edge { stroke: var(--muted); stroke-width: 1.5; }
+.diamond .lbl { fill: var(--fg); font-family: var(--font-m); font-size: 13px; text-anchor: middle; }
+.diamond .cap { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+
+.next li::marker { color: var(--accent); font-family: var(--font-m); }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">BM495 · Danışman toplantısı · 3 Aralık 2026</div>
+  <h1>Fuzzy-MAPPO ile güvenlik farkındalıklı MANET yönlendirmesi: bu dönemin durumu</h1>
+  <div class="meta">Barış YAMAN · Tolga SEYMEN · Yakup KARATAŞ — Danışman: Öğr. Gör. Dr. Muhammet ÜNAL</div>
+</header>
+
+<section>
+<div class="summary">
+  <div class="stat"><b>1254</b><span>ns-3.47 kampanya koşusu, hepsi hatasız bitti</span></div>
+  <div class="stat"><b>189</b><span>Docker ön çalışma koşusu (3 mimari × 7 durum × 3 politika × 3 tekrar)</span></div>
+  <div class="stat"><b>%82,6</b><span>Fuzzy-MAPPO, elmas ağda Blackhole altında (güvensiz politika %16,6)</span></div>
+  <div class="stat"><b>0,095 ms</b><span>ortalama karar süresi; karar aralığı 100 ms</span></div>
+</div>
+</section>
+
+<h2><span class="n">1</span>Bu dönem ne yaptık</h2>
+<ul>
+  <li><strong>Karar yöntemini yeniden tasarladık.</strong> İlk yöntemde (MAPPO v1) bulanık mantık çıktıları doğrusal bir aktöre yalnızca girdi olarak veriliyordu. Yeni yöntemde, Fuzzy-MAPPO'da, bulanık kurallar politikanın içine taşındı: 27 kurallı ANFIS aktör ve riskli komşunun puanını düşüren bir risk kapısı.</li>
+  <li><strong>Yöntemleri önce Docker ortamında karşılaştırdık.</strong> 5 düğümlü UDP emülasyonunda 189 canlı koşu ve sentetik bir ortamda ablasyon (bileşen çıkarma) testleri yaptık. Bu ortamda kablosuz kanal ve hareket olmadığı için bu sonuçları yalnızca ön karşılaştırma olarak kullanıyoruz.</li>
+  <li><strong>Asıl doğrulamayı ns-3.47 simülatöründe yaptık.</strong> Ekip arkadaşımızın kurduğu Test Ortamı'na (MANET-Lab) Fuzzy-MAPPO'yu eklenti olarak bağladık. 802.11g kablosuz ağ, hareket, enerji ve Blackhole/Grayhole saldırılarıyla 13 test vakası ve 9 performans testi çalıştırdık.</li>
+  <li><strong>ns-3 içinde eğitim hattı kurduk.</strong> PyTorch tabanlı hat 6 + 10 bölüm eğitim yaptı, her modeli parmak iziyle (SHA-256) kaydetti. Hat çalışıyor, ancak bu kısa eğitim test sonucunu değiştirmedi.</li>
+  <li><strong>SDD raporunu tamamladık</strong> (Bölüm 5).</li>
+</ul>
+
+<h2><span class="n">2</span>Test ettiğimiz mimariler</h2>
+<p>Bütün politikalar aynı komşu bilgilerini kullanıyor: bağlantı kalitesi, güven skoru, kuyruk doluluğu ve hedefe yakınlık. Aralarındaki fark, bulanık mantığın karara nasıl bağlandığı.</p>
+<div class="tbl"><table>
+<thead><tr><th>Mimari</th><th>Nasıl karar veriyor</th><th class="r">Docker PDR</th><th class="r">Blackhole + Grayhole</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td>Yalnız bulanık mantık</td><td>17 Mamdani kuralı; “uygunluk × (1 − risk)” puanı en yüksek komşu</td><td class="r num">%88,3</td><td class="r num">%72,7</td><td><span class="chip">yedek kural</span></td></tr>
+<tr><td>MAPPO v1 (ilk yöntem)</td><td>Bulanık çıktılar doğrusal aktöre girdi olarak veriliyor</td><td class="r num">%86,9</td><td class="r num">%63,3</td><td><span class="chip">karşılaştırma</span></td></tr>
+<tr><td>MAPPO v2, kapılı MAPPO v2</td><td>Geliştirilmiş aktör, risk kapısı sonradan eklenmiş</td><td class="r num">–</td><td class="r num">–</td><td><span class="chip">ara adım</span></td></tr>
+<tr><td>Bulanık ödüllü MAPPO</td><td>Ödülü Mamdani kurallarıyla hesaplıyor</td><td class="r num">–</td><td class="r num">–</td><td><span class="chip">reddedildi</span></td></tr>
+<tr><td>Tam Fuzzy-MAPPO</td><td>ANFIS aktör + kapı + bulanık ödül</td><td class="r num">–</td><td class="r num">–</td><td><span class="chip">reddedildi</span></td></tr>
+<tr class="pick"><td><strong>Fuzzy-MAPPO</strong></td><td>27 kurallı ANFIS aktör + bulanık risk kapısı (kapı gücü 4)</td><td class="r num"><strong>%89,5</strong></td><td class="r num"><strong>%74,4</strong></td><td><span class="chip ok">seçilen</span></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Ara adımların Docker canlı testi yapılmadı; bunları sentetik ortamda karşılaştırdık. Bulanık ödül, saldırgan yolunu azaltsa da teslim oranını düşürdüğü için (sentetik ortamda %59,0, seçilen yöntem %61,5) kullanılmadı. Her politika üç farklı bulanık kural düzeninde (ana, sıkıştırılmış, coğrafi) denendi.</p>
+
+<h2><span class="n">3</span>Saldırı altındaki sonuçlar</h2>
+
+<h3>Docker ön çalışması: yedi durumda teslim oranı</h3>
+<figure>
+  <div class="legend" id="lg-docker"></div>
+  <div class="chart" id="ch-docker"></div>
+  <figcaption><b>Şekil 1.</b> 5 düğümlü Docker UDP emülasyonu, üç bulanık mimarinin ortalaması (her hücrede 9 koşu). Fuzzy-MAPPO Blackhole altında MAPPO v1'den belirgin olarak iyi; MAPPO v1 bir mimaride Blackhole altında hiç paket teslim edemedi. Sinkhole, Wormhole, Flooding ve DDoS yalnızca bu ortamda denendi.</figcaption>
+</figure>
+
+<h3>ns-3: saldırganın yolun üstünde olduğu elmas ağ</h3>
+<div class="two">
+  <div>
+    <p>Güven mekanizmasını gerçekten sınamak için 4 düğümlü bir elmas ağ kurduk. Gönderici ile alıcı arasında iki ara düğüm var ve biri saldırgan. Güveni kullanmayan politika her seferinde saldırganı seçiyor.</p>
+    <p>Blackhole altında güven skoru 0,04'e düşüyor ve Fuzzy-MAPPO dürüst komşuya geçiyor. Grayhole altında ise skor yalnızca 0,70'e iniyor. Risk kuralımız bu değeri “yüksek risk” saymadığı için Fuzzy-MAPPO saldırganı ayırt edemiyor.</p>
+  </div>
+  <figure class="diamond" aria-label="Elmas ağ şeması">
+    <svg viewBox="0 0 320 190" role="img">
+      <line class="edge" x1="50" y1="95" x2="160" y2="40"/><line class="edge" x1="50" y1="95" x2="160" y2="150"/>
+      <line class="edge" x1="160" y1="40" x2="270" y2="95"/><line class="edge" x1="160" y1="150" x2="270" y2="95"/>
+      <circle class="node" cx="50" cy="95" r="22"/><text class="lbl" x="50" y="100">G</text>
+      <circle class="node" cx="160" cy="40" r="22"/><text class="lbl" x="160" y="45">D</text>
+      <circle class="node bad" cx="160" cy="150" r="22"/><text class="lbl" x="160" y="155">S</text>
+      <circle class="node" cx="270" cy="95" r="22"/><text class="lbl" x="270" y="100">A</text>
+      <text class="cap" x="50" y="135">gönderici</text><text class="cap" x="160" y="12">dürüst</text>
+      <text class="cap" x="160" y="186">saldırgan</text><text class="cap" x="270" y="135">alıcı</text>
+    </svg>
+  </figure>
+</div>
+<figure>
+  <div class="legend" id="lg-diamond"></div>
+  <div class="chart" id="ch-diamond"></div>
+  <figcaption><b>Şekil 2.</b> Elmas ağda teslim oranı, 10 tekrar ortalaması. MAPPO v1 bu ağda daha yüksek; bunun nedeni güven mekanizması değil, saldırı başlamadan önce de dürüst komşuyu tercih etmesi. ns-3 içinde ek eğitim almış model, eğitimsiz modelle aynı kararları verdi.</figcaption>
+</figure>
+
+<h3>ns-3: bütün durumlarda teslim oranı</h3>
+<div class="tbl heat" id="heat"></div>
+<p style="font-size:13.5px;color:var(--muted);margin-top:-8px">Hücreler 10 (ağ ve hareket) veya 5 (zincir ve trafik yükü) tekrarın ortalamasıdır. AODV ve OLSR saldırılı deneylerde kullanılamıyor, çünkü saldırı modülümüz yalnızca ekibin yazdığı yönlendirme protokolüyle çalışıyor. 10 düğümlü ağlardaki %100 değerleri saldırganın seçilen yolun üstünde olmamasından geliyor; bunu güvenlik başarısı saymıyoruz.</p>
+
+<h3>Paket teslim süresi</h3>
+<figure>
+  <div class="legend" id="lg-delay"></div>
+  <div class="chart" id="ch-delay"></div>
+  <figcaption><b>Şekil 3.</b> 10 düğümlü ağda uçtan uca ortalama gecikme, logaritmik ölçek, 5 tekrar. Düşük yükte (50 kbps) ekip yöntemleri AODV ve OLSR ile aynı düzeyde (3–4 ms). Ağ tıkandığında (800 kbps) Fuzzy-MAPPO ekip yöntemleri arasında en hızlı olanı (121 ms), ama AODV (4 ms) ve OLSR (37 ms) kadar hızlı değil. Greedy ETX döngüler yüzünden en yavaşı.</figcaption>
+</figure>
+
+<h2><span class="n">4</span>Bizim için hangisi daha iyi?</h2>
+<div class="verdict">
+  <p><strong>Ana yöntem olarak Fuzzy-MAPPO ile devam ediyoruz, ama ns-3'te MAPPO v1'den üstün olduğunu iddia etmiyoruz.</strong></p>
+  <p>Docker'da Fuzzy-MAPPO en yüksek ortalamayı ve en iyi en kötü durumu verdi (en kötü hücre %55,1, MAPPO v1'de %0). ns-3'te 10 düğümlü Ağ 2'de bütün tohumlarda %100 teslim etti; MAPPO v1 bir tohumda %54,5'e düştü. Kararları kurallarla açıklanabiliyor, risk kapısı güven bilgisini doğrudan karara bağlıyor ve zincir ağda en az enerjiyi harcıyor (99,4 J; MAPPO v1 100,4 J; Greedy ETX 119,2 J).</p>
+  <p>Zayıf noktası Grayhole: elmas ağda güvensiz politikayla aynı sonucu verdi (%54,4). Bu bir mimari sorunu değil, risk kuralı eşiğinin ns-3'teki güven skorlarına göre ayarlanmamış olmasından kaynaklanıyor. Bir sonraki adımımız bunu düzeltmek.</p>
+</div>
+
+<h2><span class="n">5</span>SDD çalışması</h2>
+<ul>
+  <li><strong>Bütün bölümler tamamlandı.</strong> Kapsam, ilgili dokümanlar, YKE çapında tasarım kararları, 12 bileşenli yapısal tasarım, bileşen bazında detaylı plan, gereksinim izlenebilirliği, notlar ve intihal beyanı. Son sürüm 47 sayfa ve 8754 kelime.</li>
+  <li><strong>Tasarımı test sonuçlarına bağladık.</strong> 22 test vakası (NS3-TC-01…13 ve P01…P09) SRS gereksinimleriyle tek tek eşleştirildi. Grayhole tespiti, sahte yol ilanı ve ns-3 içi eğitimle ilgili dört gereksinim açıkça “Kısmen” olarak işaretlendi.</li>
+  <li><strong>Bölümler arası çelişkileri temizledik.</strong> Bölüm 1 ile Bölüm 2–7 arasındaki 31 tutarsızlığı düzelttik: bileşen durumları, SRS eşleştirmeleri, koşu sayıları, eğitim bölüm sayıları ve karar süreleri. Bütün sayıları ham test kayıtlarından yeniden doğruladık.</li>
+  <li><strong>Kanıtları ayırdık.</strong> Docker sonuçları yalnızca tasarım geçmişi olarak, ns-3 sonuçları asıl doğrulama kanıtı olarak sunuldu.</li>
+</ul>
+
+<h2><span class="n">6</span>Sonraki adımlar</h2>
+<ol class="next">
+  <li><strong>Grayhole tespiti:</strong> Risk kuralı eşiklerini ns-3'te ölçülen güven skorlarına göre yeniden ayarlamak (Grayhole saldırganı 0,70 alıyor, dürüst komşular 0,99). Hedef: elmas ağda Grayhole altında %54,4'ün üzerine çıkmak.</li>
+  <li><strong>Daha uzun ns-3 eğitimi:</strong> Mevcut 6 + 10 bölüm modelin tercihlerini değiştirmedi. Bölüm sayısını artırmak ve saldırganı seçmeyi doğrudan cezalandıran bir ödül tasarlamak.</li>
+  <li><strong>Yanlış alarmı azaltmak:</strong> Yoğun trafikte (%7,8) ve hızlı harekette (%5,7) dürüst komşuların bir kısmı düşük güven alıyor. Kanıt eşiğini ayarlamak.</li>
+  <li><strong>Saldırıları ns-3'e taşımak:</strong> Sahte yol ilanı (Sinkhole) ns-3'te yok; SRS 1.8.4 bu yüzden “Kısmen”. Önce Sinkhole'ü eklemek.</li>
+  <li><strong>Hızlı harekette daha çok tekrar:</strong> 2,5–5 m/s hızda standart sapma ±24–40 puan; yöntemleri ayırt etmek için 10'dan fazla tohum gerekiyor.</li>
+</ol>
+
+<footer>Kaynaklar: ns-3.47 kampanya kayıtları (27.11.2026), Fuzzy-MAPPO karşılaştırma raporu (Docker, 26.11.2026) ve SDD Raporu v1.0. PDR: hedefe ulaşan paketlerin gönderilen paketlere oranı.</footer>
+</div>
+
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  function fmt(v){ return (Math.round(v*10)/10).toString().replace(".", ","); }
+  var M = {
+    fm:{n:"Fuzzy-MAPPO", c:"--m-fm"}, v1:{n:"MAPPO v1", c:"--m-v1"}, fz:{n:"Yalnız bulanık mantık", c:"--m-fz"},
+    rnd:{n:"Rastgele", c:"--m-rnd"}, etx:{n:"Greedy ETX", c:"--m-etx"}, aodv:{n:"AODV", c:"--m-aodv"},
+    olsr:{n:"OLSR", c:"--m-olsr"}, uns:{n:"Güvensiz politika", c:"--m-unsafe"}, ns3:{n:"Fuzzy-MAPPO (ns-3'te eğitilmiş)", c:"--m-ns3"}
+  };
+  function legend(id, keys){ var L = document.getElementById(id); keys.forEach(function(k){ var s = document.createElement("span"); s.innerHTML = '<i style="background:var(' + M[k].c + ')"></i>' + M[k].n; L.appendChild(s); }); }
+
+  function bars(id, groups, keys, data, opt){
+    opt = opt || {};
+    var W = 760, H = opt.h || 300, pl = 40, pr = 8, pt = 14, pb = 40;
+    var svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+    var iw = W - pl - pr, ih = H - pt - pb, gw = iw / groups.length;
+    var bw = Math.min(26, (gw - 16) / keys.length);
+    [0,20,40,60,80,100].forEach(function(t){ var y = pt + ih - ih*t/100;
+      svg.appendChild(el("line", {x1: pl, x2: W - pr, y1: y, y2: y, "class": "grid"}));
+      svg.appendChild(el("text", {x: pl - 6, y: y + 4, "text-anchor": "end"}, t)); });
+    groups.forEach(function(g, gi){
+      var x0 = pl + gi*gw + (gw - bw*keys.length)/2;
+      keys.forEach(function(k, ki){ var v = data[gi][ki]; if (v == null) return;
+        var h = ih*v/100, x = x0 + ki*bw, y = pt + ih - h;
+        svg.appendChild(el("rect", {x: x + 1, y: y, width: bw - 2, height: Math.max(h, 0.5), fill: "var(" + M[k].c + ")"}));
+        if (opt.labels) svg.appendChild(el("text", {x: x + bw/2, y: y - 4, "text-anchor": "middle", "class": "val"}, Math.round(v)));
+      });
+      svg.appendChild(el("text", {x: pl + gi*gw + gw/2, y: H - pb + 18, "text-anchor": "middle"}, g));
+    });
+    svg.appendChild(el("text", {x: 4, y: pt + 2, "text-anchor": "start"}, "PDR %"));
+    document.getElementById(id).appendChild(svg);
+  }
+
+  // Şekil 1 — Docker, 3 mimari ortalaması
+  legend("lg-docker", ["fz","v1","fm"]);
+  bars("ch-docker", ["Saldırısız","Blackhole","Grayhole","Sinkhole","Wormhole","Flooding","DDoS"], ["fz","v1","fm"],
+    [[97.4,95.7,95.8],[73.2,44.0,67.7],[72.1,82.6,81.1],[93.2,95.7,94.4],[98.1,95.2,92.9],[85.8,96.8,96.2],[98.3,98.1,98.1]],
+    {labels: true});
+
+  // Şekil 2 — elmas ağ
+  var dk = ["rnd","etx","uns","fz","v1","fm","ns3"];
+  legend("lg-diamond", dk);
+  bars("ch-diamond", ["Blackhole (bütün paketleri atıyor)","Grayhole (paketlerin yarısını atıyor)"], dk,
+    [[57.2,16.6,16.6,82.6,93.3,82.6,82.6],[75.1,54.4,54.4,54.4,74.2,54.4,54.4]], {labels: true, h: 280});
+
+  // Isı tablosu
+  var cols = ["fm","v1","fz","rnd","etx","aodv","olsr"];
+  var rows = [
+    ["Zincir ağ, sabit", "P01 · saldırısız", [100,100,100,81.7,31.4,99.0,77.4]],
+    ["Zincir ağ, hareketli", "P01 · saldırısız", [100,100,100,85.2,43.3,98.1,76.9]],
+    ["10 düğüm, Ağ 1", "P02 · saldırısız", [100,100,100,90.6,49.4,null,null]],
+    ["10 düğüm, Ağ 1", "P02 · Blackhole", [100,100,100,69.3,19.9,null,null]],
+    ["10 düğüm, Ağ 1", "P02 · Grayhole", [100,100,100,74.1,20.3,null,null]],
+    ["10 düğüm, Ağ 2", "P02 · Blackhole", [100,95.5,100,86.6,76.6,null,null]],
+    ["Elmas ağ", "P02 · Blackhole", [82.6,93.3,82.6,57.2,16.6,null,null]],
+    ["Elmas ağ", "P02 · Grayhole", [54.4,74.2,54.4,75.1,54.4,null,null]],
+    ["Hızlı hareket 2,5–5 m/s", "P03 · saldırısız", [73.4,74.0,75.1,63.1,46.9,60.7,61.4]],
+    ["Hızlı hareket 2,5–5 m/s", "P03 · Blackhole", [64.8,66.2,65.7,56.0,44.7,null,null]],
+    ["Yoğun trafik 800 kbps", "P09 · saldırısız", [96.0,96.0,95.2,55.1,35.2,100,93.5]],
+    ["Yoğun trafik 800 kbps", "P09 · Grayhole", [79.7,79.0,75.5,30.0,22.7,null,null]]
+  ];
+  var h = '<table><thead><tr><th>Durum</th>' + cols.map(function(c){ return '<th style="text-align:center">' + M[c].n.replace("Yalnız bulanık mantık","Yalnız bulanık") + '</th>'; }).join("") + '</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h += '<tr><td class="sit">' + r[0] + '<span class="tag">' + r[1] + '</span></td>';
+    r[2].forEach(function(v){
+      if (v == null) { h += '<td class="na">—</td>'; return; }
+      var p = Math.max(0, Math.min(100, (v - 20) / 80 * 100));
+      h += '<td class="v" style="background:color-mix(in oklab, var(--hi) ' + p.toFixed(0) + '%, var(--lo))">' + fmt(v) + '</td>';
+    });
+    h += '</tr>';
+  });
+  document.getElementById("heat").innerHTML = h + '</tbody></table>';
+
+  // Şekil 3 — gecikme, log ölçek, yatay
+  (function(){
+    var keys = ["aodv","olsr","fm","v1","fz","rnd","etx"];
+    var d50 = {aodv:3.5, olsr:3.3, fm:4.0, v1:3.5, fz:4.0, rnd:11.2, etx:394.2};
+    var d800 = {aodv:3.9, olsr:37.1, fm:121.4, v1:143.6, fz:139.6, rnd:818.8, etx:1102.6};
+    var W = 760, rowH = 34, pl = 170, pr = 70, pt = 24, H = pt + keys.length*rowH + 28;
+    var svg = el("svg", {viewBox: "0 0 " + W + " " + H, role: "img"});
+    var lo = Math.log10(1), hi = Math.log10(2000), iw = W - pl - pr;
+    function X(v){ return pl + iw*(Math.log10(v) - lo)/(hi - lo); }
+    [1,10,100,1000].forEach(function(t){ var x = X(t);
+      svg.appendChild(el("line", {x1: x, x2: x, y1: pt - 6, y2: H - 22, "class": "grid"}));
+      svg.appendChild(el("text", {x: x, y: H - 6, "text-anchor": "middle"}, t + " ms")); });
+    svg.appendChild(el("rect", {x: pl, y: 4, width: 12, height: 10, fill: "var(--m-rnd)", opacity: "0.55"}));
+    svg.appendChild(el("text", {x: pl + 18, y: 13}, "50 kbps"));
+    svg.appendChild(el("rect", {x: pl + 90, y: 4, width: 12, height: 10, fill: "var(--m-rnd)"}));
+    svg.appendChild(el("text", {x: pl + 108, y: 13}, "800 kbps (tıkanma)"));
+    keys.forEach(function(k, i){
+      var y = pt + i*rowH;
+      svg.appendChild(el("text", {x: pl - 10, y: y + 18, "text-anchor": "end"}, M[k].n));
+      [[d50[k], 0.55, 2], [d800[k], 1, 16]].forEach(function(s){
+        var w = Math.max(X(s[0]) - pl, 2);
+        svg.appendChild(el("rect", {x: pl, y: y + s[2], width: w, height: 12, fill: "var(" + M[k].c + ")", opacity: s[1]}));
+        svg.appendChild(el("text", {x: pl + w + 5, y: y + s[2] + 10, "class": "val"}, fmt(s[0]) + " ms"));
+      });
+    });
+    document.getElementById("ch-delay").appendChild(svg);
+  })();
+})();
+</script>

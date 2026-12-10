@@ -1,0 +1,37 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "random_routing",
+  "etx_routing",
+  "team_progress_only",
+  "team_fuzzy_only",
+  "team_mappo_v1",
+  "team_fmappo",
+  "team_fmappo_ns3"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "scenarios": [
+  {
+   "name": "diamond_blackhole",
+   "scenario": "../scenarios/diamond_blackhole.json",
+   "range_m": 80
+  },
+  {
+   "name": "diamond_grayhole",
+   "scenario": "../scenarios/diamond_grayhole.json",
+   "range_m": 80
+  }
+ ]
+}

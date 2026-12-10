@@ -1,0 +1,24 @@
+
+=============================================
+Protocol: AODV
+Simulator: ns-3 Network Simulator
+Time: 30.0
+Sent: 561
+Received: 546
+Lost: 15
+PDR: 97.32620320855615
+Goodput: 74.5472
+Delay: 8.237131282051282
+History samples: 31
+
+=============================================
+Protocol: OLSR
+Simulator: ns-3 Network Simulator
+Time: 30.0
+Sent: 561
+Received: 340
+Lost: 221
+PDR: 60.60606060606061
+Goodput: 46.42133333333334
+Delay: 4.612431305882352
+History samples: 31

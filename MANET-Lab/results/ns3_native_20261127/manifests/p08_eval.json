@@ -1,0 +1,47 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "team_fmappo",
+  "team_fmappo_ns3"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "scenarios": [
+  {
+   "name": "grid10_t42_none",
+   "scenario": "../scenarios/grid10_t42_none.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_t42_blackhole",
+   "scenario": "../scenarios/grid10_t42_blackhole.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_t42_grayhole",
+   "scenario": "../scenarios/grid10_t42_grayhole.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_t7_blackhole",
+   "scenario": "../scenarios/grid10_t7_blackhole.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_t7_grayhole",
+   "scenario": "../scenarios/grid10_t7_grayhole.json",
+   "range_m": 80
+  }
+ ]
+}

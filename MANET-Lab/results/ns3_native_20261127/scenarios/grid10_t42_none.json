@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "name": "10-node benchmark, topology seed 42, range 80 m",
+  "description": "Seeded, jittered grid with separate evaluation seeds.",
+  "nodes": [
+    {
+      "node_id": 0,
+      "role": "source",
+      "position": {
+        "x": 56.66924863259784,
+        "y": 53.7200516250688,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 1,
+      "role": "normal",
+      "position": {
+        "x": 110.92014072817177,
+        "y": 54.671411543114345,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 2,
+      "role": "normal",
+      "position": {
+        "x": 169.13506182798727,
+        "y": 56.84815753962997,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 3,
+      "role": "normal",
+      "position": {
+        "x": 225.88246192498326,
+        "y": 54.017306396621194,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 4,
+      "role": "normal",
+      "position": {
+        "x": 55.6252247344893,
+        "y": 109.74302665330273,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 5,
+      "role": "normal",
+      "position": {
+        "x": 110.64946227905729,
+        "y": 112.02570538289613,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 6,
+      "role": "normal",
+      "position": {
+        "x": 165.72737265448254,
+        "y": 110.55442072329592,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 7,
+      "role": "normal",
+      "position": {
+        "x": 224.71944530134172,
+        "y": 112.21571910689543,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 8,
+      "role": "normal",
+      "position": {
+        "x": 54.65811498579534,
+        "y": 168.42847528260435,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    },
+    {
+      "node_id": 9,
+      "role": "destination",
+      "position": {
+        "x": 113.48526619205357,
+        "y": 165.63119404645468,
+        "z": 0.0
+      },
+      "speed_mps": 0.0,
+      "tx_power_dbm": 20.0,
+      "enabled": true
+    }
+  ],
+  "attack": {
+    "attack_type": "none",
+    "malicious_node_ids": [],
+    "start_time_s": 10.5,
+    "end_time_s": 22.5,
+    "packet_drop_probability": 0.5,
+    "random_seed": null
+  },
+  "mobility": {
+    "model": "static",
+    "area_width_m": 280.0,
+    "area_height_m": 224.0,
+    "min_speed_mps": 1.0,
+    "max_speed_mps": 2.0,
+    "pause_time_s": 1.0
+  },
+  "network": {
+    "wifi_standard": "802.11g",
+    "frequency_ghz": 2.4,
+    "channel_width_mhz": 20,
+    "tx_power_dbm": 20.0,
+    "tx_power_control_enabled": false,
+    "static_arp": true,
+    "min_tx_power_dbm": 0.0,
+    "max_tx_power_dbm": 25.0,
+    "energy_initial_j": null,
+    "noise_figure_db": 7.0,
+    "propagation_model": "log_distance",
+    "fading_model": "none",
+    "path_loss_exponent": 3.0,
+    "max_queue_packets": 100
+  },
+  "traffic": {
+    "flows": [
+      {
+        "flow_id": 0,
+        "source_id": 0,
+        "destination_id": 9,
+        "protocol": "udp",
+        "pattern": "cbr",
+        "background_load": false,
+        "packet_size_bytes": 512,
+        "data_rate_kbps": 100.0,
+        "start_time_s": 4.5,
+        "end_time_s": 28.5
+      }
+    ]
+  },
+  "simulation": {
+    "simulator": "ns3",
+    "algorithm_id": "aodv",
+    "mode": "evaluation",
+    "duration_s": 30.0,
+    "decision_interval_s": 0.1,
+    "metrics_interval_s": 1.0,
+    "seed": 42,
+    "repetitions": 1,
+    "enable_visualization": false,
+    "enable_pcap": false
+  }
+}

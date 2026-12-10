@@ -1,0 +1,6 @@
+[PASS] p=0 eligible=20000 dropped=0 ratio=0
+[PASS] p=0.25 eligible=20000 dropped=5069 ratio=0.25345
+[PASS] p=0.5 eligible=20000 dropped=10020 ratio=0.501
+[PASS] p=0.75 eligible=20000 dropped=14988 ratio=0.7494
+[PASS] p=1 eligible=20000 dropped=20000 ratio=1
+ALL SECURITY UNIT TESTS PASSED

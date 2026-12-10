@@ -1,0 +1,100 @@
+
+========================================
+PYTHON CUSTOM ROUTING INTEGRATION TEST
+========================================
+
+NEIGHBOR DISCOVERY
+N0: [1, 2]
+N1: [0, 3]
+N2: [0, 3]
+N3: [1, 2]
+[PASS] Diamond topology discovered
+[PASS] Python observations available
+
+[t=4.00] PYTHON ACTION: N0 -> N1 -> N3
+[PASS] ACTION_ACK received without advancing time
+[PASS] Previous next-hop available in NodeObservation
+[PASS] Python rejected non-neighbor next hop
+[PASS] C++ rejected invalid action batch
+[PASS] Invalid batch made no partial updates
+[PASS] Simulation continued after invalid action
+
+[PASS] Route A delivered 122 packets
+
+ROUTING TABLES t=10.00
+
+Node 0 | Forwarded: 0 | No route: 0
+  Destination N3 -> Next hop N1
+
+Node 1 | Forwarded: 122 | No route: 0
+  Destination N3 -> Next hop N3
+
+Node 2 | Forwarded: 0 | No route: 0
+
+Node 3 | Forwarded: 0 | No route: 0
+
+[t=10.00] PYTHON ACTION: N0 -> N2 -> N3
+
+[PASS] Route B delivered 244 additional packets
+
+ROUTING TABLES t=20.00
+
+Node 0 | Forwarded: 0 | No route: 0
+  Destination N3 -> Next hop N2
+
+Node 1 | Forwarded: 122 | No route: 0
+
+Node 2 | Forwarded: 244 | No route: 0
+  Destination N3 -> Next hop N3
+
+Node 3 | Forwarded: 0 | No route: 0
+
+[t=20.00] PYTHON ACTION: SOURCE ROUTE REMOVED
+
+[PASS] DROP removed the route
+[PASS] No-route packets included in application accounting
+
+ROUTING TABLES t=25.00
+
+Node 0 | Forwarded: 0 | No route: 122
+
+Node 1 | Forwarded: 122 | No route: 0
+
+Node 2 | Forwarded: 244 | No route: 0
+  Destination N3 -> Next hop N3
+
+Node 3 | Forwarded: 0 | No route: 0
+
+[t=25.00] PYTHON ACTION: N0 -> N1 -> N3
+
+[PASS] Restored route resumed delivery
+[PASS] Application accounting correct
+
+ROUTING TABLES t=30.00
+
+Node 0 | Forwarded: 0 | No route: 122
+  Destination N3 -> Next hop N1
+
+Node 1 | Forwarded: 219 | No route: 0
+  Destination N3 -> Next hop N3
+
+Node 2 | Forwarded: 244 | No route: 0
+
+Node 3 | Forwarded: 0 | No route: 0
+
+========================================
+FINAL INTEGRATION RESULTS
+========================================
+Simulation time: 30.0
+Application attempts: 585
+Socket accepted: 463
+Socket rejected: 122
+Packets received: 463
+Packets dropped: 122
+PDR: 79.14529914529915
+Goodput: 63.214933333333335
+Average delay: 1.8354730475161987
+Applied actions: 10
+Action batches: 4
+
+PYTHON CUSTOM ROUTING INTEGRATION TEST PASSED
