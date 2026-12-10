@@ -1,0 +1,217 @@
+{
+  "manifest": {
+    "scenarios": [
+      {
+        "name": "grid10_t42_none",
+        "scenario": "../scenarios/grid10_t42_none.json",
+        "range_m": 80.0
+      },
+      {
+        "name": "grid10_t7_none",
+        "scenario": "../scenarios/grid10_t7_none.json",
+        "range_m": 80.0
+      }
+    ],
+    "algorithms": [
+      "aodv",
+      "olsr"
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "shared_app": true,
+    "destination_progress": true
+  },
+  "inputs": {
+    "manifest_path": "/home/manet/projects/MANET-Lab/results/ns3_native_20261127/manifests/p02_native_reference.json",
+    "scenario_sha256": {
+      "grid10_t42_none": "2f66e42505e1c789cd11cc3d67025f574e8e3f30111e732092c0d70133894159",
+      "grid10_t7_none": "b8c0c34e89c2cf5500bfc93dddcfff6830a721c2fec843ed0f8f87981e600900"
+    },
+    "plugins": [],
+    "algorithm_configs": null,
+    "algorithm_configs_sha256": null
+  },
+  "scenario_status": [
+    {
+      "scenario": "grid10_t42_none",
+      "exit_code": 0
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "exit_code": 0
+    }
+  ],
+  "cancelled": false,
+  "paired_statistics": [
+    {
+      "scenario": "grid10_t42_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "pdr_percent",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.6837606837606842,
+      "median_delta": 0.0,
+      "sample_sd": 2.1622411351578674,
+      "positive": 1,
+      "negative": 0,
+      "ties": 9,
+      "sign_test_p_unadjusted": 1
+    },
+    {
+      "scenario": "grid10_t42_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "average_delay_ms",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.01253966873363126,
+      "median_delta": 0.011105341958754678,
+      "sample_sd": 0.011997761705942186,
+      "positive": 9,
+      "negative": 1,
+      "ties": 0,
+      "sign_test_p_unadjusted": 0.021484375
+    },
+    {
+      "scenario": "grid10_t42_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "goodput_kbps",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.5461333333333329,
+      "median_delta": 0.0,
+      "sample_sd": 1.7270252394732895,
+      "positive": 1,
+      "negative": 0,
+      "ties": 9,
+      "sign_test_p_unadjusted": 1
+    },
+    {
+      "scenario": "grid10_t42_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "route_loop_packets",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0,
+      "median_delta": 0.0,
+      "sample_sd": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "ties": 10,
+      "sign_test_p_unadjusted": null
+    },
+    {
+      "scenario": "grid10_t42_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "ttl_drop_packets",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0,
+      "median_delta": 0.0,
+      "sample_sd": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "ties": 10,
+      "sign_test_p_unadjusted": null
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "pdr_percent",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.6837606837606842,
+      "median_delta": 0.0,
+      "sample_sd": 2.1622411351578674,
+      "positive": 1,
+      "negative": 0,
+      "ties": 9,
+      "sign_test_p_unadjusted": 1
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "average_delay_ms",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.01242030663686966,
+      "median_delta": 0.0091854743589741,
+      "sample_sd": 0.016680453866473145,
+      "positive": 7,
+      "negative": 3,
+      "ties": 0,
+      "sign_test_p_unadjusted": 0.34375
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "goodput_kbps",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0.5461333333333329,
+      "median_delta": 0.0,
+      "sample_sd": 1.7270252394732895,
+      "positive": 1,
+      "negative": 0,
+      "ties": 9,
+      "sign_test_p_unadjusted": 1
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "route_loop_packets",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0,
+      "median_delta": 0.0,
+      "sample_sd": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "ties": 10,
+      "sign_test_p_unadjusted": null
+    },
+    {
+      "scenario": "grid10_t7_none",
+      "first": "aodv",
+      "second": "olsr",
+      "metric": "ttl_drop_packets",
+      "first_scope": "ns3_shared_udp_application",
+      "second_scope": "ns3_shared_udp_application",
+      "paired_n": 10,
+      "mean_delta": 0,
+      "median_delta": 0.0,
+      "sample_sd": 0.0,
+      "positive": 0,
+      "negative": 0,
+      "ties": 10,
+      "sign_test_p_unadjusted": null
+    }
+  ]
+}

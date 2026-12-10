@@ -1,0 +1,7 @@
+[PASS] Forwarding security: none p=0.5 static eligible=0 dropped=0 ratio=None pending=0
+[PASS] Forwarding security: blackhole p=0.5 static eligible=244 dropped=244 ratio=1.0 pending=0
+[PASS] Forwarding security: grayhole p=0.5 static eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+Forwarding security: none p=0.5 static: overheard=122 unobserved=0 trust=0.9918
+Forwarding security: blackhole p=0.5 static: overheard=0 unobserved=110 trust=0.0402
+Forwarding security: grayhole p=0.5 static: overheard=45 unobserved=73 trust=0.7047
+LOCAL FORWARDING TRUST INTEGRATION PASSED

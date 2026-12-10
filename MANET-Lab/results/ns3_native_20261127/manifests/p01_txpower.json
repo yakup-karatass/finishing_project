@@ -1,0 +1,22 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "etx_routing",
+  "team_fmappo"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "scenarios": [
+  {
+   "name": "chain_txpower",
+   "scenario": "../scenarios/chain_txpower.json",
+   "range_m": 80
+  }
+ ]
+}

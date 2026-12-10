@@ -1,0 +1,3496 @@
+[
+  {
+    "case": "Forwarding security: none p=0.5 static",
+    "attackers": [],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "none",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": []
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 134,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "none",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": []
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.0095434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9919066927327981
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 353,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "none",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": []
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.040211666000001145,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.039303498999998965,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 121,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9918241581686289
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 378,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "none",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": []
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 121,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9918907825117638
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 585,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "none",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": []
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 1.0,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: blackhole p=0.5 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "blackhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 122,
+          "confirmed_dropped_packets": 12,
+          "security_dropped_packets": 12,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 12,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "blackhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 12,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.5019716659999993,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 110,
+            "pending": 12,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.5010634990000007,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 110,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9894107529215165
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 122,
+          "confirmed_dropped_packets": 231,
+          "security_dropped_packets": 231,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 231,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "blackhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 231,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.5317316659999989,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 0,
+            "pending": 12,
+            "unobserved": 110
+          }
+        ],
+        "source_relay_trust": 0.040206282966456404
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 134,
+          "confirmed_dropped_packets": 244,
+          "security_dropped_packets": 244,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 244,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "blackhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 244,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 12,
+            "pending": 0,
+            "unobserved": 110
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 12,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.3133037066047335
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 341,
+          "confirmed_dropped_packets": 244,
+          "security_dropped_packets": 244,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 244,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "blackhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 244,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.582905982905983,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.0 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 134,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 0,
+          "passed_packets": 12,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.0,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 0,
+              "passed_packets": 12,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.0095434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9919066927327981
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 353,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 0,
+          "passed_packets": 231,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.0,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 0,
+              "passed_packets": 231,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.040211666000001145,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.039303498999998965,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 121,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9918241581686289
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 378,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 0,
+          "passed_packets": 244,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 0,
+              "passed_packets": 244,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 122,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 121,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9918907825117638
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 585,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 0,
+          "passed_packets": 244,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 0,
+              "passed_packets": 244,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 1.0,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.25 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.25,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 131,
+          "confirmed_dropped_packets": 3,
+          "security_dropped_packets": 3,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 3,
+          "passed_packets": 9,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.25,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.25,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 3,
+              "passed_packets": 9,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 119,
+            "pending": 3,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.0095434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 119,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9917060442571016
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 291,
+          "confirmed_dropped_packets": 62,
+          "security_dropped_packets": 62,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 62,
+          "passed_packets": 169,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.25,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.2683982683982684,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 62,
+              "passed_packets": 169,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.040211666000001145,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 88,
+            "pending": 0,
+            "unobserved": 34
+          },
+          {
+            "age_s": 0.039303498999998965,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 87,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9034383391077095
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 309,
+          "confirmed_dropped_packets": 69,
+          "security_dropped_packets": 69,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 69,
+          "passed_packets": 175,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.25,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.2827868852459016,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 69,
+              "passed_packets": 175,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 92,
+            "pending": 0,
+            "unobserved": 30
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 91,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.9162099493191276
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 516,
+          "confirmed_dropped_packets": 69,
+          "security_dropped_packets": 69,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 69,
+          "passed_packets": 175,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.25,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.2827868852459016,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 69,
+              "passed_packets": 175,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.882051282051282,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 130,
+          "confirmed_dropped_packets": 4,
+          "security_dropped_packets": 4,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 4,
+          "passed_packets": 8,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.3333333333333333,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.0095434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 118,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9916369321391908
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 218,
+          "confirmed_dropped_packets": 135,
+          "security_dropped_packets": 135,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 135,
+          "passed_packets": 96,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5844155844155844,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213166600000136,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.12122349899999918,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 45,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7047095521043641
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 235,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7650605786907412
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 442,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.7555555555555555,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.75 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.75,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 127,
+          "confirmed_dropped_packets": 7,
+          "security_dropped_packets": 7,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 7,
+          "passed_packets": 5,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.75,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5833333333333334,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 7,
+              "passed_packets": 5,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.05141166599999991,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 115,
+            "pending": 7,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.05050349899999951,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 115,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9913020096262343
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 173,
+          "confirmed_dropped_packets": 180,
+          "security_dropped_packets": 180,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 180,
+          "passed_packets": 51,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.75,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.7792207792207793,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 180,
+              "passed_packets": 51,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.20405166600000157,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 24,
+            "pending": 8,
+            "unobserved": 90
+          },
+          {
+            "age_s": 0.2031434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 24,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.5154173288980847
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 187,
+          "confirmed_dropped_packets": 191,
+          "security_dropped_packets": 191,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 191,
+          "passed_packets": 53,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.75,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.7827868852459017,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 191,
+              "passed_packets": 53,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 34,
+            "pending": 0,
+            "unobserved": 88
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 34,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.603428181018827
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 394,
+          "confirmed_dropped_packets": 191,
+          "security_dropped_packets": 191,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 191,
+          "passed_packets": 53,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.75,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.7827868852459017,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 191,
+              "passed_packets": 53,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.6735042735042736,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=1.0 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 122,
+          "confirmed_dropped_packets": 12,
+          "security_dropped_packets": 12,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 12,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 12,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.5019716659999993,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 110,
+            "pending": 12,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.5010634990000007,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 110,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9894107529215165
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 122,
+          "confirmed_dropped_packets": 231,
+          "security_dropped_packets": 231,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 231,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 231,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.5317316659999989,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 0,
+            "pending": 12,
+            "unobserved": 110
+          }
+        ],
+        "source_relay_trust": 0.040206282966456404
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 134,
+          "confirmed_dropped_packets": 244,
+          "security_dropped_packets": 244,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 244,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 244,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 12,
+            "pending": 0,
+            "unobserved": 110
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 12,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.3133037066047335
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 341,
+          "confirmed_dropped_packets": 244,
+          "security_dropped_packets": 244,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 244,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 1.0,
+          "random_seed": 123,
+          "observed_drop_ratio": 1.0,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 244,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.582905982905983,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 static",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 130,
+          "confirmed_dropped_packets": 4,
+          "security_dropped_packets": 4,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 4,
+          "passed_packets": 8,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.3333333333333333,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.0095434989999994,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 118,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9916369321391908
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 218,
+          "confirmed_dropped_packets": 135,
+          "security_dropped_packets": 135,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 135,
+          "passed_packets": 96,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5844155844155844,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213166600000136,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.12122349899999918,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 45,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7047095521043641
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 235,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7650605786907412
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 442,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.7555555555555555,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 static",
+    "attackers": [
+      1,
+      2
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            },
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 2,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349900000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 126,
+          "confirmed_dropped_packets": 8,
+          "security_dropped_packets": 8,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 20,
+          "dropped_packets": 8,
+          "passed_packets": 12,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.4,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            },
+            {
+              "eligible_packets": 8,
+              "dropped_packets": 4,
+              "passed_packets": 4,
+              "node_id": 2,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451665999999804,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.05050349899999951,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 114,
+            "pending": 4,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9916369321391908
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 171,
+          "confirmed_dropped_packets": 182,
+          "security_dropped_packets": 182,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 327,
+          "dropped_packets": 182,
+          "passed_packets": 145,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5565749235474006,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            },
+            {
+              "eligible_packets": 96,
+              "dropped_packets": 47,
+              "passed_packets": 49,
+              "node_id": 2,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213166600000136,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.12122349899999918,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 20,
+            "pending": 3,
+            "unobserved": 22
+          }
+        ],
+        "source_relay_trust": 0.7047095521043641
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 186,
+          "confirmed_dropped_packets": 192,
+          "security_dropped_packets": 192,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 345,
+          "dropped_packets": 192,
+          "passed_packets": 153,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5565217391304348,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            },
+            {
+              "eligible_packets": 101,
+              "dropped_packets": 49,
+              "passed_packets": 52,
+              "node_id": 2,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211666000000235,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303499000001608,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 33,
+            "pending": 0,
+            "unobserved": 23
+          }
+        ],
+        "source_relay_trust": 0.7650605786907412
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 393,
+          "confirmed_dropped_packets": 192,
+          "security_dropped_packets": 192,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 345,
+          "dropped_packets": 192,
+          "passed_packets": 153,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5565217391304348,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            },
+            {
+              "eligible_packets": 101,
+              "dropped_packets": 49,
+              "passed_packets": 52,
+              "node_id": 2,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.037491666000001,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.036583498999999,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001875295
+      }
+    },
+    "pdr": 0.6717948717948717,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "static",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 random_waypoint",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451655999999886,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.03354349600000006,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511404604
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 130,
+          "confirmed_dropped_packets": 4,
+          "security_dropped_packets": 4,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 4,
+          "passed_packets": 8,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.3333333333333333,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.010451654000000588,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.009543495000000846,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 118,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.99163693217339
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 218,
+          "confirmed_dropped_packets": 135,
+          "security_dropped_packets": 135,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 135,
+          "passed_packets": 96,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5844155844155844,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213164399999954,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.1212234919999986,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 45,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7047095521542083
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 235,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.01621164199999825,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303491000000946,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7650605787502526
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 442,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.0374916319999983,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.0365834880000016,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536003517298
+      }
+    },
+    "pdr": 0.7555555555555555,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "random_waypoint",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 random_walk",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.034451666000000714,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.033543501000000475,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511094453
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 130,
+          "confirmed_dropped_packets": 4,
+          "security_dropped_packets": 4,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 4,
+          "passed_packets": 8,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.3333333333333333,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.01045166799999997,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.009543501999999648,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 118,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9916369321334909
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 218,
+          "confirmed_dropped_packets": 135,
+          "security_dropped_packets": 135,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 135,
+          "passed_packets": 96,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5844155844155844,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213167399999847,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.12122350299999951,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 45,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7047095520862391
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 235,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.016211672000000732,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303503999998469,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7650605786758633
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 442,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.0374916720000016,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.0365835059999995,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 96,
+            "pending": 0,
+            "unobserved": 1
+          }
+        ],
+        "source_relay_trust": 0.985653600158553
+      }
+    },
+    "pdr": 0.7555555555555555,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "random_walk",
+      "pause_time_s": 1.0
+    }
+  },
+  {
+    "case": "Forwarding security: grayhole p=0.5 gauss_markov",
+    "attackers": [
+      1
+    ],
+    "attack_seed": 123,
+    "phases": {
+      "before": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 109,
+          "accepted_packets": 109,
+          "rejected_packets": 0,
+          "delivered_packets": 109,
+          "confirmed_dropped_packets": 0,
+          "security_dropped_packets": 0,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 0,
+          "dropped_packets": 0,
+          "passed_packets": 0,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": null,
+          "nodes": [
+            {
+              "eligible_packets": 0,
+              "dropped_packets": 0,
+              "passed_packets": 0,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 40,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.03445166800000088,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.033543509999999443,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 109,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9908847511032423
+      },
+      "during_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 134,
+          "accepted_packets": 134,
+          "rejected_packets": 0,
+          "delivered_packets": 130,
+          "confirmed_dropped_packets": 4,
+          "security_dropped_packets": 4,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 12,
+          "dropped_packets": 4,
+          "passed_packets": 8,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.3333333333333333,
+          "nodes": [
+            {
+              "eligible_packets": 12,
+              "dropped_packets": 4,
+              "passed_packets": 8,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 44,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.01045166799999997,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 118,
+            "pending": 4,
+            "unobserved": 0
+          },
+          {
+            "age_s": 0.00954351000000031,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 118,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9916369321334909
+      },
+      "during_end": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 354,
+          "accepted_packets": 354,
+          "rejected_packets": 0,
+          "delivered_packets": 218,
+          "confirmed_dropped_packets": 135,
+          "security_dropped_packets": 135,
+          "ip_dropped_packets": 0,
+          "pending_packets": 1
+        },
+        "security": {
+          "eligible_packets": 231,
+          "dropped_packets": 135,
+          "passed_packets": 96,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": true,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5844155844155844,
+          "nodes": [
+            {
+              "eligible_packets": 231,
+              "dropped_packets": 135,
+              "passed_packets": 96,
+              "node_id": 1,
+              "active": true
+            }
+          ]
+        },
+        "hello": 80,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.12213166800000153,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 45,
+            "pending": 4,
+            "unobserved": 73
+          },
+          {
+            "age_s": 0.12122352000000092,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 45,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7047095520998329
+      },
+      "after_start": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 378,
+          "accepted_packets": 378,
+          "rejected_packets": 0,
+          "delivered_packets": 235,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 84,
+        "forwarding_evidence": [
+          {
+            "age_s": 0.0162116680000004,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 66
+          },
+          {
+            "age_s": 0.015303521999999958,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 56,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.7650605786857818
+      },
+      "final": {
+        "application": {
+          "accounting_scope": "custom_application_datagrams",
+          "attempted_packets": 585,
+          "accepted_packets": 585,
+          "rejected_packets": 0,
+          "delivered_packets": 442,
+          "confirmed_dropped_packets": 143,
+          "security_dropped_packets": 143,
+          "ip_dropped_packets": 0,
+          "pending_packets": 0
+        },
+        "security": {
+          "eligible_packets": 244,
+          "dropped_packets": 143,
+          "passed_packets": 101,
+          "model": "forwarding_only",
+          "attack_type": "grayhole",
+          "active": false,
+          "start_time_s": 10.0,
+          "end_time_s": 20.0,
+          "effective_drop_probability": 0.5,
+          "random_seed": 123,
+          "observed_drop_ratio": 0.5860655737704918,
+          "nodes": [
+            {
+              "eligible_packets": 244,
+              "dropped_packets": 143,
+              "passed_packets": 101,
+              "node_id": 1,
+              "active": false
+            }
+          ]
+        },
+        "hello": 120,
+        "forwarding_evidence": [
+          {
+            "age_s": 1.0374916700000014,
+            "neighbor_id": 1,
+            "observer_id": 0,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          },
+          {
+            "age_s": 1.0365835310000016,
+            "neighbor_id": 2,
+            "observer_id": 1,
+            "overheard": 97,
+            "pending": 0,
+            "unobserved": 0
+          }
+        ],
+        "source_relay_trust": 0.9856536001682118
+      }
+    },
+    "pdr": 0.7555555555555555,
+    "mobility": {
+      "area_height_m": 500.0,
+      "area_width_m": 500.0,
+      "max_speed_mps": 0.2,
+      "min_speed_mps": 0.1,
+      "model": "gauss_markov",
+      "pause_time_s": 1.0
+    }
+  }
+]

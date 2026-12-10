@@ -1,0 +1,21 @@
+
+=============================================
+Protocol: AODV
+Nodes: 6
+Traceback (most recent call last):
+  File "/home/manet/projects/MANET-Lab/run_ns3_experiment.py", line 83, in <module>
+    main()
+  File "/home/manet/projects/MANET-Lab/run_ns3_experiment.py", line 44, in main
+    result = bridge.run(config)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/manet/projects/MANET-Lab/simulators/ns3/process_bridge.py", line 104, in run
+    raise RuntimeError(
+RuntimeError: ns-3 execution failed:
+
+Traceback (most recent call last):
+  File "/home/manet/tools/ns-3.47/ns3", line 2163, in <module>
+    main()
+  File "/home/manet/tools/ns-3.47/ns3", line 2110, in main
+    raise Exception("Couldn't find the specified program: %s" % target_to_run)
+Exception: Couldn't find the specified program: scratch/manet-basic
+

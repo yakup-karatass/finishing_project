@@ -1,0 +1,333 @@
+NS3 Adapter started
+Time:   0.10 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.20 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.30 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.40 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.50 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.60 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.70 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.80 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   0.90 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.00 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.10 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.20 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.30 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.40 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.50 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.60 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.70 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.80 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   1.90 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   2.00 | Sent:    0 | RX:    0 | PDR: N/A
+Time:   2.10 | Sent:    2 | RX:    0 | PDR: 0.00%
+Time:   2.20 | Sent:    4 | RX:    0 | PDR: 0.00%
+Time:   2.30 | Sent:    7 | RX:    0 | PDR: 0.00%
+Time:   2.40 | Sent:    9 | RX:    0 | PDR: 0.00%
+Time:   2.50 | Sent:   12 | RX:    0 | PDR: 0.00%
+Time:   2.60 | Sent:   14 | RX:    0 | PDR: 0.00%
+Time:   2.70 | Sent:   17 | RX:    0 | PDR: 0.00%
+Time:   2.80 | Sent:   19 | RX:    4 | PDR: 21.05%
+Time:   2.90 | Sent:   21 | RX:    6 | PDR: 28.57%
+Time:   3.00 | Sent:   24 | RX:    9 | PDR: 37.50%
+Time:   3.10 | Sent:   26 | RX:   11 | PDR: 42.31%
+Time:   3.20 | Sent:   29 | RX:   14 | PDR: 48.28%
+Time:   3.30 | Sent:   31 | RX:   16 | PDR: 51.61%
+Time:   3.40 | Sent:   34 | RX:   19 | PDR: 55.88%
+Time:   3.50 | Sent:   36 | RX:   21 | PDR: 58.33%
+Time:   3.60 | Sent:   39 | RX:   23 | PDR: 58.97%
+Time:   3.70 | Sent:   41 | RX:   26 | PDR: 63.41%
+Time:   3.80 | Sent:   43 | RX:   28 | PDR: 65.12%
+Time:   3.90 | Sent:   46 | RX:   31 | PDR: 67.39%
+Time:   4.00 | Sent:   48 | RX:   33 | PDR: 68.75%
+Time:   4.10 | Sent:   51 | RX:   36 | PDR: 70.59%
+Time:   4.20 | Sent:   53 | RX:   38 | PDR: 71.70%
+Time:   4.30 | Sent:   56 | RX:   41 | PDR: 73.21%
+Time:   4.40 | Sent:   58 | RX:   43 | PDR: 74.14%
+Time:   4.50 | Sent:   61 | RX:   45 | PDR: 73.77%
+Time:   4.60 | Sent:   63 | RX:   48 | PDR: 76.19%
+Time:   4.70 | Sent:   65 | RX:   50 | PDR: 76.92%
+Time:   4.80 | Sent:   68 | RX:   53 | PDR: 77.94%
+Time:   4.90 | Sent:   70 | RX:   55 | PDR: 78.57%
+Time:   5.00 | Sent:   73 | RX:   58 | PDR: 79.45%
+Time:   5.10 | Sent:   75 | RX:   60 | PDR: 80.00%
+Time:   5.20 | Sent:   78 | RX:   63 | PDR: 80.77%
+Time:   5.30 | Sent:   80 | RX:   65 | PDR: 81.25%
+Time:   5.40 | Sent:   83 | RX:   67 | PDR: 80.72%
+Time:   5.50 | Sent:   85 | RX:   70 | PDR: 82.35%
+Time:   5.60 | Sent:   87 | RX:   72 | PDR: 82.76%
+Time:   5.70 | Sent:   90 | RX:   75 | PDR: 83.33%
+Time:   5.80 | Sent:   92 | RX:   77 | PDR: 83.70%
+Time:   5.90 | Sent:   95 | RX:   80 | PDR: 84.21%
+Time:   6.00 | Sent:   97 | RX:   82 | PDR: 84.54%
+Time:   6.10 | Sent:  100 | RX:   84 | PDR: 84.00%
+Time:   6.20 | Sent:  102 | RX:   87 | PDR: 85.29%
+Time:   6.30 | Sent:  104 | RX:   89 | PDR: 85.58%
+Time:   6.40 | Sent:  107 | RX:   92 | PDR: 85.98%
+Time:   6.50 | Sent:  109 | RX:   94 | PDR: 86.24%
+Time:   6.60 | Sent:  112 | RX:   97 | PDR: 86.61%
+Time:   6.70 | Sent:  114 | RX:   99 | PDR: 86.84%
+Time:   6.80 | Sent:  117 | RX:  102 | PDR: 87.18%
+Time:   6.90 | Sent:  119 | RX:  104 | PDR: 87.39%
+Time:   7.00 | Sent:  122 | RX:  106 | PDR: 86.89%
+Time:   7.10 | Sent:  124 | RX:  109 | PDR: 87.90%
+Time:   7.20 | Sent:  126 | RX:  111 | PDR: 88.10%
+Time:   7.30 | Sent:  129 | RX:  114 | PDR: 88.37%
+Time:   7.40 | Sent:  131 | RX:  116 | PDR: 88.55%
+Time:   7.50 | Sent:  134 | RX:  119 | PDR: 88.81%
+Time:   7.60 | Sent:  136 | RX:  121 | PDR: 88.97%
+Time:   7.70 | Sent:  139 | RX:  124 | PDR: 89.21%
+Time:   7.80 | Sent:  141 | RX:  126 | PDR: 89.36%
+Time:   7.90 | Sent:  144 | RX:  128 | PDR: 88.89%
+Time:   8.00 | Sent:  146 | RX:  131 | PDR: 89.73%
+Time:   8.10 | Sent:  148 | RX:  133 | PDR: 89.86%
+Time:   8.20 | Sent:  151 | RX:  136 | PDR: 90.07%
+Time:   8.30 | Sent:  153 | RX:  138 | PDR: 90.20%
+Time:   8.40 | Sent:  156 | RX:  141 | PDR: 90.38%
+Time:   8.50 | Sent:  158 | RX:  143 | PDR: 90.51%
+Time:   8.60 | Sent:  161 | RX:  146 | PDR: 90.68%
+Time:   8.70 | Sent:  163 | RX:  148 | PDR: 90.80%
+Time:   8.80 | Sent:  166 | RX:  150 | PDR: 90.36%
+Time:   8.90 | Sent:  168 | RX:  153 | PDR: 91.07%
+Time:   9.00 | Sent:  170 | RX:  155 | PDR: 91.18%
+Time:   9.10 | Sent:  173 | RX:  158 | PDR: 91.33%
+Time:   9.20 | Sent:  175 | RX:  160 | PDR: 91.43%
+Time:   9.30 | Sent:  178 | RX:  163 | PDR: 91.57%
+Time:   9.40 | Sent:  180 | RX:  165 | PDR: 91.67%
+Time:   9.50 | Sent:  183 | RX:  167 | PDR: 91.26%
+Time:   9.60 | Sent:  185 | RX:  170 | PDR: 91.89%
+Time:   9.70 | Sent:  187 | RX:  172 | PDR: 91.98%
+Time:   9.80 | Sent:  190 | RX:  175 | PDR: 92.11%
+Time:   9.90 | Sent:  192 | RX:  177 | PDR: 92.19%
+Time:  10.00 | Sent:  195 | RX:  180 | PDR: 92.31%
+Time:  10.10 | Sent:  197 | RX:  182 | PDR: 92.39%
+Time:  10.20 | Sent:  200 | RX:  185 | PDR: 92.50%
+Time:  10.30 | Sent:  202 | RX:  187 | PDR: 92.57%
+Time:  10.40 | Sent:  205 | RX:  189 | PDR: 92.20%
+Time:  10.50 | Sent:  207 | RX:  192 | PDR: 92.75%
+Time:  10.60 | Sent:  209 | RX:  194 | PDR: 92.82%
+Time:  10.70 | Sent:  212 | RX:  197 | PDR: 92.92%
+Time:  10.80 | Sent:  214 | RX:  199 | PDR: 92.99%
+Time:  10.90 | Sent:  217 | RX:  202 | PDR: 93.09%
+Time:  11.00 | Sent:  219 | RX:  204 | PDR: 93.15%
+Time:  11.10 | Sent:  222 | RX:  207 | PDR: 93.24%
+Time:  11.20 | Sent:  224 | RX:  209 | PDR: 93.30%
+Time:  11.30 | Sent:  227 | RX:  211 | PDR: 92.95%
+Time:  11.40 | Sent:  229 | RX:  214 | PDR: 93.45%
+Time:  11.50 | Sent:  231 | RX:  216 | PDR: 93.51%
+Time:  11.60 | Sent:  234 | RX:  219 | PDR: 93.59%
+Time:  11.70 | Sent:  236 | RX:  221 | PDR: 93.64%
+Time:  11.80 | Sent:  239 | RX:  224 | PDR: 93.72%
+Time:  11.90 | Sent:  241 | RX:  226 | PDR: 93.78%
+Time:  12.00 | Sent:  244 | RX:  229 | PDR: 93.85%
+Time:  12.10 | Sent:  246 | RX:  231 | PDR: 93.90%
+Time:  12.20 | Sent:  249 | RX:  233 | PDR: 93.57%
+Time:  12.30 | Sent:  251 | RX:  236 | PDR: 94.02%
+Time:  12.40 | Sent:  253 | RX:  238 | PDR: 94.07%
+Time:  12.50 | Sent:  256 | RX:  241 | PDR: 94.14%
+Time:  12.60 | Sent:  258 | RX:  243 | PDR: 94.19%
+Time:  12.70 | Sent:  261 | RX:  246 | PDR: 94.25%
+Time:  12.80 | Sent:  263 | RX:  248 | PDR: 94.30%
+Time:  12.90 | Sent:  266 | RX:  251 | PDR: 94.36%
+Time:  13.00 | Sent:  268 | RX:  253 | PDR: 94.40%
+Time:  13.10 | Sent:  270 | RX:  255 | PDR: 94.44%
+Time:  13.20 | Sent:  273 | RX:  258 | PDR: 94.51%
+Time:  13.30 | Sent:  275 | RX:  260 | PDR: 94.55%
+Time:  13.40 | Sent:  278 | RX:  263 | PDR: 94.60%
+Time:  13.50 | Sent:  280 | RX:  265 | PDR: 94.64%
+Time:  13.60 | Sent:  283 | RX:  268 | PDR: 94.70%
+Time:  13.70 | Sent:  285 | RX:  270 | PDR: 94.74%
+Time:  13.80 | Sent:  288 | RX:  272 | PDR: 94.44%
+Time:  13.90 | Sent:  290 | RX:  275 | PDR: 94.83%
+Time:  14.00 | Sent:  292 | RX:  277 | PDR: 94.86%
+Time:  14.10 | Sent:  295 | RX:  280 | PDR: 94.92%
+Time:  14.20 | Sent:  297 | RX:  282 | PDR: 94.95%
+Time:  14.30 | Sent:  300 | RX:  285 | PDR: 95.00%
+Time:  14.40 | Sent:  302 | RX:  287 | PDR: 95.03%
+Time:  14.50 | Sent:  305 | RX:  290 | PDR: 95.08%
+Time:  14.60 | Sent:  307 | RX:  292 | PDR: 95.11%
+Time:  14.70 | Sent:  310 | RX:  294 | PDR: 94.84%
+Time:  14.80 | Sent:  312 | RX:  297 | PDR: 95.19%
+Time:  14.90 | Sent:  314 | RX:  299 | PDR: 95.22%
+Time:  15.00 | Sent:  317 | RX:  302 | PDR: 95.27%
+Time:  15.10 | Sent:  319 | RX:  304 | PDR: 95.30%
+Time:  15.20 | Sent:  322 | RX:  307 | PDR: 95.34%
+Time:  15.30 | Sent:  324 | RX:  309 | PDR: 95.37%
+Time:  15.40 | Sent:  327 | RX:  312 | PDR: 95.41%
+Time:  15.50 | Sent:  329 | RX:  314 | PDR: 95.44%
+Time:  15.60 | Sent:  332 | RX:  316 | PDR: 95.18%
+Time:  15.70 | Sent:  334 | RX:  319 | PDR: 95.51%
+Time:  15.80 | Sent:  336 | RX:  321 | PDR: 95.54%
+Time:  15.90 | Sent:  339 | RX:  324 | PDR: 95.58%
+Time:  16.00 | Sent:  341 | RX:  326 | PDR: 95.60%
+Time:  16.10 | Sent:  344 | RX:  329 | PDR: 95.64%
+Time:  16.20 | Sent:  346 | RX:  331 | PDR: 95.66%
+Time:  16.30 | Sent:  349 | RX:  334 | PDR: 95.70%
+Time:  16.40 | Sent:  351 | RX:  336 | PDR: 95.73%
+Time:  16.50 | Sent:  354 | RX:  338 | PDR: 95.48%
+Time:  16.60 | Sent:  356 | RX:  341 | PDR: 95.79%
+Time:  16.70 | Sent:  358 | RX:  343 | PDR: 95.81%
+Time:  16.80 | Sent:  361 | RX:  346 | PDR: 95.84%
+Time:  16.90 | Sent:  363 | RX:  348 | PDR: 95.87%
+Time:  17.00 | Sent:  366 | RX:  351 | PDR: 95.90%
+Time:  17.10 | Sent:  368 | RX:  353 | PDR: 95.92%
+Time:  17.20 | Sent:  371 | RX:  355 | PDR: 95.69%
+Time:  17.30 | Sent:  373 | RX:  358 | PDR: 95.98%
+Time:  17.40 | Sent:  375 | RX:  360 | PDR: 96.00%
+Time:  17.50 | Sent:  378 | RX:  363 | PDR: 96.03%
+Time:  17.60 | Sent:  380 | RX:  365 | PDR: 96.05%
+Time:  17.70 | Sent:  383 | RX:  368 | PDR: 96.08%
+Time:  17.80 | Sent:  385 | RX:  370 | PDR: 96.10%
+Time:  17.90 | Sent:  388 | RX:  373 | PDR: 96.13%
+Time:  18.00 | Sent:  390 | RX:  375 | PDR: 96.15%
+Time:  18.10 | Sent:  393 | RX:  377 | PDR: 95.93%
+Time:  18.20 | Sent:  395 | RX:  380 | PDR: 96.20%
+Time:  18.30 | Sent:  397 | RX:  382 | PDR: 96.22%
+Time:  18.40 | Sent:  400 | RX:  385 | PDR: 96.25%
+Time:  18.50 | Sent:  402 | RX:  387 | PDR: 96.27%
+Time:  18.60 | Sent:  405 | RX:  390 | PDR: 96.30%
+Time:  18.70 | Sent:  407 | RX:  392 | PDR: 96.31%
+Time:  18.80 | Sent:  410 | RX:  395 | PDR: 96.34%
+Time:  18.90 | Sent:  412 | RX:  397 | PDR: 96.36%
+Time:  19.00 | Sent:  415 | RX:  399 | PDR: 96.14%
+Time:  19.10 | Sent:  417 | RX:  402 | PDR: 96.40%
+Time:  19.20 | Sent:  419 | RX:  404 | PDR: 96.42%
+Time:  19.30 | Sent:  422 | RX:  407 | PDR: 96.45%
+Time:  19.40 | Sent:  424 | RX:  409 | PDR: 96.46%
+Time:  19.50 | Sent:  427 | RX:  412 | PDR: 96.49%
+Time:  19.60 | Sent:  429 | RX:  414 | PDR: 96.50%
+Time:  19.70 | Sent:  432 | RX:  416 | PDR: 96.30%
+Time:  19.80 | Sent:  434 | RX:  419 | PDR: 96.54%
+Time:  19.90 | Sent:  437 | RX:  421 | PDR: 96.34%
+Time:  20.00 | Sent:  439 | RX:  424 | PDR: 96.58%
+Time:  20.10 | Sent:  441 | RX:  426 | PDR: 96.60%
+Time:  20.20 | Sent:  444 | RX:  429 | PDR: 96.62%
+Time:  20.30 | Sent:  446 | RX:  431 | PDR: 96.64%
+Time:  20.40 | Sent:  449 | RX:  434 | PDR: 96.66%
+Time:  20.50 | Sent:  451 | RX:  436 | PDR: 96.67%
+Time:  20.60 | Sent:  454 | RX:  438 | PDR: 96.48%
+Time:  20.70 | Sent:  456 | RX:  441 | PDR: 96.71%
+Time:  20.80 | Sent:  458 | RX:  443 | PDR: 96.72%
+Time:  20.90 | Sent:  461 | RX:  446 | PDR: 96.75%
+Time:  21.00 | Sent:  463 | RX:  448 | PDR: 96.76%
+Time:  21.10 | Sent:  466 | RX:  451 | PDR: 96.78%
+Time:  21.20 | Sent:  468 | RX:  453 | PDR: 96.79%
+Time:  21.30 | Sent:  471 | RX:  456 | PDR: 96.82%
+Time:  21.40 | Sent:  473 | RX:  458 | PDR: 96.83%
+Time:  21.50 | Sent:  476 | RX:  460 | PDR: 96.64%
+Time:  21.60 | Sent:  478 | RX:  463 | PDR: 96.86%
+Time:  21.70 | Sent:  480 | RX:  465 | PDR: 96.88%
+Time:  21.80 | Sent:  483 | RX:  468 | PDR: 96.89%
+Time:  21.90 | Sent:  485 | RX:  470 | PDR: 96.91%
+Time:  22.00 | Sent:  488 | RX:  473 | PDR: 96.93%
+Time:  22.10 | Sent:  490 | RX:  475 | PDR: 96.94%
+Time:  22.20 | Sent:  493 | RX:  478 | PDR: 96.96%
+Time:  22.30 | Sent:  495 | RX:  480 | PDR: 96.97%
+Time:  22.40 | Sent:  498 | RX:  482 | PDR: 96.79%
+Time:  22.50 | Sent:  500 | RX:  485 | PDR: 97.00%
+Time:  22.60 | Sent:  502 | RX:  487 | PDR: 97.01%
+Time:  22.70 | Sent:  505 | RX:  490 | PDR: 97.03%
+Time:  22.80 | Sent:  507 | RX:  492 | PDR: 97.04%
+Time:  22.90 | Sent:  510 | RX:  495 | PDR: 97.06%
+Time:  23.00 | Sent:  512 | RX:  497 | PDR: 97.07%
+Time:  23.10 | Sent:  515 | RX:  500 | PDR: 97.09%
+Time:  23.20 | Sent:  517 | RX:  502 | PDR: 97.10%
+Time:  23.30 | Sent:  520 | RX:  504 | PDR: 96.92%
+Time:  23.40 | Sent:  522 | RX:  507 | PDR: 97.13%
+Time:  23.50 | Sent:  524 | RX:  509 | PDR: 97.14%
+Time:  23.60 | Sent:  527 | RX:  512 | PDR: 97.15%
+Time:  23.70 | Sent:  529 | RX:  514 | PDR: 97.16%
+Time:  23.80 | Sent:  532 | RX:  517 | PDR: 97.18%
+Time:  23.90 | Sent:  534 | RX:  519 | PDR: 97.19%
+Time:  24.00 | Sent:  537 | RX:  521 | PDR: 97.02%
+Time:  24.10 | Sent:  539 | RX:  524 | PDR: 97.22%
+Time:  24.20 | Sent:  541 | RX:  526 | PDR: 97.23%
+Time:  24.30 | Sent:  544 | RX:  529 | PDR: 97.24%
+Time:  24.40 | Sent:  546 | RX:  531 | PDR: 97.25%
+Time:  24.50 | Sent:  549 | RX:  534 | PDR: 97.27%
+Time:  24.60 | Sent:  551 | RX:  536 | PDR: 97.28%
+Time:  24.70 | Sent:  554 | RX:  539 | PDR: 97.29%
+Time:  24.80 | Sent:  556 | RX:  541 | PDR: 97.30%
+Time:  24.90 | Sent:  559 | RX:  543 | PDR: 97.14%
+Time:  25.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.10 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.20 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.30 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.40 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.50 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.60 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.70 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.80 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  25.90 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.10 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.20 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.30 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.40 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.50 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.60 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.70 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.80 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  26.90 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.10 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.20 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.30 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.40 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.50 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.60 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.70 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.80 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  27.90 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.10 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.20 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.30 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.40 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.50 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.60 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.70 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.80 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  28.90 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.10 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.20 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.30 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.40 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.50 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.60 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.70 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.80 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  29.90 | Sent:  561 | RX:  546 | PDR: 97.33%
+Time:  30.00 | Sent:  561 | RX:  546 | PDR: 97.33%
+
+FINAL METRICS
+{
+    "simulation_time_s": 30.0,
+    "packets_sent": 561,
+    "packets_received": 546,
+    "packets_dropped": 15,
+    "packets_pending": null,
+    "route_trace_packets": 561,
+    "route_loop_packets": 0,
+    "ttl_drop_packets": 0,
+    "energy_consumed_j": null,
+    "energy_per_delivered_bit_j": null,
+    "background_packets_sent": null,
+    "background_packets_received": null,
+    "background_packets_dropped": null,
+    "background_packets_pending": null,
+    "background_received_payload_bytes": null,
+    "mac_queue_failed_enqueue_reports": 0,
+    "mac_queue_expired_reports": 0,
+    "mac_queue_peak_packets": 3,
+    "received_payload_bytes": 279552,
+    "average_delay_ms": 8.237131282051282,
+    "jitter_ms": 1.3977391302752293,
+    "routing_packets": 0,
+    "average_hop_count": 5.0054945054945055,
+    "cpu_usage_percent": null,
+    "memory_usage_mb": null
+}
+PDR: 97.32620320855615
+Goodput: 74.5472
+Snapshot: {'action_batches': 0, 'application_statistics': None, 'application_trace': None, 'applied_actions': 0, 'background_load_enabled': False, 'destination_progress_enabled': False, 'discovery_enabled': True, 'discovery_overhead': {'hello_packets_sent': 180, 'hello_payload_bytes_sent': 30229}, 'forwarding_evidence': [], 'link_quality': [{'age_s': 0.3081258329999983, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.691874167, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 608, 'sinr_db': 22.946885054445474, 'source': 0, 'target': 1}, {'age_s': 0.30117966599999946, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.698820334, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 614, 'sinr_db': 22.946885054445474, 'source': 1, 'target': 0}, {'age_s': 0.30117966599999946, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.698820334, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 610, 'sinr_db': 22.946885054445474, 'source': 1, 'target': 2}, {'age_s': 0.30223349899999974, 'average_noise_dbm': -93.8541238364477, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.83502370636717, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.94688505444547, 'frequency_mhz': 2412, 'last_seen_s': 29.697766501, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 616, 'sinr_db': 22.946885054445474, 'source': 2, 'target': 1}, {'age_s': 0.30223349899999974, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.697766501, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 609, 'sinr_db': 22.946885054445474, 'source': 2, 'target': 3}, {'age_s': 0.28728733199999823, 'average_noise_dbm': -93.89128969355997, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.872189563479377, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.86413100234071, 'frequency_mhz': 2412, 'last_seen_s': 29.712712668, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 615, 'sinr_db': 22.946885054445474, 'source': 3, 'target': 2}, {'age_s': 0.28728733199999823, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.712712668, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 613, 'sinr_db': 22.946885054445474, 'source': 3, 'target': 4}, {'age_s': 0.7762311649999987, 'average_noise_dbm': -93.81462529344148, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.795525163360956, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.935777993606038, 'frequency_mhz': 2412, 'last_seen_s': 29.223768835, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 607, 'sinr_db': 22.946885054445474, 'source': 4, 'target': 3}, {'age_s': 0.7762311649999987, 'average_noise_dbm': -93.96598518452605, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.946885054445474, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946885054445474, 'frequency_mhz': 2412, 'last_seen_s': 29.223768835, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 611, 'sinr_db': 22.946885054445474, 'source': 4, 'target': 5}, {'age_s': 0.7709854870000008, 'average_noise_dbm': -93.58944643908217, 'average_rssi_dbm': -71.01910013008057, 'average_sinr_db': 22.570346309001604, 'ewma_rssi_dbm': -71.01910013008057, 'ewma_sinr_db': 22.946494259484087, 'frequency_mhz': 2412, 'last_seen_s': 29.229014513, 'noise_dbm': -93.96598518452605, 'rssi_dbm': -71.01910013008057, 'samples': 61, 'sinr_db': 22.946885054445474, 'source': 5, 'target': 4}], 'links': [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], 'mobility': {'area_height_m': 500.0, 'area_width_m': 500.0, 'max_speed_mps': 5.0, 'min_speed_mps': 0.0, 'model': 'static', 'pause_time_s': 1.0}, 'neighbor_tables': [{'hello_bytes_received': 5320, 'hello_bytes_sent': 4393, 'hello_received': 30, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 1, 'neighbor_count': 1, 'neighbors': [{'active': True, 'age_s': 0.7432260379999995, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.256237962, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.2', 'last_seen_s': 29.256773962, 'last_sent_time_s': 29.254579795, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 1, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 0}, {'hello_bytes_received': 9615, 'hello_bytes_sent': 5320, 'hello_received': 59, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7176252960000014, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.282366704, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.1', 'last_seen_s': 29.282374704, 'last_sent_time_s': 29.280444537, 'last_sequence': 30, 'missing_hello_in_span': 1, 'node_id': 0, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 29, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7111340929999983, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.288593907, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.3', 'last_seen_s': 29.288865907, 'last_sent_time_s': 29.28667974, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 2, 'outgoing_prr': 0.9, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 1}, {'hello_bytes_received': 10396, 'hello_bytes_sent': 5369, 'hello_received': 58, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7432260379999995, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.256237962, 'first_sequence': 1, 'incoming_prr': 0.9, 'ip_address': '10.1.0.2', 'last_seen_s': 29.256773962, 'last_sent_time_s': 29.254579795, 'last_sequence': 30, 'missing_hello_in_span': 2, 'node_id': 1, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 28, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7087061249999991, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.291293875, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.4', 'last_seen_s': 29.291293875, 'last_sent_time_s': 29.289099708, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 3, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 2}, {'hello_bytes_received': 9974, 'hello_bytes_sent': 5434, 'hello_received': 56, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7111340929999983, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.288593907, 'first_sequence': 1, 'incoming_prr': 0.9, 'ip_address': '10.1.0.3', 'last_seen_s': 29.288865907, 'last_sent_time_s': 29.28667974, 'last_sequence': 30, 'missing_hello_in_span': 3, 'node_id': 2, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 27, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7762311649999987, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.223232835, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.5', 'last_seen_s': 29.223768835, 'last_sent_time_s': 29.221574668, 'last_sequence': 30, 'missing_hello_in_span': 1, 'node_id': 4, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 29, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 3}, {'hello_bytes_received': 9827, 'hello_bytes_sent': 5320, 'hello_received': 60, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7087061249999991, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.291293875, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.4', 'last_seen_s': 29.291293875, 'last_sent_time_s': 29.289099708, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 3, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7709854870000008, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.229006513, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.6', 'last_seen_s': 29.229014513, 'last_sent_time_s': 29.227084346, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 5, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 4}, {'hello_bytes_received': 5320, 'hello_bytes_sent': 4393, 'hello_received': 30, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 1, 'neighbor_count': 1, 'neighbors': [{'active': True, 'age_s': 0.7762311649999987, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.223232835, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.5', 'last_seen_s': 29.223768835, 'last_sent_time_s': 29.221574668, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 4, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 5}], 'nodes': [{'discovery': {'hello_bytes_received': 5320, 'hello_bytes_sent': 4393, 'hello_received': 30, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 1, 'neighbor_count': 1, 'neighbors': [{'active': True, 'age_s': 0.7432260379999995, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.256237962, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.2', 'last_seen_s': 29.256773962, 'last_sent_time_s': 29.254579795, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 1, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 0}, 'mobility_model': 'static', 'node_id': 0, 'queue_length': 0, 'role': 'source', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 547, 'dropped_mpdu': 0, 'mac_rx': 66, 'mac_rx_drop': 0, 'mac_tx': 611, 'mac_tx_drop': 0, 'node_id': 0, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 3}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 0.0, 'y': 250.0, 'z': 0.0}, {'discovery': {'hello_bytes_received': 9615, 'hello_bytes_sent': 5320, 'hello_received': 59, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7176252960000014, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.282366704, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.1', 'last_seen_s': 29.282374704, 'last_sent_time_s': 29.280444537, 'last_sequence': 30, 'missing_hello_in_span': 1, 'node_id': 0, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 29, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7111340929999983, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.288593907, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.3', 'last_seen_s': 29.288865907, 'last_sent_time_s': 29.28667974, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 2, 'outgoing_prr': 0.9, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 1}, 'mobility_model': 'static', 'node_id': 1, 'queue_length': 0, 'role': 'normal', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 549, 'dropped_mpdu': 0, 'mac_rx': 674, 'mac_rx_drop': 0, 'mac_tx': 613, 'mac_tx_drop': 0, 'node_id': 1, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 3}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 50.0, 'y': 250.0, 'z': 0.0}, {'discovery': {'hello_bytes_received': 10396, 'hello_bytes_sent': 5369, 'hello_received': 58, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7432260379999995, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.256237962, 'first_sequence': 1, 'incoming_prr': 0.9, 'ip_address': '10.1.0.2', 'last_seen_s': 29.256773962, 'last_sent_time_s': 29.254579795, 'last_sequence': 30, 'missing_hello_in_span': 2, 'node_id': 1, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 28, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7087061249999991, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.291293875, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.4', 'last_seen_s': 29.291293875, 'last_sent_time_s': 29.289099708, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 3, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 2}, 'mobility_model': 'static', 'node_id': 2, 'queue_length': 0, 'role': 'normal', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 549, 'dropped_mpdu': 0, 'mac_rx': 673, 'mac_rx_drop': 0, 'mac_tx': 613, 'mac_tx_drop': 0, 'node_id': 2, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 3}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 100.0, 'y': 250.0, 'z': 0.0}, {'discovery': {'hello_bytes_received': 9974, 'hello_bytes_sent': 5434, 'hello_received': 56, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7111340929999983, 'destination_routes': [], 'etx': 1.1111111111111112, 'first_seen_s': 0.288593907, 'first_sequence': 1, 'incoming_prr': 0.9, 'ip_address': '10.1.0.3', 'last_seen_s': 29.288865907, 'last_sent_time_s': 29.28667974, 'last_sequence': 30, 'missing_hello_in_span': 3, 'node_id': 2, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 27, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7762311649999987, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.223232835, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.5', 'last_seen_s': 29.223768835, 'last_sent_time_s': 29.221574668, 'last_sequence': 30, 'missing_hello_in_span': 1, 'node_id': 4, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 29, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 3}, 'mobility_model': 'static', 'node_id': 3, 'queue_length': 0, 'role': 'normal', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 550, 'dropped_mpdu': 0, 'mac_rx': 670, 'mac_rx_drop': 0, 'mac_tx': 613, 'mac_tx_drop': 0, 'node_id': 3, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 2}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 150.0, 'y': 250.0, 'z': 0.0}, {'discovery': {'hello_bytes_received': 9827, 'hello_bytes_sent': 5320, 'hello_received': 60, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 2, 'neighbor_count': 2, 'neighbors': [{'active': True, 'age_s': 0.7087061249999991, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.291293875, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.4', 'last_seen_s': 29.291293875, 'last_sent_time_s': 29.289099708, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 3, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}, {'active': True, 'age_s': 0.7709854870000008, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.229006513, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.6', 'last_seen_s': 29.229014513, 'last_sent_time_s': 29.227084346, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 5, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 4}, 'mobility_model': 'static', 'node_id': 4, 'queue_length': 0, 'role': 'normal', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 549, 'dropped_mpdu': 0, 'mac_rx': 672, 'mac_rx_drop': 0, 'mac_tx': 611, 'mac_tx_drop': 0, 'node_id': 4, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 2}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 200.0, 'y': 250.0, 'z': 0.0}, {'discovery': {'hello_bytes_received': 5320, 'hello_bytes_sent': 4393, 'hello_received': 30, 'hello_send_errors': 0, 'hello_sent': 30, 'known_neighbor_count': 1, 'neighbor_count': 1, 'neighbors': [{'active': True, 'age_s': 0.7762311649999987, 'destination_routes': [], 'etx': 1.0, 'first_seen_s': 0.223232835, 'first_sequence': 1, 'incoming_prr': 1.0, 'ip_address': '10.1.0.5', 'last_seen_s': 29.223768835, 'last_sent_time_s': 29.221574668, 'last_sequence': 30, 'missing_hello_in_span': 0, 'node_id': 4, 'outgoing_prr': 1.0, 'prr_window_s': 10.0, 'received_hello': 30, 'reported_queue_length': 0, 'sequence_span': 30}], 'node_id': 5}, 'mobility_model': 'static', 'node_id': 5, 'queue_length': 0, 'role': 'destination', 'speed_mps': 0.0, 'telemetry': {'acked_mpdu': 1, 'dropped_mpdu': 0, 'mac_rx': 609, 'mac_rx_drop': 0, 'mac_tx': 61, 'mac_tx_drop': 0, 'node_id': 5, 'queue_capacity_packets': 100, 'queue_expired_reports': 0, 'queue_failed_enqueue_reports': 0, 'queue_length': 0, 'queue_peak_packets': 1}, 'velocity_x': 0.0, 'velocity_y': 0.0, 'velocity_z': 0.0, 'x': 250.0, 'y': 250.0, 'z': 0.0}], 'omitted_transmission_events': 0, 'radio_energy_enabled': False, 'routing_protocol': 'aodv', 'routing_tables': [], 'security': {'active': False, 'attack_type': 'none', 'dropped_packets': 0, 'effective_drop_probability': 0.0, 'eligible_packets': 0, 'end_time_s': 30.0, 'model': 'forwarding_only', 'nodes': [], 'observed_drop_ratio': None, 'passed_packets': 0, 'random_seed': 42, 'start_time_s': 0.0}, 'simulation_time_s': 30.0, 'topology_statistics': {'expired_routes': 0, 'geometric_link_count': 5, 'links_added': 0, 'links_removed': 0, 'topology_changes': 0}, 'transmissions': [], 'tx_power_control_enabled': False}

@@ -1,0 +1,1254 @@
+
+========================================
+MOBILITY: static
+ALGORITHM: AODV
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 124 | Received: 101
+
+t=20.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 368 | Received: 345
+
+t=30.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 612 | Received: 589
+
+t=40.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 856 | Received: 833
+
+t=50.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 1101 | Received: 1078
+[PASS] Static nodes remained stationary
+Valid link stability samples: 3466
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 0.00 m
+N1 sampled distance: 0.00 m
+N2 sampled distance: 0.00 m
+N3 sampled distance: 0.00 m
+Maximum speed: 0.0
+Geometric topology changes: 0
+Geometric links added: 0
+Geometric links removed: 0
+HELLO neighbor changes: 2
+HELLO directed links added: 8
+HELLO directed links removed: 0
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3586
+Valid ETX observation samples: 3426
+Sent: 1318
+Received: 1295
+Dropped: 23
+PDR: 98.25493171471928
+Goodput: 88.40533333333333
+Delay: 3.307940969111969
+
+[PASS] static / aodv
+
+========================================
+MOBILITY: static
+ALGORITHM: OLSR
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 368 | Received: 368
+
+t=30.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 612 | Received: 612
+
+t=40.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 856 | Received: 856
+
+t=50.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 1101 | Received: 1101
+[PASS] Static nodes remained stationary
+Valid link stability samples: 3466
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 0.00 m
+N1 sampled distance: 0.00 m
+N2 sampled distance: 0.00 m
+N3 sampled distance: 0.00 m
+Maximum speed: 0.0
+Geometric topology changes: 0
+Geometric links added: 0
+Geometric links removed: 0
+HELLO neighbor changes: 2
+HELLO directed links added: 8
+HELLO directed links removed: 0
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3586
+Valid ETX observation samples: 3426
+Sent: 1318
+Received: 1318
+Dropped: 0
+PDR: 100.0
+Goodput: 89.97546666666666
+Delay: 1.7944599597875568
+
+[PASS] static / olsr
+
+========================================
+MOBILITY: static
+ALGORITHM: Random Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 368 | Received: 368
+
+t=30.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 612 | Received: 612
+
+t=40.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 856 | Received: 856
+
+t=50.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 1101 | Received: 1101
+[PASS] Static nodes remained stationary
+Valid link stability samples: 3465
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 0.00 m
+N1 sampled distance: 0.00 m
+N2 sampled distance: 0.00 m
+N3 sampled distance: 0.00 m
+Maximum speed: 0.0
+Geometric topology changes: 0
+Geometric links added: 0
+Geometric links removed: 0
+HELLO neighbor changes: 2
+HELLO directed links added: 8
+HELLO directed links removed: 0
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3585
+Valid ETX observation samples: 3425
+Sent: 1318
+Received: 1318
+Dropped: 0
+PDR: 100.0
+Goodput: 89.97546666666666
+Delay: 1.7921379347496205
+
+[PASS] static / random_routing
+
+========================================
+MOBILITY: static
+ALGORITHM: Greedy ETX Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 368 | Received: 368
+
+t=30.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 612 | Received: 612
+
+t=40.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 856 | Received: 856
+
+t=50.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 1101 | Received: 1101
+[PASS] Static nodes remained stationary
+Valid link stability samples: 3465
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 0.00 m
+N1 sampled distance: 0.00 m
+N2 sampled distance: 0.00 m
+N3 sampled distance: 0.00 m
+Maximum speed: 0.0
+Geometric topology changes: 0
+Geometric links added: 0
+Geometric links removed: 0
+HELLO neighbor changes: 2
+HELLO directed links added: 8
+HELLO directed links removed: 0
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3585
+Valid ETX observation samples: 3425
+Sent: 1318
+Received: 1318
+Dropped: 0
+PDR: 100.0
+Goodput: 89.97546666666666
+Delay: 1.7859687814871015
+
+[PASS] static / etx_routing
+
+========================================
+MOBILITY: random_waypoint
+ALGORITHM: AODV
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 0
+  N0: x=15.68, y=67.40, v=5.20 m/s
+  N1: x=123.43, y=131.92, v=7.52 m/s
+  N2: x=106.91, y=117.88, v=7.50 m/s
+  N3: x=94.59, y=136.55, v=7.29 m/s
+  Sent: 124 | Received: 52
+
+t=20.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 0
+  N0: x=38.17, y=87.85, v=6.70 m/s
+  N1: x=135.58, y=168.66, v=4.27 m/s
+  N2: x=106.50, y=176.07, v=0.00 m/s
+  N3: x=47.06, y=151.36, v=4.95 m/s
+  Sent: 368 | Received: 89
+
+t=30.1s | Geometric links: 5 | HELLO links: 10 | Expired routes: 0
+  N0: x=87.44, y=133.23, v=6.70 m/s
+  N1: x=93.67, y=160.73, v=4.27 m/s
+  N2: x=103.04, y=105.91, v=7.46 m/s
+  N3: x=27.38, y=111.37, v=5.92 m/s
+  Sent: 612 | Received: 333
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 0
+  N0: x=137.26, y=101.13, v=6.83 m/s
+  N1: x=51.76, y=152.80, v=4.27 m/s
+  N2: x=99.37, y=31.44, v=7.46 m/s
+  N3: x=17.53, y=93.89, v=3.90 m/s
+  Sent: 856 | Received: 401
+
+t=50.1s | Geometric links: 2 | HELLO links: 4 | Expired routes: 0
+  N0: x=147.94, y=98.32, v=5.99 m/s
+  N1: x=85.57, y=185.60, v=0.00 m/s
+  N2: x=96.90, y=55.50, v=5.88 m/s
+  N3: x=53.16, y=78.03, v=3.90 m/s
+  Sent: 1101 | Received: 461
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2728
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 338.38 m
+N1 sampled distance: 300.31 m
+N2 sampled distance: 385.31 m
+N3 sampled distance: 296.01 m
+Maximum speed: 7.994551103763896
+Geometric topology changes: 21
+Geometric links added: 11
+Geometric links removed: 10
+HELLO neighbor changes: 31
+HELLO directed links added: 29
+HELLO directed links removed: 19
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3203
+Valid ETX observation samples: 2573
+Sent: 1318
+Received: 678
+Dropped: 640
+PDR: 51.441578148710164
+Goodput: 46.284800000000004
+Delay: 9.665595109144544
+
+[PASS] random_waypoint / aodv
+
+========================================
+MOBILITY: random_waypoint
+ALGORITHM: OLSR
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 0
+  N0: x=15.68, y=67.40, v=5.20 m/s
+  N1: x=123.43, y=131.92, v=7.52 m/s
+  N2: x=106.91, y=117.88, v=7.50 m/s
+  N3: x=94.59, y=136.55, v=7.29 m/s
+  Sent: 124 | Received: 52
+
+t=20.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 0
+  N0: x=38.17, y=87.85, v=6.70 m/s
+  N1: x=135.58, y=168.66, v=4.27 m/s
+  N2: x=106.50, y=176.07, v=0.00 m/s
+  N3: x=47.06, y=151.36, v=4.95 m/s
+  Sent: 368 | Received: 52
+
+t=30.1s | Geometric links: 5 | HELLO links: 10 | Expired routes: 0
+  N0: x=87.44, y=133.23, v=6.70 m/s
+  N1: x=93.67, y=160.73, v=4.27 m/s
+  N2: x=103.04, y=105.91, v=7.46 m/s
+  N3: x=27.38, y=111.37, v=5.92 m/s
+  Sent: 612 | Received: 52
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 0
+  N0: x=137.26, y=101.13, v=6.83 m/s
+  N1: x=51.76, y=152.80, v=4.27 m/s
+  N2: x=99.37, y=31.44, v=7.46 m/s
+  N3: x=17.53, y=93.89, v=3.90 m/s
+  Sent: 856 | Received: 52
+
+t=50.1s | Geometric links: 2 | HELLO links: 4 | Expired routes: 0
+  N0: x=147.94, y=98.32, v=5.99 m/s
+  N1: x=85.57, y=185.60, v=0.00 m/s
+  N2: x=96.90, y=55.50, v=5.88 m/s
+  N3: x=53.16, y=78.03, v=3.90 m/s
+  Sent: 1101 | Received: 52
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2728
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 338.38 m
+N1 sampled distance: 300.31 m
+N2 sampled distance: 385.31 m
+N3 sampled distance: 296.01 m
+Maximum speed: 7.9945511037638965
+Geometric topology changes: 21
+Geometric links added: 11
+Geometric links removed: 10
+HELLO neighbor changes: 31
+HELLO directed links added: 29
+HELLO directed links removed: 19
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3203
+Valid ETX observation samples: 2573
+Sent: 1318
+Received: 146
+Dropped: 1046
+PDR: 11.077389984825494
+Goodput: 9.966933333333332
+Delay: 1.8531394041095888
+
+[PASS] random_waypoint / olsr
+
+========================================
+MOBILITY: random_waypoint
+ALGORITHM: Random Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 1
+  N0: x=15.68, y=67.40, v=5.20 m/s
+  N1: x=123.43, y=131.92, v=7.52 m/s
+  N2: x=106.91, y=117.88, v=7.50 m/s
+  N3: x=94.59, y=136.55, v=7.29 m/s
+  Sent: 124 | Received: 45
+
+t=20.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 2
+  N0: x=38.17, y=87.85, v=6.70 m/s
+  N1: x=135.58, y=168.66, v=4.27 m/s
+  N2: x=106.50, y=176.07, v=0.00 m/s
+  N3: x=47.06, y=151.36, v=4.95 m/s
+  Sent: 368 | Received: 62
+
+t=30.1s | Geometric links: 5 | HELLO links: 10 | Expired routes: 2
+  N0: x=87.44, y=133.23, v=6.70 m/s
+  N1: x=93.67, y=160.73, v=4.27 m/s
+  N2: x=103.04, y=105.91, v=7.46 m/s
+  N3: x=27.38, y=111.37, v=5.92 m/s
+  Sent: 612 | Received: 306
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 6
+  N0: x=137.26, y=101.13, v=6.83 m/s
+  N1: x=51.76, y=152.80, v=4.27 m/s
+  N2: x=99.37, y=31.44, v=7.46 m/s
+  N3: x=17.53, y=93.89, v=3.90 m/s
+  Sent: 856 | Received: 374
+
+t=50.1s | Geometric links: 2 | HELLO links: 4 | Expired routes: 10
+  N0: x=147.94, y=98.32, v=5.99 m/s
+  N1: x=85.57, y=185.60, v=0.00 m/s
+  N2: x=96.90, y=55.50, v=5.88 m/s
+  N3: x=53.16, y=78.03, v=3.90 m/s
+  Sent: 1101 | Received: 489
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2707
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 338.38 m
+N1 sampled distance: 300.31 m
+N2 sampled distance: 385.31 m
+N3 sampled distance: 296.01 m
+Maximum speed: 7.994551103763896
+Geometric topology changes: 21
+Geometric links added: 11
+Geometric links removed: 10
+HELLO neighbor changes: 33
+HELLO directed links added: 29
+HELLO directed links removed: 19
+Expired routes: 10
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3193
+Valid ETX observation samples: 2562
+Sent: 1318
+Received: 706
+Dropped: 300
+PDR: 53.566009104704094
+Goodput: 48.19626666666667
+Delay: 77.49660194334278
+
+[PASS] random_waypoint / random_routing
+
+========================================
+MOBILITY: random_waypoint
+ALGORITHM: Greedy ETX Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.00, y=100.00, v=0.00 m/s
+  N1: x=100.00, y=150.00, v=0.00 m/s
+  N2: x=100.00, y=50.00, v=0.00 m/s
+  N3: x=150.00, y=100.00, v=0.00 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 1
+  N0: x=15.68, y=67.40, v=5.20 m/s
+  N1: x=123.43, y=131.92, v=7.52 m/s
+  N2: x=106.91, y=117.88, v=7.50 m/s
+  N3: x=94.59, y=136.55, v=7.29 m/s
+  Sent: 124 | Received: 52
+
+t=20.1s | Geometric links: 3 | HELLO links: 6 | Expired routes: 2
+  N0: x=38.17, y=87.85, v=6.70 m/s
+  N1: x=135.58, y=168.66, v=4.27 m/s
+  N2: x=106.50, y=176.07, v=0.00 m/s
+  N3: x=47.06, y=151.36, v=4.95 m/s
+  Sent: 368 | Received: 69
+
+t=30.1s | Geometric links: 5 | HELLO links: 10 | Expired routes: 2
+  N0: x=87.44, y=133.23, v=6.70 m/s
+  N1: x=93.67, y=160.73, v=4.27 m/s
+  N2: x=103.04, y=105.91, v=7.46 m/s
+  N3: x=27.38, y=111.37, v=5.92 m/s
+  Sent: 612 | Received: 313
+
+t=40.1s | Geometric links: 2 | HELLO links: 5 | Expired routes: 5
+  N0: x=137.26, y=101.13, v=6.83 m/s
+  N1: x=51.76, y=152.80, v=4.27 m/s
+  N2: x=99.37, y=31.44, v=7.46 m/s
+  N3: x=17.53, y=93.89, v=3.90 m/s
+  Sent: 856 | Received: 381
+
+t=50.1s | Geometric links: 2 | HELLO links: 4 | Expired routes: 9
+  N0: x=147.94, y=98.32, v=5.99 m/s
+  N1: x=85.57, y=185.60, v=0.00 m/s
+  N2: x=96.90, y=55.50, v=5.88 m/s
+  N3: x=53.16, y=78.03, v=3.90 m/s
+  Sent: 1101 | Received: 450
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2700
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 338.38 m
+N1 sampled distance: 300.31 m
+N2 sampled distance: 385.31 m
+N3 sampled distance: 296.01 m
+Maximum speed: 7.994551103763895
+Geometric topology changes: 21
+Geometric links added: 11
+Geometric links removed: 10
+HELLO neighbor changes: 32
+HELLO directed links added: 29
+HELLO directed links removed: 19
+Expired routes: 9
+Sampled stale route entries: 0
+Valid RSSI observation samples: 3175
+Valid ETX observation samples: 2545
+Sent: 1318
+Received: 667
+Dropped: 356
+PDR: 50.60698027314112
+Goodput: 45.53386666666667
+Delay: 1.402158659670165
+
+[PASS] random_waypoint / etx_routing
+
+========================================
+MOBILITY: random_walk
+ALGORITHM: AODV
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.44, y=100.27, v=5.20 m/s
+  N1: x=99.92, y=150.30, v=3.16 m/s
+  N2: x=100.29, y=50.43, v=5.19 m/s
+  N3: x=149.53, y=99.63, v=5.92 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=57.50, y=115.02, v=3.81 m/s
+  N1: x=105.91, y=154.37, v=4.53 m/s
+  N2: x=98.13, y=49.60, v=6.42 m/s
+  N3: x=153.12, y=97.09, v=5.56 m/s
+  Sent: 124 | Received: 10
+
+t=20.1s | Geometric links: 1 | HELLO links: 3 | Expired routes: 0
+  N0: x=70.51, y=128.69, v=6.36 m/s
+  N1: x=86.33, y=155.40, v=7.29 m/s
+  N2: x=84.16, y=35.84, v=7.79 m/s
+  N3: x=161.97, y=118.08, v=7.57 m/s
+  Sent: 368 | Received: 155
+
+t=30.1s | Geometric links: 3 | HELLO links: 4 | Expired routes: 0
+  N0: x=81.20, y=126.17, v=3.31 m/s
+  N1: x=103.70, y=156.62, v=6.47 m/s
+  N2: x=82.52, y=49.98, v=5.24 m/s
+  N3: x=158.93, y=103.73, v=6.72 m/s
+  Sent: 612 | Received: 155
+
+t=40.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 0
+  N0: x=53.24, y=122.95, v=5.94 m/s
+  N1: x=101.08, y=159.51, v=4.76 m/s
+  N2: x=98.88, y=21.79, v=7.64 m/s
+  N3: x=179.18, y=113.11, v=4.77 m/s
+  Sent: 856 | Received: 275
+
+t=50.1s | Geometric links: 0 | HELLO links: 2 | Expired routes: 0
+  N0: x=37.08, y=107.86, v=6.62 m/s
+  N1: x=101.11, y=156.98, v=3.08 m/s
+  N2: x=101.22, y=21.78, v=3.21 m/s
+  N3: x=197.92, y=118.24, v=5.55 m/s
+  Sent: 1101 | Received: 275
+[PASS] All dynamic nodes moved
+Valid link stability samples: 1776
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 319.54 m
+N1 sampled distance: 334.00 m
+N2 sampled distance: 337.47 m
+N3 sampled distance: 327.71 m
+Maximum speed: 7.994551103763895
+Geometric topology changes: 24
+Geometric links added: 11
+Geometric links removed: 14
+HELLO neighbor changes: 19
+HELLO directed links added: 22
+HELLO directed links removed: 20
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2181
+Valid ETX observation samples: 1636
+Sent: 1318
+Received: 275
+Dropped: 1029
+PDR: 20.8649468892261
+Goodput: 18.773333333333333
+Delay: 345.39011984363634
+
+[PASS] random_walk / aodv
+
+========================================
+MOBILITY: random_walk
+ALGORITHM: OLSR
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.44, y=100.27, v=5.20 m/s
+  N1: x=99.92, y=150.30, v=3.16 m/s
+  N2: x=100.29, y=50.43, v=5.19 m/s
+  N3: x=149.53, y=99.63, v=5.92 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 8 | Expired routes: 0
+  N0: x=57.50, y=115.02, v=3.81 m/s
+  N1: x=105.91, y=154.37, v=4.53 m/s
+  N2: x=98.13, y=49.60, v=6.42 m/s
+  N3: x=153.12, y=97.09, v=5.56 m/s
+  Sent: 124 | Received: 53
+
+t=20.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 0
+  N0: x=70.51, y=128.69, v=6.36 m/s
+  N1: x=86.33, y=155.40, v=7.29 m/s
+  N2: x=84.16, y=35.84, v=7.79 m/s
+  N3: x=161.97, y=118.08, v=7.57 m/s
+  Sent: 368 | Received: 110
+
+t=30.1s | Geometric links: 3 | HELLO links: 4 | Expired routes: 0
+  N0: x=81.20, y=126.17, v=3.31 m/s
+  N1: x=103.70, y=156.62, v=6.47 m/s
+  N2: x=82.52, y=49.98, v=5.24 m/s
+  N3: x=158.93, y=103.73, v=6.72 m/s
+  Sent: 612 | Received: 147
+
+t=40.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 0
+  N0: x=53.24, y=122.95, v=5.94 m/s
+  N1: x=101.08, y=159.51, v=4.76 m/s
+  N2: x=98.88, y=21.79, v=7.64 m/s
+  N3: x=179.18, y=113.11, v=4.77 m/s
+  Sent: 856 | Received: 275
+
+t=50.1s | Geometric links: 0 | HELLO links: 2 | Expired routes: 0
+  N0: x=37.08, y=107.86, v=6.62 m/s
+  N1: x=101.11, y=156.98, v=3.08 m/s
+  N2: x=101.22, y=21.78, v=3.21 m/s
+  N3: x=197.92, y=118.24, v=5.55 m/s
+  Sent: 1101 | Received: 275
+[PASS] All dynamic nodes moved
+Valid link stability samples: 1787
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 319.54 m
+N1 sampled distance: 334.00 m
+N2 sampled distance: 337.47 m
+N3 sampled distance: 327.71 m
+Maximum speed: 7.994551103763895
+Geometric topology changes: 24
+Geometric links added: 11
+Geometric links removed: 14
+HELLO neighbor changes: 19
+HELLO directed links added: 22
+HELLO directed links removed: 20
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2192
+Valid ETX observation samples: 1647
+Sent: 1318
+Received: 275
+Dropped: 823
+PDR: 20.8649468892261
+Goodput: 18.773333333333333
+Delay: 34.42646381090909
+
+[PASS] random_walk / olsr
+
+========================================
+MOBILITY: random_walk
+ALGORITHM: Random Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.44, y=100.27, v=5.20 m/s
+  N1: x=99.92, y=150.30, v=3.16 m/s
+  N2: x=100.29, y=50.43, v=5.19 m/s
+  N3: x=149.53, y=99.63, v=5.92 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 6 | Expired routes: 2
+  N0: x=57.50, y=115.02, v=3.81 m/s
+  N1: x=105.91, y=154.37, v=4.53 m/s
+  N2: x=98.13, y=49.60, v=6.42 m/s
+  N3: x=153.12, y=97.09, v=5.56 m/s
+  Sent: 124 | Received: 0
+
+t=20.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 4
+  N0: x=70.51, y=128.69, v=6.36 m/s
+  N1: x=86.33, y=155.40, v=7.29 m/s
+  N2: x=84.16, y=35.84, v=7.79 m/s
+  N3: x=161.97, y=118.08, v=7.57 m/s
+  Sent: 368 | Received: 72
+
+t=30.1s | Geometric links: 3 | HELLO links: 3 | Expired routes: 6
+  N0: x=81.20, y=126.17, v=3.31 m/s
+  N1: x=103.70, y=156.62, v=6.47 m/s
+  N2: x=82.52, y=49.98, v=5.24 m/s
+  N3: x=158.93, y=103.73, v=6.72 m/s
+  Sent: 612 | Received: 81
+
+t=40.1s | Geometric links: 1 | HELLO links: 3 | Expired routes: 7
+  N0: x=53.24, y=122.95, v=5.94 m/s
+  N1: x=101.08, y=159.51, v=4.76 m/s
+  N2: x=98.88, y=21.79, v=7.64 m/s
+  N3: x=179.18, y=113.11, v=4.77 m/s
+  Sent: 856 | Received: 81
+
+t=50.1s | Geometric links: 0 | HELLO links: 2 | Expired routes: 7
+  N0: x=37.08, y=107.86, v=6.62 m/s
+  N1: x=101.11, y=156.98, v=3.08 m/s
+  N2: x=101.22, y=21.78, v=3.21 m/s
+  N3: x=197.92, y=118.24, v=5.55 m/s
+  Sent: 1101 | Received: 81
+[PASS] All dynamic nodes moved
+Valid link stability samples: 1543
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 319.54 m
+N1 sampled distance: 334.00 m
+N2 sampled distance: 337.47 m
+N3 sampled distance: 327.71 m
+Maximum speed: 7.994551103763895
+Geometric topology changes: 24
+Geometric links added: 11
+Geometric links removed: 14
+HELLO neighbor changes: 21
+HELLO directed links added: 19
+HELLO directed links removed: 17
+Expired routes: 9
+Sampled stale route entries: 0
+Valid RSSI observation samples: 1854
+Valid ETX observation samples: 1359
+Sent: 1318
+Received: 81
+Dropped: 357
+PDR: 6.145675265553869
+Goodput: 5.5296
+Delay: 121.77677560493828
+
+[PASS] random_walk / random_routing
+
+========================================
+MOBILITY: random_walk
+ALGORITHM: Greedy ETX Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.44, y=100.27, v=5.20 m/s
+  N1: x=99.92, y=150.30, v=3.16 m/s
+  N2: x=100.29, y=50.43, v=5.19 m/s
+  N3: x=149.53, y=99.63, v=5.92 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 4 | HELLO links: 6 | Expired routes: 1
+  N0: x=57.50, y=115.02, v=3.81 m/s
+  N1: x=105.91, y=154.37, v=4.53 m/s
+  N2: x=98.13, y=49.60, v=6.42 m/s
+  N3: x=153.12, y=97.09, v=5.56 m/s
+  Sent: 124 | Received: 0
+
+t=20.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 3
+  N0: x=70.51, y=128.69, v=6.36 m/s
+  N1: x=86.33, y=155.40, v=7.29 m/s
+  N2: x=84.16, y=35.84, v=7.79 m/s
+  N3: x=161.97, y=118.08, v=7.57 m/s
+  Sent: 368 | Received: 52
+
+t=30.1s | Geometric links: 3 | HELLO links: 3 | Expired routes: 4
+  N0: x=81.20, y=126.17, v=3.31 m/s
+  N1: x=103.70, y=156.62, v=6.47 m/s
+  N2: x=82.52, y=49.98, v=5.24 m/s
+  N3: x=158.93, y=103.73, v=6.72 m/s
+  Sent: 612 | Received: 62
+
+t=40.1s | Geometric links: 1 | HELLO links: 4 | Expired routes: 4
+  N0: x=53.24, y=122.95, v=5.94 m/s
+  N1: x=101.08, y=159.51, v=4.76 m/s
+  N2: x=98.88, y=21.79, v=7.64 m/s
+  N3: x=179.18, y=113.11, v=4.77 m/s
+  Sent: 856 | Received: 256
+
+t=50.1s | Geometric links: 0 | HELLO links: 2 | Expired routes: 5
+  N0: x=37.08, y=107.86, v=6.62 m/s
+  N1: x=101.11, y=156.98, v=3.08 m/s
+  N2: x=101.22, y=21.78, v=3.21 m/s
+  N3: x=197.92, y=118.24, v=5.55 m/s
+  Sent: 1101 | Received: 256
+[PASS] All dynamic nodes moved
+Valid link stability samples: 1481
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 319.54 m
+N1 sampled distance: 334.00 m
+N2 sampled distance: 337.47 m
+N3 sampled distance: 327.71 m
+Maximum speed: 7.994551103763895
+Geometric topology changes: 24
+Geometric links added: 11
+Geometric links removed: 14
+HELLO neighbor changes: 23
+HELLO directed links added: 19
+HELLO directed links removed: 17
+Expired routes: 7
+Sampled stale route entries: 0
+Valid RSSI observation samples: 1837
+Valid ETX observation samples: 1357
+Sent: 1318
+Received: 256
+Dropped: 545
+PDR: 19.423368740515933
+Goodput: 17.476266666666668
+Delay: 3334.2342853125
+
+[PASS] random_walk / etx_routing
+
+========================================
+MOBILITY: gauss_markov
+ALGORITHM: AODV
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.51, y=100.08, v=5.20 m/s
+  N1: x=100.41, y=149.57, v=5.92 m/s
+  N2: x=99.74, y=50.68, v=7.29 m/s
+  N3: x=149.36, y=100.05, v=6.45 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 6 | HELLO links: 12 | Expired routes: 0
+  N0: x=100.16, y=114.83, v=5.20 m/s
+  N1: x=146.30, y=112.42, v=5.92 m/s
+  N2: x=87.89, y=121.67, v=7.29 m/s
+  N3: x=85.93, y=111.02, v=6.45 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 1 | HELLO links: 6 | Expired routes: 0
+  N0: x=148.40, y=133.84, v=5.20 m/s
+  N1: x=191.66, y=74.66, v=5.92 m/s
+  N2: x=59.84, y=188.45, v=7.29 m/s
+  N3: x=21.69, y=112.64, v=6.45 m/s
+  Sent: 368 | Received: 308
+
+t=30.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 0
+  N0: x=198.64, y=141.41, v=5.20 m/s
+  N1: x=157.62, y=41.56, v=5.92 m/s
+  N2: x=35.25, y=132.06, v=7.29 m/s
+  N3: x=47.84, y=106.11, v=6.45 m/s
+  Sent: 612 | Received: 308
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 0
+  N0: x=148.57, y=154.61, v=5.20 m/s
+  N1: x=105.92, y=13.25, v=5.92 m/s
+  N2: x=18.87, y=61.44, v=7.29 m/s
+  N3: x=110.49, y=92.08, v=6.45 m/s
+  Sent: 856 | Received: 370
+
+t=50.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 0
+  N0: x=97.02, y=159.67, v=5.20 m/s
+  N1: x=57.56, y=25.74, v=5.92 m/s
+  N2: x=2.87, y=21.24, v=7.29 m/s
+  N3: x=173.73, y=83.46, v=6.45 m/s
+  Sent: 1101 | Received: 541
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2146
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 312.11 m
+N1 sampled distance: 355.14 m
+N2 sampled distance: 437.65 m
+N3 sampled distance: 387.26 m
+Maximum speed: 7.2940875371383065
+Geometric topology changes: 17
+Geometric links added: 7
+Geometric links removed: 10
+HELLO neighbor changes: 22
+HELLO directed links added: 20
+HELLO directed links removed: 18
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2426
+Valid ETX observation samples: 2066
+Sent: 1318
+Received: 541
+Dropped: 734
+PDR: 41.047040971168435
+Goodput: 36.93226666666667
+Delay: 36.76795846580407
+
+[PASS] gauss_markov / aodv
+
+========================================
+MOBILITY: gauss_markov
+ALGORITHM: OLSR
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.51, y=100.08, v=5.20 m/s
+  N1: x=100.41, y=149.57, v=5.92 m/s
+  N2: x=99.74, y=50.68, v=7.29 m/s
+  N3: x=149.36, y=100.05, v=6.45 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 6 | HELLO links: 12 | Expired routes: 0
+  N0: x=100.16, y=114.83, v=5.20 m/s
+  N1: x=146.30, y=112.42, v=5.92 m/s
+  N2: x=87.89, y=121.67, v=7.29 m/s
+  N3: x=85.93, y=111.02, v=6.45 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 1 | HELLO links: 6 | Expired routes: 0
+  N0: x=148.40, y=133.84, v=5.20 m/s
+  N1: x=191.66, y=74.66, v=5.92 m/s
+  N2: x=59.84, y=188.45, v=7.29 m/s
+  N3: x=21.69, y=112.64, v=6.45 m/s
+  Sent: 368 | Received: 266
+
+t=30.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 0
+  N0: x=198.64, y=141.41, v=5.20 m/s
+  N1: x=157.62, y=41.56, v=5.92 m/s
+  N2: x=35.25, y=132.06, v=7.29 m/s
+  N3: x=47.84, y=106.11, v=6.45 m/s
+  Sent: 612 | Received: 266
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 0
+  N0: x=148.57, y=154.61, v=5.20 m/s
+  N1: x=105.92, y=13.25, v=5.92 m/s
+  N2: x=18.87, y=61.44, v=7.29 m/s
+  N3: x=110.49, y=92.08, v=6.45 m/s
+  Sent: 856 | Received: 299
+
+t=50.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 0
+  N0: x=97.02, y=159.67, v=5.20 m/s
+  N1: x=57.56, y=25.74, v=5.92 m/s
+  N2: x=2.87, y=21.24, v=7.29 m/s
+  N3: x=173.73, y=83.46, v=6.45 m/s
+  Sent: 1101 | Received: 470
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2146
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 312.11 m
+N1 sampled distance: 355.14 m
+N2 sampled distance: 437.65 m
+N3 sampled distance: 387.26 m
+Maximum speed: 7.2940875371383065
+Geometric topology changes: 17
+Geometric links added: 7
+Geometric links removed: 10
+HELLO neighbor changes: 22
+HELLO directed links added: 20
+HELLO directed links removed: 18
+Expired routes: 0
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2426
+Valid ETX observation samples: 2066
+Sent: 1318
+Received: 470
+Dropped: 628
+PDR: 35.66009104704097
+Goodput: 32.08533333333333
+Delay: 0.8664733510638298
+
+[PASS] gauss_markov / olsr
+
+========================================
+MOBILITY: gauss_markov
+ALGORITHM: Random Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.51, y=100.08, v=5.20 m/s
+  N1: x=100.41, y=149.57, v=5.92 m/s
+  N2: x=99.74, y=50.68, v=7.29 m/s
+  N3: x=149.36, y=100.05, v=6.45 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 6 | HELLO links: 12 | Expired routes: 0
+  N0: x=100.16, y=114.83, v=5.20 m/s
+  N1: x=146.30, y=112.42, v=5.92 m/s
+  N2: x=87.89, y=121.67, v=7.29 m/s
+  N3: x=85.93, y=111.02, v=6.45 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 1 | HELLO links: 6 | Expired routes: 2
+  N0: x=148.40, y=133.84, v=5.20 m/s
+  N1: x=191.66, y=74.66, v=5.92 m/s
+  N2: x=59.84, y=188.45, v=7.29 m/s
+  N3: x=21.69, y=112.64, v=6.45 m/s
+  Sent: 368 | Received: 266
+
+t=30.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 6
+  N0: x=198.64, y=141.41, v=5.20 m/s
+  N1: x=157.62, y=41.56, v=5.92 m/s
+  N2: x=35.25, y=132.06, v=7.29 m/s
+  N3: x=47.84, y=106.11, v=6.45 m/s
+  Sent: 612 | Received: 266
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 6
+  N0: x=148.57, y=154.61, v=5.20 m/s
+  N1: x=105.92, y=13.25, v=5.92 m/s
+  N2: x=18.87, y=61.44, v=7.29 m/s
+  N3: x=110.49, y=92.08, v=6.45 m/s
+  Sent: 856 | Received: 285
+
+t=50.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 9
+  N0: x=97.02, y=159.67, v=5.20 m/s
+  N1: x=57.56, y=25.74, v=5.92 m/s
+  N2: x=2.87, y=21.24, v=7.29 m/s
+  N3: x=173.73, y=83.46, v=6.45 m/s
+  Sent: 1101 | Received: 456
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2124
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 312.11 m
+N1 sampled distance: 355.14 m
+N2 sampled distance: 437.65 m
+N3 sampled distance: 387.26 m
+Maximum speed: 7.2940875371383065
+Geometric topology changes: 17
+Geometric links added: 7
+Geometric links removed: 10
+HELLO neighbor changes: 27
+HELLO directed links added: 20
+HELLO directed links removed: 18
+Expired routes: 9
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2404
+Valid ETX observation samples: 2034
+Sent: 1318
+Received: 456
+Dropped: 557
+PDR: 34.59787556904401
+Goodput: 31.1296
+Delay: 0.8767043157894737
+
+[PASS] gauss_markov / random_routing
+
+========================================
+MOBILITY: gauss_markov
+ALGORITHM: Greedy ETX Routing
+========================================
+
+t=0.1s | Geometric links: 4 | HELLO links: 0 | Expired routes: 0
+  N0: x=50.51, y=100.08, v=5.20 m/s
+  N1: x=100.41, y=149.57, v=5.92 m/s
+  N2: x=99.74, y=50.68, v=7.29 m/s
+  N3: x=149.36, y=100.05, v=6.45 m/s
+  Sent: 0 | Received: 0
+
+t=10.1s | Geometric links: 6 | HELLO links: 12 | Expired routes: 0
+  N0: x=100.16, y=114.83, v=5.20 m/s
+  N1: x=146.30, y=112.42, v=5.92 m/s
+  N2: x=87.89, y=121.67, v=7.29 m/s
+  N3: x=85.93, y=111.02, v=6.45 m/s
+  Sent: 124 | Received: 124
+
+t=20.1s | Geometric links: 1 | HELLO links: 6 | Expired routes: 2
+  N0: x=148.40, y=133.84, v=5.20 m/s
+  N1: x=191.66, y=74.66, v=5.92 m/s
+  N2: x=59.84, y=188.45, v=7.29 m/s
+  N3: x=21.69, y=112.64, v=6.45 m/s
+  Sent: 368 | Received: 266
+
+t=30.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 5
+  N0: x=198.64, y=141.41, v=5.20 m/s
+  N1: x=157.62, y=41.56, v=5.92 m/s
+  N2: x=35.25, y=132.06, v=7.29 m/s
+  N3: x=47.84, y=106.11, v=6.45 m/s
+  Sent: 612 | Received: 266
+
+t=40.1s | Geometric links: 2 | HELLO links: 6 | Expired routes: 5
+  N0: x=148.57, y=154.61, v=5.20 m/s
+  N1: x=105.92, y=13.25, v=5.92 m/s
+  N2: x=18.87, y=61.44, v=7.29 m/s
+  N3: x=110.49, y=92.08, v=6.45 m/s
+  Sent: 856 | Received: 285
+
+t=50.1s | Geometric links: 1 | HELLO links: 2 | Expired routes: 8
+  N0: x=97.02, y=159.67, v=5.20 m/s
+  N1: x=57.56, y=25.74, v=5.92 m/s
+  N2: x=2.87, y=21.24, v=7.29 m/s
+  N3: x=173.73, y=83.46, v=6.45 m/s
+  Sent: 1101 | Received: 456
+[PASS] All dynamic nodes moved
+Valid link stability samples: 2115
+[PASS] External routing actions applied
+[PASS] Local observations are consistent
+[PASS] Position, velocity and area validation
+
+FINAL MOBILITY RESULTS
+N0 sampled distance: 312.11 m
+N1 sampled distance: 355.14 m
+N2 sampled distance: 437.65 m
+N3 sampled distance: 387.26 m
+Maximum speed: 7.2940875371383065
+Geometric topology changes: 17
+Geometric links added: 7
+Geometric links removed: 10
+HELLO neighbor changes: 27
+HELLO directed links added: 20
+HELLO directed links removed: 18
+Expired routes: 8
+Sampled stale route entries: 0
+Valid RSSI observation samples: 2395
+Valid ETX observation samples: 2025
+Sent: 1318
+Received: 456
+Dropped: 568
+PDR: 34.59787556904401
+Goodput: 31.1296
+Delay: 0.8692481754385964
+
+[PASS] gauss_markov / etx_routing
+
+========================================
+MOBILITY INTEGRATION SUMMARY
+========================================
+static            aodv               Distance=0.00 Topology=0 Neighbors=2 Expired=0 PDR=98.25493171471928
+static            olsr               Distance=0.00 Topology=0 Neighbors=2 Expired=0 PDR=100.0
+static            random_routing     Distance=0.00 Topology=0 Neighbors=2 Expired=0 PDR=100.0
+static            etx_routing        Distance=0.00 Topology=0 Neighbors=2 Expired=0 PDR=100.0
+random_waypoint   aodv               Distance=1320.02 Topology=21 Neighbors=31 Expired=0 PDR=51.441578148710164
+random_waypoint   olsr               Distance=1320.02 Topology=21 Neighbors=31 Expired=0 PDR=11.077389984825494
+random_waypoint   random_routing     Distance=1320.02 Topology=21 Neighbors=33 Expired=10 PDR=53.566009104704094
+random_waypoint   etx_routing        Distance=1320.02 Topology=21 Neighbors=32 Expired=9 PDR=50.60698027314112
+random_walk       aodv               Distance=1318.73 Topology=24 Neighbors=19 Expired=0 PDR=20.8649468892261
+random_walk       olsr               Distance=1318.73 Topology=24 Neighbors=19 Expired=0 PDR=20.8649468892261
+random_walk       random_routing     Distance=1318.73 Topology=24 Neighbors=21 Expired=9 PDR=6.145675265553869
+random_walk       etx_routing        Distance=1318.73 Topology=24 Neighbors=23 Expired=7 PDR=19.423368740515933
+gauss_markov      aodv               Distance=1492.15 Topology=17 Neighbors=22 Expired=0 PDR=41.047040971168435
+gauss_markov      olsr               Distance=1492.15 Topology=17 Neighbors=22 Expired=0 PDR=35.66009104704097
+gauss_markov      random_routing     Distance=1492.15 Topology=17 Neighbors=27 Expired=9 PDR=34.59787556904401
+gauss_markov      etx_routing        Distance=1492.15 Topology=17 Neighbors=27 Expired=8 PDR=34.59787556904401
+
+========================================
+ROUTE EXPIRATION TEST
+========================================
+[PASS] Inactive neighbor route automatically removed
+Time: 6.0
+Installed routes: 3
+Expired routes: 2
+
+ALL MOBILITY INTEGRATION TESTS PASSED

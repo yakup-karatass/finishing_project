@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SDD Bölüm 3</title>
+<style>
+  @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 2.5cm; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; text-align: justify; color: #000; }
+  h1 { font-size: 12pt; font-weight: bold; margin: 0 0 8pt 0; }
+  h2 { font-size: 12pt; font-weight: bold; margin: 14pt 0 6pt 0; }
+  p { margin: 0 0 8pt 0; }
+  ul { margin: 0 0 8pt 0; }
+  li { margin-bottom: 4pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 4pt 0; font-size: 11pt; line-height: 1.2; }
+  th { background: #0B4F8C; color: #fff; font-weight: normal; border: 1px solid #000; padding: 4pt; text-align: center; }
+  td { border: 1px solid #000; padding: 4pt; text-align: left; vertical-align: top; }
+  tr.alt td { background: #CFE2F3; }
+  .caption { text-align: center; margin: 2pt 0 12pt 0; }
+  .lead { font-style: italic; }
+</style>
+</head>
+<body>
+
+<h1>3. YKE Çapında Tasarım Kararları</h1>
+<p>Bu bölümde sistemin tamamını etkileyen tasarım kararları ve bu kararların gerekçeleri açıklanmıştır. Kararlar, SRS gereksinimleri ile ns-3 üzerinde yapılan testlerin sonuçları birlikte değerlendirilerek verilmiştir.</p>
+
+<h2>3.1 Simülasyon ve Uygulama Platformu</h2>
+<p>Projenin asıl ağ simülasyonu ve doğrulama ortamı ns-3.47 ağ simülatörüdür. Simülasyon altyapısı ve deney araçları bu belgede "Test Ortamı" olarak anılan MANET-Lab çatısı altında toplanmıştır. Testlerin yapıldığı kurulum Tablo 3.1'de verilmiştir.</p>
+
+<table>
+  <tr><th style="width:32%">Öğe</th><th>Kullanılan sürüm / değer</th></tr>
+  <tr><td>İşletim sistemi</td><td>Ubuntu 24.04.5 LTS (Windows üzerinde WSL2)</td></tr>
+  <tr class="alt"><td>Ağ simülatörü</td><td>ns-3.47</td></tr>
+  <tr><td>C++ derleme araçları</td><td>g++ 13.3.0, CMake 3.28.3, nlohmann/json kütüphanesi</td></tr>
+  <tr class="alt"><td>Python</td><td>Python 3.12.3</td></tr>
+  <tr><td>Python kütüphaneleri</td><td>PySide6 6.12.0 (arayüz), PyQtGraph 0.14.0, NumPy 2.5.5, Pandas, NetworkX, Pydantic 2.14.4, Pytest; yalnızca ns-3 içi eğitim için PyTorch 2.15.0 (CPU)</td></tr>
+  <tr class="alt"><td>Kullanılan ns-3 modülleri</td><td>Wi-Fi (802.11g, 6 Mbps), hareket (Random Walk, Random Waypoint, Gauss-Markov), enerji, internet (IPv4/UDP), AODV ve OLSR</td></tr>
+  <tr><td>Proje ekibinin eklediği C++ modülleri</td><td>Ağ kurucusu, komşu keşfi (HELLO), yönlendirme protokolü, iletim kanıtı toplama, saldırı modülü, paket sayımı, kaynak (gönderim gücü) kontrolü ve Python bağlantı programı</td></tr>
+</table>
+<p class="caption">Tablo 3.1 – Testlerin yapıldığı yazılım ortamı</p>
+
+<p>Proje ekibinin yazdığı C++ dosyaları, bir derleme betiği ile ns-3'ün kendi derleme sistemine eklenir. Böylece ns-3'ün kaynak koduna doğrudan değişiklik yapılmaz ve ns-3 sürümü değiştiğinde proje dosyaları ayrı tutulabilir.</p>
+<p>Önceki aşamada kullanılan Docker ortamı (5 düğümlü UDP emülasyonu) yalnızca karar mantığının ilk denemeleri ve yöntemlerin ön karşılaştırması için kullanılmıştır. Bu ortamda kablosuz kanal, PHY/MAC katmanı, girişim ve fiziksel hareket bulunmadığından, Docker sonuçları ns-3 sonuçlarının yerine geçmez ve iki ortamın sayıları birbiriyle doğrudan karşılaştırılmaz.</p>
+
+<h2>3.2 Algoritma ve Öğrenme Bileşenleri</h2>
+<p>SRS'te yer alan algoritma ve öğrenme bileşenleriyle ilgili temel sorular aşağıdaki gibi kararlaştırılmıştır:</p>
+<ul>
+  <li><b>Yönlendirme ve bulanık mantık bileşeninin dili:</b> Paket iletimi, komşu keşfi, iletim kanıtlarının toplanması ve saldırı modülü, simülasyonun içinde çalışması gerektiği için C++ ile ns-3'e eklenmiştir. Bulanık mantık bileşeni ve Fuzzy-MAPPO karar modeli ise Python ile yazılmıştır. Bu ayrımın nedeni, aynı karar kodunun hem eğitimde hem testte değiştirilmeden kullanılabilmesi ve modelin kolayca güncellenebilmesidir. Python'da bir kararın ortalama süresi 0,095 ms olduğundan, bu tercih simülasyonu yavaşlatmamaktadır.</li>
+  <li><b>MARL eğitiminin yapılacağı ortam:</b> Fuzzy-MAPPO modeli önce ön çalışmada hazırlanan sentetik yönlendirme ortamında eğitilmiş ve model ağırlıkları JSON dosyası olarak kaydedilmiştir. Bu model dosyası ns-3 tarafında değiştirilmeden yüklenmektedir. Bulanık mantık kodunun Python sürümünün, ilk JavaScript sürümüyle aynı sonucu verdiği 200 rastgele durumda kontrol edilmiştir. ns-3 içinde ek eğitim için Python/PyTorch tabanlı bir eğitim hattı kurulmuş ve çalıştırılmıştır (Bölüm 6.4.6).</li>
+  <li><b>Eğitilmiş politikanın ns-3'e bağlanma şekli:</b> Politika ns-3'e derlenmiş olarak aktarılmamıştır. Simülasyon sırasında, her 0,1 saniyelik adımda yerel bir TCP bağlantısı üzerinden çağrılır. ns-3 her adımda düğümlerin gözlemlerini gönderir, Python tarafı kararları üretir, kararlar ns-3'e geri gönderilir ve simülasyon bir adım ilerletilir.</li>
+  <li><b>Çalışma anında merkezi koordinatör:</b> Çalışma anında merkezi bir koordinatör yoktur. Teknik kolaylık için bütün düğümlerin kararları aynı Python programında, tek bir mesaj hâlinde hesaplanır. Ancak her düğümün kararı yalnızca o düğümün kendi gözlemine dayanır. Düğümler başka düğümlerin gözlemlerini, konumlarını veya hangi düğümün saldırgan olduğunu göremez. Merkezi değerlendirici (critic) yalnızca eğitim sırasında kullanılır ve testte yer almaz (Merkezi Eğitim – Dağıtık Yürütme ilkesi).</li>
+  <li><b>Bulanık mantık çıktılarının MARL'a bağlanması:</b> Bulanık güvenlik riski ve ağ uygunluğu değerleri, MARL'a üç şekilde bağlanmıştır:
+    <ul>
+      <li>(1) <i>Gözlem:</i> Risk ve uygunluk, paketin aciliyeti ile birlikte modelin 27 bulanık kuralına girdi olarak verilir.</li>
+      <li>(2) <i>Eylem maskesi:</i> Yalnızca seçilebilir komşular (önce hedefe yaklaştıran komşular) aday yapılır.</li>
+      <li>(3) <i>Risk kapısı:</i> Yüksek riskli bir komşunun puanı, "yüksek risk" üyelik derecesiyle orantılı olarak düşürülür (kapı gücü 4). Kapı yumuşaktır: başka seçenek kalmadığında riskli komşu yine seçilebilir.</li>
+    </ul>
+    Bulanık mantıkla hesaplanan ödül de denenmiştir, ancak teslim oranını düşürdüğü için kullanılmamıştır.</li>
+  <li><b>Python–ns-3 bağlantısının doğrulanması:</b> Bağlantı biçimi, gecikmesi ve hata davranışı test edilmiş ve kayıt altına alınmıştır (NS3-TC-06, NS3-TC-P06). Simülasyonun 0,1 saniye ilerletilmesi ve Python–ns-3 mesajlaşması birlikte 10 düğümde 6,42 ms, 50 düğümde 33,12 ms sürmüştür. Bir düğümün karar süresi 0,081–0,093 ms arasında kalmıştır. Hatalı bir karar mesajının tamamı reddedilmekte, yanıt vermeyen simülasyon 120 saniye sonra durdurulmaktadır.</li>
+  <li><b>Model dosyası yüklenemezse:</b> Model hata verirse veya yüklenemezse sistem yalnız bulanık mantık kuralına geçer ("uygunluk × (1 − risk)" puanı en yüksek komşu seçilir). Bu geçiş bozuk model dosyası ile ayrıca test edilmiştir.</li>
+</ul>
+
+<h2>3.3 Dış Girdiler, Çıktılar ve Veri Biçimi</h2>
+<p>Karar bileşeninin bir düğüm için kullandığı gözlem alanları Tablo 3.2'de verilmiştir. Bütün sayısal değerler karar bileşenine verilmeden önce 0–1 aralığına ölçeklenir. Ölçülemeyen bir değer sıfır yazılmaz; "bilinmiyor" olarak işaretlenir.</p>
+
+<table>
+  <tr><th style="width:24%">Alan</th><th style="width:13%">Veri tipi</th><th style="width:13%">Birim</th><th style="width:17%">Geçerli aralık</th><th>Güncellik koşulu</th></tr>
+  <tr><td>Düğüm kimliği, komşu kimliği</td><td>Tam sayı</td><td>–</td><td>0 … düğüm sayısı − 1</td><td>Komşu, 3,5 s HELLO alınamazsa listeden çıkar</td></tr>
+  <tr class="alt"><td>HELLO alım oranı (gelen / giden PRR)</td><td>Ondalık</td><td>oran</td><td>0–1</td><td>Saniyede bir HELLO ile güncellenir</td></tr>
+  <tr><td>ETX (beklenen gönderim sayısı)</td><td>Ondalık</td><td>sayı</td><td>≥ 1</td><td>PRR'den hesaplanır</td></tr>
+  <tr class="alt"><td>Sinyal gücü (RSSI) ve SINR</td><td>Ondalık</td><td>dBm / dB</td><td>Ölçülen değer</td><td>Son alınan HELLO'dan</td></tr>
+  <tr><td>Komşunun kuyruk doluluğu</td><td>Ondalık</td><td>oran</td><td>0–1</td><td>HELLO ile taşınır</td></tr>
+  <tr class="alt"><td>Güven skoru ve güvenilirliği</td><td>Ondalık</td><td>oran</td><td>0–1</td><td>Son 5 s'lik kanıtlar; eski kanıtın etkisi azalır</td></tr>
+  <tr><td>Bağlantı kararlılığı ve güvenilirliği</td><td>Ondalık</td><td>oran</td><td>0–1</td><td>HELLO geçmişinden</td></tr>
+  <tr class="alt"><td>Bilginin yaşı</td><td>Ondalık</td><td>s</td><td>≥ 0</td><td>Son HELLO'dan bu yana geçen süre</td></tr>
+  <tr><td>Hedefe uzaklık (ilan edilen atlama sayısı) ve hedefe ilerleme</td><td>Tam sayı / ondalık</td><td>atlama</td><td>≥ 0</td><td>HELLO ile taşınır; döngü içeren bilgi kullanılmaz</td></tr>
+  <tr class="alt"><td>Komşu hedef mi, önceki düğüm mü</td><td>Mantıksal</td><td>–</td><td>doğru / yanlış</td><td>Her adımda</td></tr>
+  <tr><td>Kendi kuyruğu, hızı, kalan enerjisi</td><td>Ondalık</td><td>oran / m/s / J</td><td>Ölçülen değer</td><td>Her adımda (0,1 s)</td></tr>
+  <tr class="alt"><td>Komşu sayısı ve kendi gönderim gücü</td><td>Tam sayı / ondalık</td><td>– / dBm</td><td>10–22 dBm</td><td>Her adımda</td></tr>
+</table>
+<p class="caption">Tablo 3.2 – Karar bileşeninin kullandığı yerel gözlem alanları</p>
+
+<p>Konum bilgisi düğümün gözlemine verilmez. Hareketlilik, karar bileşenine yalnızca bağlantı kalitesindeki ve komşu listesindeki değişimler üzerinden yansır. Hangi düğümün saldırgan olduğu bilgisi ve küresel konumlar yalnızca değerlendirme için kaydedilir; karar bileşenine verilmez.</p>
+<p>Karar bileşeni her (düğüm, hedef) çifti için tek bir karar üretir. Kararın alanları şunlardır:</p>
+<ul>
+  <li>karar türü: paketi ilet veya bırak;</li>
+  <li>seçilen komşunun kimliği;</li>
+  <li>isteğe bağlı gönderim gücü: modelin üç seviyesi 12, 16 ve 20 dBm'ye karşılık gelir; izin verilen aralık 10–22 dBm'dir.</li>
+</ul>
+<p>Eğitim sırasında ayrıca her karar için seçim olasılıkları ve ödül değeri kaydedilir. Ödül, teslim edilen paket için artı, kaybedilen paket için eksi puan ile gecikme, risk ve kaynak kullanımı için küçük cezalardan oluşur.</p>
+<p>Sistemde birbirinden ayrı üç veri biçimi vardır:</p>
+<ul>
+  <li><b>Kablosuz mesajlar:</b> Düğümler arasında yalnızca ns-3 içindeki HELLO mesajları ve veri paketleri gönderilir. Saniyede bir yayınlanan HELLO mesajı komşuluk, kuyruk ve hedefe uzaklık bilgisini taşır. Düğüm başına ek yük yaklaşık 384–448 bayt/s'dir.</li>
+  <li><b>Python–ns-3 mesajları:</b> Aynı bilgisayardaki yerel TCP bağlantısı üzerinden, her satırda bir JSON mesajı olacak şekilde gönderilir (başlatma, adım, durum, karar, durdurma ve hata mesajları). Bu mesajlar düğümler arasında gönderilmez; simülatör ile karar bileşeni arasındadır.</li>
+  <li><b>Deney kayıtları:</b> Sonuçlar JSON, CSV ve JSONL dosyalarına yazılır. Bu dosyalar yalnızca değerlendirme içindir ve düğümler arası kontrol paketi olarak kullanılmaz.</li>
+</ul>
+
+<h2>3.4 Güvenlik, Hata Yönetimi ve Kalite Kararları</h2>
+<p class="lead">Saldırıların temsil edilmesi.</p>
+<p>ns-3 modelinde Blackhole ve Grayhole saldırıları, paket iletme aşamasında paket atan saldırgan düğümler olarak modellenmiştir:</p>
+<ul>
+  <li>Saldırgan, başka bir düğüme ait ve kendisinden geçen veri paketlerini belirlenen zaman aralığında atar.</li>
+  <li>Blackhole bütün paketleri atar. Grayhole her paketi ayarlanan olasılıkla (örneğin %50) atar.</li>
+  <li>Her saldırganın kendi rastgele sayı üreteci vardır. Böylece saldırı, kanal ve hareket modellerinin rastgeleliğini değiştirmez.</li>
+  <li>HELLO mesajlarına dokunulmaz; saldırgan dışarıdan normal bir komşu gibi görünür.</li>
+  <li>Gönderici ve alıcı düğümler saldırgan olamaz.</li>
+  <li>Sahte yol ilanıyla trafiği kendine çeken saldırılar ns-3 modelinde yoktur. Saldırılar yalnızca proje ekibinin yazdığı yönlendirme protokolüyle çalışır; ns-3'ün hazır AODV ve OLSR protokolleri saldırılı deneylerde kullanılmaz.</li>
+</ul>
+<p>Sinkhole, Wormhole, Flooding ve DDoS saldırıları yalnızca önceki Docker prototipinde denenmiştir:</p>
+<ul>
+  <li>Sinkhole: sahte yol ilanı;</li>
+  <li>Wormhole: iki düğüm arasında tünel;</li>
+  <li>Flooding ve DDoS: aşırı trafik üreten düğümler.</li>
+</ul>
+<p>Bu saldırılar ns-3 modelinde henüz bulunmamaktadır (Bölüm 6.5).</p>
+
+<p class="lead">Normal kayıp ile saldırı kaynaklı kaybın ayrılması.</p>
+<p>İki tür kayıp birbirinden ayrı sayılır. Saldırganın attığı paketler saldırı modülünün kendi sayaçlarında tutulur. Kablosuz kanaldan, çarpışmalardan veya kuyruk taşmasından kaynaklanan kayıplar ise paket sayım sisteminde ayrı tutulur. Hangi düğümün saldırgan olduğu yalnızca bu değerlendirme için kullanılır.</p>
+<p>Düğümler bu bilgiyi göremez ve saldırganı yalnızca güven skoruyla fark eder. Güven skoru hesaplanırken, bağlantı zayıfken duyulamayan iletimler kanıt olarak sayılmaz. Az kanıt varsa skorun güvenilirliği düşük tutulur. Böylece doğal kayıpların saldırı sanılması azaltılır. Bu yaklaşımın ölçülen yanlış alarm oranı Bölüm 6.4.5'te verilmiştir.</p>
+
+<p class="lead">Hata durumlarındaki davranış.</p>
+<ul>
+  <li><b>Bağlantı kopması:</b> 3,5 saniye boyunca HELLO alınamayan komşu listeden çıkar ve seçilemez hale gelir.</li>
+  <li><b>Geçersiz gözlem:</b> Eksik değerler "bilinmiyor" olarak işaretlenir, aralık dışı değerler 0–1 aralığına sınırlanır. Bulanık mantıkta hiçbir kural çalışmazsa sonuç 0,5 (kararsız) olur.</li>
+  <li><b>Aday yol bulunamaması:</b> Hiç uygun komşu yoksa paket bırakılır. Paketin ağda sonsuza kadar dolaşması IPv4'ün atlama sınırı (TTL) ile engellenir.</li>
+  <li><b>Model yüklenememesi:</b> Yalnız bulanık mantık kuralına geçilir (Bölüm 3.2).</li>
+  <li><b>Geçersiz karar:</b> Kararlar bir bütün olarak kontrol edilir. İçlerinden biri bile hatalıysa (örneğin komşu olmayan bir düğümün seçilmesi) hiçbiri uygulanmaz ve simülasyon ilerletilmez.</li>
+  <li><b>Simülasyon hatası:</b> Bozuk mesaj gelirse veya simülatör 120 saniye yanıt vermezse deney durdurulur ve hatalı olarak işaretlenir. Deney serisindeki diğer deneyler devam eder.</li>
+  <li><b>Deney kaydının eksik kalması:</b> Yarıda kalan deney serileri kaldığı yerden devam ettirilir; tamamlanmamış deney yeniden çalıştırılır. Deney bittiğinde hâlâ yolda olan paketler ayrı sayılır; teslim edilmiş veya kaybolmuş sayılmaz.</li>
+</ul>
+
+<p class="lead">Kalite hedefleri.</p>
+<p>SRS sayısal başarı eşikleri vermediği için, sonuçlar görüldükten sonra eşik belirlenmemiştir. Kalite hedefleri ölçülebilir biçimde tanımlanmış ve sonuçlar karşılaştırmalı olarak raporlanmıştır:</p>
+<ul>
+  <li><b>Güvenilirlik:</b> Yazılım birimleri 236 otomatik testle (pytest), ns-3 modülleri C++ testleriyle sınanır. Tüm testlerin geçmesi kabul koşuludur.</li>
+  <li><b>Performans:</b> Bir kararın süresi, karar aralığı olan 0,1 saniyenin çok altında kalmalıdır. Ölçülen ortalama 0,095 ms, kararların %95'i 0,188 ms'nin altındadır.</li>
+  <li><b>Ölçeklenebilirlik:</b> 10, 20 ve 50 düğümlü ağlarda simülasyon süresi, bellek kullanımı ve kontrol mesajı yükü ölçülür (Tablo 6.4).</li>
+  <li><b>Uyarlanabilirlik:</b> Ağ, trafik, hareket ve saldırı ayarları koda dokunmadan ayar dosyasından değiştirilebilir.</li>
+  <li><b>Tekrar üretilebilirlik:</b> Her deneyin tohumları, ns-3 sürümü, ayar dosyaları, model dosyalarının parmak izleri (SHA-256) ve kod sürümü kaydedilir. Eğitimde kullanılan tohumlar (1001–1010) test tohumlarından (42–51) ayrıdır. Aynı tohumlarla yapılan bir deney aynı sonucu verir.</li>
+</ul>
+<p>Kabul kuralları deney protokolünde önceden belirlenmiştir:</p>
+<ul>
+  <li>Her yöntem aynı ağ, trafik, saldırı ve tohumlarla çalıştırılır.</li>
+  <li>Her durum 3, 5 veya 10 tekrarla test edilir.</li>
+  <li>Sonuçlar ortalama ve standart sapma ile verilir.</li>
+</ul>
+
+</body>
+</html>

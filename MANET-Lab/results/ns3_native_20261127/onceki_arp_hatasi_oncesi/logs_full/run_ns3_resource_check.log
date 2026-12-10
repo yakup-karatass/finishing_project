@@ -1,0 +1,8 @@
+PHY power 20→12 dBm, RSSI -72.26→-80.26 dBm, network radio energy 39.809 J
+Battery cutoff t=0.0s (node, PHY off, model off, joules): [(0, False, False, 0.25), (1, False, False, 0.25), (2, False, False, 0.25), (3, False, False, 0.25)]
+Battery cutoff t=0.2s (node, PHY off, model off, joules): [(0, False, False, 0.0861999339999994), (1, False, False, 0.0861999339999994), (2, False, False, 0.0861999339999994), (3, False, False, 0.0861999339999994)]
+Battery cutoff t=0.5s (node, PHY off, model off, joules): [(0, True, True, 0.024774999999999207), (1, True, True, 0.024573399999999208), (2, True, True, 0.0247787109999992), (3, True, True, 0.02696659399999921)]
+Battery cutoff t=1.0s (node, PHY off, model off, joules): [(0, True, True, 0.024774999999999207), (1, True, True, 0.024573399999999208), (2, True, True, 0.0247787109999992), (3, True, True, 0.02696659399999921)]
+Battery cutoff t=2.0s (node, PHY off, model off, joules): [(0, True, True, 0.024774999999999207), (1, True, True, 0.024573399999999208), (2, True, True, 0.0247787109999992), (3, True, True, 0.02696659399999921)]
+Low charge switched all four energy models and PHY radios off
+NS-3 PHY POWER AND RADIO ENERGY VERIFICATION PASSED

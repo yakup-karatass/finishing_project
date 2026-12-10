@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>SDD Değişiklik Kılavuzu</title>
+<style>
+body { font-family: "Times New Roman", serif; font-size: 12pt; }
+h1 { font-size: 15pt; text-align: center; margin: 0 0 6pt 0; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt 0; color: #0B5394; }
+p { margin: 0 0 6pt 0; line-height: 130%; text-align: justify; }
+.yer { font-weight: bold; margin-top: 12pt; border-top: 1px solid #999; padding-top: 6pt; }
+.not { font-size: 11pt; color: #444; }
+.eski { font-size: 11pt; color: #7a0000; }
+.yeni { border-left: 4px solid #0B5394; padding: 4pt 8pt; margin: 2pt 0 8pt 0; background: #F2F7FC; }
+.yeni p { margin: 0 0 6pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 4pt 0; }
+th { background: #0B5394; color: #FFFFFF; font-weight: normal; border: 1px solid #000; padding: 3pt 4pt; font-size: 11pt; text-align: center; }
+td { border: 1px solid #000; padding: 2pt 4pt; font-size: 11pt; vertical-align: top; }
+tr.a td { background: #CFE2F3; }
+td.c { text-align: center; }
+td.b { font-weight: bold; }
+ul, ol { margin-top: 0; }
+li { margin-bottom: 4pt; line-height: 130%; }
+</style>
+</head>
+<body>
+<h1>SDD Raporu – Değişiklik Kılavuzu</h1>
+<p style="text-align:center">Temel alınan belge: SDD_Raporu-2.pdf · Sonuç belge: SDD_Raporu_Duzeltilmis.pdf / .docx</p>
+
+<h2>Nasıl kullanılır?</h2>
+<p><b>En kolay yol:</b> SDD_Raporu_Duzeltilmis.docx dosyasını Google Drive'a yükleyip Google Docs ile açın. Bu dosyada aşağıdaki değişikliklerin hepsi yapılmıştır. İçindekiler, liste sayfaları ve sayfa numaraları da hazırdır.</p>
+<p><b>Kendi Google Docs dokümanınızda düzeltmek isterseniz:</b> Aşağıdaki maddeleri sırayla uygulayın. Her maddede <b>Yer</b> (SDD_Raporu-2.pdf sayfa numarası), <span class="eski">kırmızıyla eski metin</span> ve mavi çizgili kutuda yapıştırılacak yeni metin vardır. Tabloları bu kılavuzun DOCX sürümünden (SDD_Degisiklik_Kilavuzu.docx) kopyalarsanız biçimleri korunur.</p>
+<p><b>1.3 hakkındaki sorunuz:</b> Başlığı değiştirmeniz gerekmiyor. Sorun 13. sayfadaki “Kanıt Sınıflarının Ayrımı” bölümünün 2. maddesinde geçen “<i>üretilen ve üretilecek sonuçlar</i>” ifadesiydi. Testler tamamlandığı için “üretilecek” sözcüğü yanlıştı. Düzeltilmiş madde aşağıda 1.3'ün yeni metninde yer alıyor.</p>
+<p><b>Toplam koşu sayısı (1254):</b> Kontrol için yeni deney yapmaya gerek yoktu; test kayıtlarındaki deney dosyalarını saydım. 1254, kampanya koşularının tam toplamıdır: TC-11 80, TC-12 40, TC-13 40, P01 160, P02 480, P03 120, P04 54, P08 100 ve P09 180 koşu. TC-05 (12), TC-10 (16), P07 (60 koşu), P04'ün 3 ölçüm koşusu ve P08'in 16 eğitim bölümü bu sayıya dahil değildir. Bölüm 6'nın giriş paragrafı bunu açıkça yazacak şekilde düzeltildi.</p>
+<p><b>“10 + 6” eğitim bölümü:</b> Kayıtlara göre önce 10 düğümlü Ağ 1'de Blackhole altında 6 bölüm eğitim yapılmıştır. Bu ağda saldırgan yol üzerinde olmadığı için bütün bölümlerde teslim oranı %100'dür. Ardından elmas ağda 10 bölüm eğitim yapılmıştır. Metinler buna göre düzeltildi.</p>
+<p><b>Karar süresi:</b> 0,095 ms, bütün kampanyalardaki yaklaşık 692 000 Fuzzy-MAPPO kararının ortalamasıdır. 0,081–0,093 ms ise 10, 20 ve 50 düğümlü ölçek ölçümünün (P04) sonucudur. 0,188 ms, koşu başına 95. yüzdelik değerlerin ortalamasıdır. Metinler bu ayrımı yapacak şekilde düzeltildi.</p>
+
+<h2>A. Ön Sayfalar</h2>
+<p class="yer">A1 · Kapak (s.1) – Kelime sayısı</p>
+<div class="yeni"><p>Kelime Sayısı: 8754</p></div>
+<p class="not">8754, Bölüm 1–8'in (tablolar ve şekil yazıları dahil) Word ile sayılan kelime sayısıdır. Kapak, içindekiler ve liste sayfalarıyla birlikte toplam 9559 kelimedir. Google Docs'ta kendi dokümanınızda değişiklik yaparsanız sayı birkaç kelime farklı çıkabilir: Araçlar → Kelime sayısı.</p>
+
+<p class="yer">A2 · İçindekiler (s.2–3)</p>
+<p>Başlık adları değiştiği için İçindekiler'i güncelleyin (Google Docs: İçindekiler'e tıklayın → yenile simgesi). Yeni başlıklar: “5.6 SC-06 Bulanık Mantık Bileşeni”, “5.7 SC-07 Fuzzy-MAPPO Karar Bileşeni”, “5.8 SC-08 Hibrit Karar Birleştirici”, “5.11 SC-11 Ölçüm ve Kayıt”, “5.12 SC-12 Karşılaştırma Yöntemleri”.</p>
+
+<p class="yer">A3 · ÇİZELGELERİN LİSTESİ (s.4) – sayfanın altına yapıştırın</p>
+<p class="not">Sayfa numaraları SDD_Raporu-2.pdf düzenine göredir. Değişikliklerden sonra sayfalar kayarsa numaraları kontrol edin. Düzeltilmiş PDF'teki numaralar farklıdır, çünkü o belgenin düzeni yeniden yapıldı.</p>
+<div class="yeni">
+<p>Tablo 1.1 – Belge kimlik bilgileri ........ 8</p>
+<p>Tablo 2.1 – Proje içi belgeler ve standartlar ........ 14</p>
+<p>Tablo 3.1 – Testlerin yapıldığı yazılım ortamı ........ 17</p>
+<p>Tablo 3.2 – Karar bileşeninin kullandığı yerel gözlem alanları ........ 20</p>
+<p>Tablo 4.1 – Sistem bileşenleri ve görevleri ........ 26</p>
+<p>Tablo 4.2 – Bileşenlerin aldığı ve ürettiği bilgiler, kaynak kullanımı ........ 27</p>
+<p>Tablo 4.3 – Çalıştırma ile ilgili tasarım kararları ........ 30</p>
+<p>Tablo 4.4 – Arayüzler ........ 32</p>
+<p>Tablo 5.1 – Deneylerde kullanılan temel ayarlar ........ 39</p>
+<p>Tablo 6.1 – Test vakaları, nasıl yapıldıkları ve sonuçları ........ 40</p>
+<p>Tablo 6.2 – SRS gereksinimlerinin bileşenlere ve testlere bağlanması ........ 42</p>
+<p>Tablo 6.3 – Elmas ağda saldırı sonuçları (ortalama ± standart sapma, 10 tekrar) ........ 46</p>
+<p>Tablo 6.4 – Ağ büyüdükçe süre, bellek ve kontrol mesajı yükü ........ 47</p>
+<p>Tablo 7.1 – Terimler ve kısaltmalar ........ 50</p>
+<p>Tablo 7.2 – Kanıt türleri ........ 51</p>
+</div>
+
+<p class="yer">A4 · ŞEKİLLERİN LİSTESİ (s.5)</p>
+<div class="yeni">
+<p>Şekil 4.1 – Sistemin bileşenleri ........ 28</p>
+<p>Şekil 4.2 – Bir deneyin adım adım çalıştırılması ........ 29</p>
+<p>Şekil 4.3 – Arayüzler (IF-01 … IF-08) ........ 31</p>
+<p>Şekil 6.1 – 10 düğümlü iki ağda saldırısız, Blackhole ve Grayhole durumlarında teslim oranı (10 tekrar, ortalama ± standart sapma) ........ 44</p>
+<p>Şekil 6.2 – Saldırganın yol üstünde olduğu elmas ağda teslim oranı (10 tekrar) ........ 45</p>
+<p>Şekil 6.3 – Saldırısız temel ağlarda teslim oranı (5 tekrar) ........ 46</p>
+<p>Şekil 6.4 – Ağ büyüklüğüne göre simülasyon süresi ve haberleşme/karar süreleri ........ 48</p>
+<p>Şekil 6.5 – Dürüst ve saldırgan komşulara verilen güven skorları ........ 48</p>
+</div>
+
+<p class="yer">A5 · RESİMLERİN LİSTESİ (s.6)</p>
+<div class="yeni"><p>Bu raporda resim (fotoğraf) bulunmamaktadır. Rapordaki bütün görseller çizim veya grafik olup Şekiller Listesi'nde yer almaktadır.</p></div>
+
+<p class="yer">A6 · SİMGELER VE KISALTMALAR (s.7) – bu tabloyu yapıştırın</p>
+{{T0}}
+
+<h2>B. Bölüm 1 – Kapsam</h2>
+<p class="yer">B1 · 1.1, tablo (s.8)</p>
+<p><span class="eski">Tarih: 27 Kasım 2026</span> → <b>Tarih: 29 Kasım 2026</b> (intihal beyanındaki tarihle aynı).</p>
+<p>Tablonun hemen altına, ortalanmış olarak şu yazıyı ekleyin:</p>
+<div class="yeni"><p>Tablo 1.1 – Belge kimlik bilgileri</p></div>
+
+<p class="yer">B2 · 1.2 Sisteme Genel Bakış (s.9–11) – “1.2” başlığının altındaki bütün metni silip bunu yapıştırın</p>
+<p class="not">Değişenler: kod adları (snapshot.security, manet-ipc, ManetRoutingProtocol, observation_builder, Policy Plug-in / Episode API, ResourceAction) sade Türkçeye çevrildi. “Test Ortamı” adı ilk kez burada tanımlandı. PyTorch yazılım listesine eklendi. “Belirsiz/Planlanan” başlığı “Bileşenlerin Durumu” oldu. Eğitim “6 + 10 bölüm” olarak düzeltildi. İlgili belgelere [D10], [D11] numaraları eklendi.</p>
+<div class="yeni">
+<p><b>Projenin Amacı ve Mimarisi:</b></p>
+<p>Sistem, merkezi altyapısı bulunmayan, düğüm hareketliliği, kablosuz kanal değişimleri, dinamik trafik yükleri ve paket düşürme saldırıları (Blackhole/Grayhole) altında çalışan Mobil Ad Hoc Ağlar (MANET) için <b>dağıtık, dinamik ve güvenlik farkındalıklı yönlendirme ile kaynak yönetimi</b> sunmayı amaçlar. Mimari, Merkezi Eğitim – Dağıtık Yürütme (CTDE) ilkesini benimser; çalışma anında her düğüm yalnızca yerel gözlemlerini (komşuluk, bağlantı kararlılığı, yerel iletim güveni, kuyruk ve enerji durumu) kullanarak karar verir. Yalnızca değerlendirme için kaydedilen küresel bilgiler (hangi düğümün saldırgan olduğu ve düğümlerin küresel konumları) karar bileşeninin girdilerinden kesin biçimde ayrılmıştır.</p>
+<p>Karar mekanizması iki aşamalı bir gelişim izlemiştir: İlk prototipte Mamdani bulanık çıktıları doğrusal MAPPO aktörüne girdi olarak verilirken, yapılan ablasyon ve saldırı testleri sonucunda bulanık mantık doğrudan politika katmanının içine taşınarak Fuzzy-MAPPO mimarisi (27 Takagi-Sugeno kurallı <b>ANFIS bulanık aktör</b> + <b>bulanık risk eylem kapısı</b>) ana yöntem olarak belirlenmiştir.</p>
+<p><b>Platformların Rolü (ns-3 ve Docker):</b></p>
+<ul>
+<li><b>Birincil Geliştirme ve Doğrulama Platformu (ns-3 / MANET-Lab):</b> Sistemin birincil geliştirme ve doğrulama platformu <b>ns-3.47</b> ayrık olay tabanlı ağ simülatörüdür. MANET-Lab çatısı (bu belgede “Test Ortamı”) altında Python 3.12 kontrol/algoritma katmanı ile C++ ns-3 çekirdeği arasında <b>yerel TCP üzerinden satır sonuyla ayrılmış JSON IPC</b> köprüsü kurulmuştur. IEEE 802.11 PHY/MAC, düğüm hareketliliği, pasif iletim güveni, bağlantı kararlılığı, düğüm bazlı PHY TX gücü ve radyo enerjisi ölçümü ile PySide6 deney arayüzü bu platformda yürütülür.</li>
+<li><b>Önceki Prototip ve Ön Karşılaştırma Ortamı (Docker):</b> Uygulama katmanı karar mantığının erken aşamada denenmesi ve politikaların (yalnız bulanık mantık, MAPPO v1, Fuzzy-MAPPO) ön karşılaştırması için 5 düğümlü canlı <b>Docker UDP emülasyonu</b> (189 canlı koşu) ve sentetik stokastik yönlendirme ortamı kullanılmıştır. Gerçek kablosuz PHY/MAC, girişim, SINR ve fiziksel hareketlilik içermeyen bu ortam yalnızca önceki prototip ve ön karşılaştırma aşamasını temsil eder.</li>
+</ul>
+<p><b>Uçtan Uca Proje ve Deney Akışı:</b></p>
+<ol>
+<li><b>Senaryo Yapılandırması:</b> Ağ topolojisi, düğüm rolleri, trafik profilleri (ön plan ve arka plan CBR), hareketlilik modeli ve saldırı koşulları yapılandırılır.</li>
+<li><b>ns-3 Düğümleri ve Kablosuz Modellerin Kurulumu:</b> Python–ns-3 bağlantı programı üzerinden ns-3.47 düğümleri, 802.11 kablosuz kanal/PHY/MAC modelleri, hareketlilik, isteğe bağlı radyo enerji modelleri ve proje ekibinin yönlendirme protokolü oluşturulur.</li>
+<li><b>Düğüm ve Komşu Gözlemlerinin Alınması:</b> HELLO keşfi, pasif PHY/MAC ACK gözlemleri, bağlantı kararlılığı, hedef ilerleme kestirimi, MAC kuyruk doluluğu ve kalan enerji verileri gözlem oluşturucu aracılığıyla yerel gözlem vektörüne dönüştürülür.</li>
+<li><b>Güven ve Bulanık Mantık Değerlendirmesi:</b> Yerel iletim güveni bileşeni (Beta kestiricisi) düğüm güven skorlarını günceller; Mamdani bulanık mantık bileşenleri aday komşuların güvenlik riski ve ağ uygunluğu skorlarını hesaplar.</li>
+<li><b>MARL / Hibrit Karar Üretimi:</b> MARL bileşeni (eklenti arayüzü üzerinden bağlanan Fuzzy-MAPPO ANFIS aktörü + bulanık risk kapısı) aktifse sonraki düğüm (next-hop) ve gönderim gücü eylemi üretilir; alternatif olarak yalnız bulanık mantık politikası yedek/alt sınır olarak çalıştırılabilir.</li>
+<li><b>Kararın ns-3 Düğümüne Uygulanması:</b> Geçerlilik kontrolünden geçen yönlendirme ve gönderim gücü (TX gücü) kararları IPC üzerinden ns-3 düğümüne uygulanır ve simülasyon zamanı ilerletilir.</li>
+<li><b>Ağ, Saldırı ve Kaynak Metriklerinin Toplanması:</b> Ortak UDP uygulama muhasebesi, saldırı modülünün sayaçları, MAC kuyruk düşme sayaçları ve radyo enerji modeli aracılığıyla PDR, uçtan uca gecikme, goodput, kontrol yükü, saldırgan düşürme oranları ve bit başına enerji metrikleri toplanır.</li>
+<li><b>Referans Yöntemlerle Karşılaştırma:</b> Sonuçlar aynı senaryo ve eşleştirilmiş rastgelelik tohumları altında çalıştırılan referans yöntemlerle (yerel ns-3 AODV ve OLSR, özel Rastgele ve Greedy ETX, yalnız bulanık mantık ve MAPPO v1) karşılaştırılarak JSON/CSV formatında dışa aktarılır. AODV ve OLSR saldırılı deneylerde kullanılmaz.</li>
+</ol>
+<p><b>Kullanıcılar, Dış Yazılımlar, Çalıştırma Bağlamı ve Bileşenlerin Durumu:</b></p>
+<ul>
+<li><b>Kullanıcılar:</b> Geliştirici (algoritma, C++/ns-3 ve Python modüllerini geliştiren, birim/entegrasyon testlerini çalıştıran) ve Deney Operatörü (CLI veya PySide6 GUI üzerinden senaryo/kampanya yapılandıran, çalıştıran ve sonuçları inceleyen).</li>
+<li><b>Çalıştırma Bağlamı ve Dış Yazılımlar:</b> Birincil ortam WSL Ubuntu (Linux), Python 3.12, ns-3.47, CMake/C++, nlohmann/json, PySide6, PyQtGraph, NumPy, Pandas, NetworkX, Pydantic, Pytest, PyTorch (yalnızca ns-3 içi eğitim için) ve Git'tir. Önceki uygulama katmanı prototipinde Docker ve Node.js kullanılmıştır.</li>
+<li><b>Bileşenlerin Durumu:</b> Fuzzy-MAPPO karar çekirdeği Test Ortamı'na eklenti olarak bağlanmış ve ns-3'te test edilmiştir. PyTorch tabanlı ns-3 içi eğitim hattı kurulmuş ve 6 + 10 bölümlük eğitimle doğrulanmıştır (Bölüm 6.4.6). ns-3 Python bağları kullanılmamaktadır.</li>
+<li><b>İlgili Belgeler:</b> BM495 Proje Planı [D10], BM495 Literatür Taraması [D11], BM495 SRS Raporu [D1].</li>
+</ul>
+</div>
+
+<p class="yer">B3 · 1.3 Dokümana Genel Bakış (s.12–13) – “1.3” başlığının altındaki bütün metni silip bunu yapıştırın</p>
+<p class="not">Değişenler: bölüm adları gerçek başlıklarla aynı yapıldı, Bölüm 7 ve 8 eklendi, kod adları çıkarıldı, “189 koşu” cümlesi netleştirildi, “üretilen ve üretilecek” → “üretilen” oldu.</p>
+<div class="yeni">
+<p>Bu SDD raporu, SRS raporunda tanımlanan gereksinimlerin (çalışma modları, fonksiyonel gereksinimler, arayüzler, veri yapıları, emniyet/güvenlik ve tasarım kısıtlamaları) Test Ortamı (MANET-Lab, ns-3.47) altyapısı ve Fuzzy-MAPPO hibrit karar mimarisi üzerinde somut bir yazılım tasarımına nasıl dönüştürüldüğünü belgeler.</p>
+<p><b>Doküman Yapısı ve SRS'ten Tasarıma Dönüşüm:</b></p>
+<ul>
+<li><b>Bölüm 1 (Kapsam):</b> Sistem tanımı, ns-3 / Docker platform rolleri, uçtan uca akış ve doküman kapsamı.</li>
+<li><b>Bölüm 2 (İlgili Dokümanlar):</b> Proje belgeleri, kullanılan araçların resmî belgeleri, standartlar ve akademik kaynaklar.</li>
+<li><b>Bölüm 3 (YKE Çapında Tasarım Kararları):</b> Platform seçimi ve ns-3 Python bağları yerine yerel TCP/JSON bağlantısının seçilmesi, algoritma ve öğrenme bileşenleri, doğrusal MAPPO'dan ANFIS + bulanık risk kapılı Fuzzy-MAPPO'ya geçişin gerekçesi, bulanık ödülün kullanılmaması, gözlem ve karar veri biçimleri, saldırgan bilgisinin karar bileşeninden ayrılması, hata durumları ve kalite hedefleri.</li>
+<li><b>Bölüm 4 (YKE'nin Yapısal Tasarımı):</b> 12 bileşen (SC-01…SC-12), hazır kullanılan ve ekip tarafından geliştirilen modüller, çalıştırma akışı ve 8 arayüz (IF-01…IF-08).</li>
+<li><b>Bölüm 5 (YKE Detaylı Planı):</b> Her bileşenin tasarımı, karşıladığı SRS gereksinimleri, durumu, kaynak kullanımı, çalıştırılması ve davranışı; deneylerde kullanılan temel ayarlar.</li>
+<li><b>Bölüm 6 (Gereksinimlerin İzlenebilirliği):</b> Test vakaları, SRS gereksinimlerinin bileşen ve testlerle eşleştirilmesi, saldırı ve diğer test sonuçları, karşılığı eksik kalan gereksinimler.</li>
+<li><b>Bölüm 7 (Notlar):</b> Terimler, kanıt türleri, varsayımlar ve sınırlamalar.</li>
+<li><b>Bölüm 8 (Ekler):</b> İntihal beyanı.</li>
+</ul>
+<p><b>Kanıt Sınıflarının Ayrımı (Docker Geçmiş Sonuçları ve ns-3 Doğrulama Sonuçları):</b></p>
+<p>Bu projede iki farklı kanıt sınıfı birbirinden açıkça ayrılmaktadır:</p>
+<ol>
+<li><b>Docker Geçmiş Sonuçları (Ön Prototip / Uygulama Katmanı Kanıtı):</b> 5 düğümlü Docker UDP ortamında yapılan 189 canlı koşu ve sentetik simülatördeki ek değerlendirmelerden elde edilen Fuzzy-MAPPO karşılaştırma sonuçları; karar algoritmasının mantığını, eğitim–çıkarım tutarlılığını ve saldırı senaryolarında (özellikle Blackhole) göreli iyileşmeyi gösteren <b>ön fizibilite kanıtıdır</b>. Kablosuz PHY/MAC, girişim ve hareketlilik içermediği için kablosuz ağ doğrulaması yerine geçmez.</li>
+<li><b>ns-3 Doğrulama Sonuçları (Birincil Sistem Doğrulama Kanıtı):</b> Test Ortamı ve ns-3.47 üzerinde 802.11 PHY/MAC, hareketlilik, enerji tüketimi, pasif güven ve eşleştirilmiş referans protokoller (<i>AODV, OLSR, Rastgele, Greedy ETX</i>) altında üretilen sonuçlar, SRS gereksinimlerinin ne ölçüde karşılandığını gösteren <b>birincil doğrulama kanıtı</b> sınıfını oluşturur.</li>
+</ol>
+</div>
+
+<h2>C. Bölüm 2 – İlgili Dokümanlar</h2>
+<p class="yer">C1 · Giriş paragrafı (s.14) – paragrafın tamamını değiştirin</p>
+<p class="eski">Eski: “… Geliştirilen algoritma, ns-3'e taşımadan önce yapılan ön çalışmanın raporlarını yalnızca tasarımın nasıl geliştiği gösterilmek için listelenmiştir; …” (cümle bozuktu)</p>
+<div class="yeni"><p>Bu bölümde SDD'yi hazırlarken yararlanılan ve metin içinde adı geçen belgeler listelenmiştir. Belgeler üç gruba ayrılmıştır: projenin kendi belgeleri, kullanılan araçların resmî belgeleri ve yöntemlerin dayandırıldığı akademik kaynaklar. Algoritmanın ns-3'e taşınmasından önce yapılan ön çalışmanın raporları yalnızca tasarımın nasıl geliştiğini göstermek için listelenmiştir; bu raporlar ns-3 test sonuçlarıyla aynı ağırlıkta bir kanıt olarak kullanılmamıştır.</p></div>
+
+<p class="yer">C2 · Tablo 2.1 (s.14) – tablonun sonuna iki satır ekleyin</p>
+<p class="not">Sürüm sütununa belgelerin gerçek tarihini yazın; ben tarihleri bilmediğim için “2026” yazdım.</p>
+<table>
+<tr><th style="width:8%">No</th><th style="width:33%">Belge</th><th style="width:15%">Sürüm</th><th style="width:18%">Dokümanın Yeri</th><th>Kullanım Amacı</th></tr>
+<tr class="a"><td class="c">[D10]</td><td class="c">BM495 Proje Planı</td><td class="c">2026</td><td class="c">Proje ekibi</td><td class="c">Proje kapsamı ve iş planı</td></tr>
+<tr><td class="c">[D11]</td><td class="c">BM495 Literatür Taraması</td><td class="c">2026</td><td class="c">Proje ekibi</td><td class="c">Yöntem seçiminin dayandığı çalışmalar</td></tr>
+</table>
+
+<p class="yer">C3 · Akademik kaynaklar (s.15) – üç kaynağın satırını değiştirin</p>
+<div class="yeni">
+<p>Jang, J.-S. R. (1993). ANFIS: Adaptive-network-based fuzzy inference system. IEEE Transactions on Systems, Man, and Cybernetics, 23(3), 665–685. https://doi.org/10.1109/21.256541</p>
+<p>Mamdani, E. H., &amp; Assilian, S. (1975). An experiment in linguistic synthesis with a fuzzy logic controller. International Journal of Man-Machine Studies, 7(1), 1–13. https://doi.org/10.1016/S0020-7373(75)80002-2</p>
+<p>Takagi, T., &amp; Sugeno, M. (1985). Fuzzy identification of systems and its applications to modeling and control. IEEE Transactions on Systems, Man, and Cybernetics, SMC-15(1), 116–132. https://doi.org/10.1109/TSMC.1985.6313399</p>
+</div>
+
+<h2>D. Bölüm 3 – YKE Çapında Tasarım Kararları</h2>
+<p class="yer">D1 · 3.2, ilk madde “Yönlendirme ve bulanık mantık bileşeninin dili” (s.18) – son cümleyi değiştirin</p>
+<p class="eski">Eski: “Python'da bir kararın ortalama süresi 0,095 ms olduğundan, bu tercih simülasyonu yavaşlatmamaktadır.”</p>
+<div class="yeni"><p>Python'da bir kararın ortalama süresi 0,095 ms olduğundan (bütün ns-3 kampanyalarındaki yaklaşık 692 000 Fuzzy-MAPPO kararının ortalaması), bu tercih simülasyonu yavaşlatmamaktadır.</p></div>
+
+<p class="yer">D2 · 3.2, “Python–ns-3 bağlantısının doğrulanması” maddesi (s.19) – üçüncü cümleyi değiştirin</p>
+<p class="eski">Eski: “Bir düğümün karar süresi 0,081 0,093 ms arasında kalmıştır.”</p>
+<div class="yeni"><p>Ölçeklenebilirlik ölçümünde (P04) bir düğümün ortalama karar süresi 10, 20 ve 50 düğümde 0,081–0,093 ms arasında kalmıştır.</p></div>
+
+<p class="yer">D3 · 3.2, “Ana yöntemin Fuzzy-MAPPO olarak seçilmesi” paragrafı (s.19) – paragrafın tamamını değiştirin</p>
+<p class="not">Değişenler: “saldırı koşullarında” yerine “Blackhole ve Grayhole koşularında” yazıldı, “Elmas” küçük harfle yazıldı, enerji karşılaştırması ve son cümle netleştirildi. Diğer maddelerle aynı görünmesi için bu paragrafı madde işaretli (●) yapın.</p>
+<div class="yeni"><p><b>Ana yöntemin Fuzzy-MAPPO olarak seçilmesi:</b> 189 Docker koşusunda Fuzzy-MAPPO ve MAPPO v1 sırasıyla %89,5 ve %86,9; Blackhole ve Grayhole koşularında %74,4 ve %63,3 teslim oranı sağlamıştır. MAPPO v1, bir ağda Blackhole altında hiç paket teslim edememiştir. ns-3'teki elmas ağda MAPPO v1, güven mekanizmasından bağımsız olarak saldırı öncesinde de dürüst komşuyu seçtiğinden daha başarılıdır (Tablo 6.3). Ancak 10 düğümlü Ağ 2'de bir tohumda %54,5'e düşerken Fuzzy-MAPPO tüm tohumlarda %100 teslim sağlamıştır (Şekil 6.1). Açıklanabilir kararları, güvenlik bilgisini karara bağlayan risk kapısı ve düşük enerji tüketimi (zincir ağda 99,4 J; MAPPO v1 ve yalnız bulanık mantık 100,4 J) nedeniyle Fuzzy-MAPPO ana yöntem olarak korunmuştur. Ancak ns-3 sonuçları Fuzzy-MAPPO'nun MAPPO v1'den üstün olduğunu göstermemektedir.</p></div>
+
+<p class="yer">D4 · 3.4.4, “Performans” maddesi (s.24) – maddenin tamamını değiştirin</p>
+<div class="yeni"><p><b>Performans:</b> Bir kararın süresi, karar aralığı olan 0,1 saniyenin çok altında kalmalıdır. Bütün kampanyalarda ölçülen ortalama karar süresi 0,095 ms, koşu başına 95. yüzdelik değerlerin ortalaması 0,188 ms'dir.</p></div>
+
+<h2>E. Bölüm 4 – YKE'nin Yapısal Tasarımı</h2>
+<p class="yer">E1 · Bölüm 4 giriş, ikinci paragraf (s.25) – dil düzeltmesi</p>
+<p><span class="eski">“…en çok dikkat edilen kural, her düğüm yalnızca kendi gördüğü bilgilerle karar vermesidir.”</span> → <b>“…en çok dikkat edilen kural, her düğümün yalnızca kendi gördüğü bilgilerle karar vermesidir.”</b></p>
+
+<p class="yer">E2 · Tablo 4.1 (s.26) – tablonun tamamını bununla değiştirin</p>
+<p class="not">Değişenler: SRS sütunu Bölüm 5 ve Tablo 6.2 ile aynı yapıldı. SC-07'nin adı “Fuzzy-MAPPO karar bileşeni” oldu. SC-12'nin görevine ekip politikaları eklendi. SC-05 ve SC-06 sizin yaptığınız gibi “Kısmen” olarak kaldı.</p>
+{{T5}}
+<div class="yeni"><p>Tablo 4.1 – Sistem bileşenleri ve görevleri</p></div>
+
+<p class="yer">E3 · Tablo 4.2 (s.27) – tablonun tamamını bununla değiştirin</p>
+<p class="not">Değişenler: SC-11 satırına JSONL eklendi. Eksik olan SC-12 satırı eklendi.</p>
+{{T6}}
+
+<p class="yer">E4 · Şekil 4.1 (s.28) – resmi değiştirin</p>
+<p>Eski resmi silip şu dosyayı ekleyin: <b>reports/sdd_gorseller/sekil_4_1_bilesenler_v2.png</b> (Google Docs: Ekle → Resim → Bilgisayardan yükle). Yeni şekilde “entegrasyon aşamasında” ifadesi kaldırıldı, renklerin açıklaması eklendi ve bileşen adları Tablo 4.1 ile aynı yapıldı (SC-06 Bulanık mantık, SC-07 Fuzzy-MAPPO, SC-10 Saldırgan düğüm modülleri, SC-11 Ölçüm ve kayıt, SC-12 Karşılaştırma yöntemleri).</p>
+
+<p class="yer">E5 · 4.3 Arayüz Tasarımı, ilk paragraf (s.31) – dil düzeltmesi</p>
+<p><span class="eski">“…çünkü iki tarafı birbirinden bağımsız geliştirilmesini…”</span> → <b>“…çünkü iki tarafın birbirinden bağımsız geliştirilmesini…”</b></p>
+
+<p class="yer">E6 · Tablo 4.4, IF-02 satırı, “Hata Durumu” hücresi (s.32)</p>
+<p><span class="eski">“ns-3 de ayarları ayrıca kontrol eder”</span> → <b>“ns-3'te ayarlar ayrıca kontrol edilir”</b></p>
+
+<h2>F. Bölüm 5 – YKE Detaylı Planı</h2>
+<p class="yer">F1 · Başlıklar (s.35–38) ve İçindekiler</p>
+<ul>
+<li><span class="eski">5.6 SC-06 Bulanık Mantık Modülü</span> → <b>5.6 SC-06 Bulanık Mantık Bileşeni</b></li>
+<li><span class="eski">5.7 MAPPO Karar Modülü</span> → <b>5.7 SC-07 Fuzzy-MAPPO Karar Bileşeni</b></li>
+<li><span class="eski">5.8 Hibrit Karar Birleştirici</span> → <b>5.8 SC-08 Hibrit Karar Birleştirici</b></li>
+<li><span class="eski">5.11 Ölçüm ve Kayıtlar</span> → <b>5.11 SC-11 Ölçüm ve Kayıt</b></li>
+<li><span class="eski">5.12 Karşılaştırma Yöntemleri</span> → <b>5.12 SC-12 Karşılaştırma Yöntemleri</b></li>
+</ul>
+<p class="yer">F2 · “b. SRS” satırları – aşağıdaki hücreleri değiştirin (5.3, 5.10 ve 5.12 aynı kalır)</p>
+<table>
+<tr><th style="width:18%">Alt bölüm</th><th>Yeni “b. SRS” hücresi</th></tr>
+<tr><td>5.1 SC-01</td><td>1.1.1, 1.1.7, 1.2.1, 1.3.5, 1.6, 1.10.4</td></tr>
+<tr class="a"><td>5.2 SC-02</td><td>1.1.1, 1.2.1, 1.3.3, 1.9</td></tr>
+<tr><td>5.4 SC-04</td><td>1.1.1, 1.1.2, 1.1.4, 1.1.6, 1.2.2, 1.4.1, 1.5.1, 1.5.2, 1.7.2, 1.8.4</td></tr>
+<tr class="a"><td>5.5 SC-05</td><td>1.1.2, 1.1.5, 1.2.2, 1.2.8, 1.4.4, 1.5.5, 1.8.2, 1.8.3</td></tr>
+<tr><td>5.6 SC-06</td><td>1.1.2, 1.2.5, 1.4.1, 1.4.2, 1.5.3, 1.8.2</td></tr>
+<tr class="a"><td>5.7 SC-07</td><td>1.1.2, 1.1.7, 1.2.6, 1.2.9, 1.5.4, 1.12</td></tr>
+<tr><td>5.8 SC-08</td><td>1.1.2, 1.2.7, 1.2.8, 1.4.2, 1.4.3, 1.7.2, 1.8.4, 1.12</td></tr>
+<tr class="a"><td>5.9 SC-09</td><td>1.1.2, 1.1.6, 1.2.3, 1.2.4, 1.4.3, 1.4.5, 1.5.6, 1.7.1, 1.10.4</td></tr>
+<tr><td>5.11 SC-11</td><td>1.1.3, 1.1.7, 1.2.4, 1.2.9, 1.2.10, 1.3.6, 1.4.6, 1.5.7, 1.7.3, 1.8.1, 1.8.5, 1.10.2</td></tr>
+</table>
+
+<p class="yer">F3 · 5.2, “c. Durum” hücresi (s.33)</p>
+<div class="yeni"><p>Test edildi. Testler sırasında karşılaşılan bir simülasyon hatası için “adres tablolarını baştan doldurma” (statik ARP) seçeneği eklendi (Bölüm 7.3).</p></div>
+
+<p class="yer">F4 · 5.5, “c. Durum” ve “d. Kaynak” hücreleri (s.35)</p>
+<p class="not">Tablo 4.1'de SC-05'i “Kısmen” yaptığınız için burası da “Kısmen” olmalı.</p>
+<div class="yeni"><p><b>c. Durum:</b> Kısmen. Kararlı bir zincirde dürüst komşu 0,99, Grayhole komşu 0,70 ve Blackhole komşu 0,04 güven skoru aldı; saldırı bitince skor yeniden 0,99'a çıktı. Grayhole'ün oluşturduğu 0,70 değeri risk kuralında “yüksek risk” sayılmıyor (Bölüm 6.5). Yanlış alarm oranı Bölüm 6.4.5'te verilmiştir.</p>
+<p><b>d. Kaynak:</b> Bağlantı başına en çok 4096 kayıt.</p></div>
+
+<p class="yer">F5 · 5.6, “c. Durum” hücresi (s.35)</p>
+<div class="yeni"><p>Kısmen. Python'daki bulanık mantık kodunun, ilk geliştirdiğimiz JavaScript sürümüyle 200 rastgele durumda aynı sonucu verdiğini (fark 10⁻¹⁵ düzeyinde) kontrol ettik. Risk kurallarının eşikleri Grayhole'ün oluşturduğu 0,70 güven skorunu “yüksek risk” saymıyor; eşiklerin ns-3 güven skorlarına göre yeniden ayarlanması gerekiyor (Bölüm 6.5).</p></div>
+
+<p class="yer">F6 · 5.7, “c. Durum” ve “d. Kaynak” hücreleri (s.36)</p>
+<div class="yeni"><p><b>c. Durum:</b> Test edildi. ns-3 içinde 6 + 10 bölümlük eğitim yapıldı (önce 10 düğümlü Ağ 1'de, sonra elmas ağda, ikisinde de Blackhole altında). Her bölümün sonunda model dosyası, sürüm numarası ve parmak izi (SHA-256) kaydedildi ve kaydedilen modelin yeniden yüklendiğinde aynı sonucu verdiği doğrulandı.</p>
+<p><b>d. Kaynak:</b> Bir kararın süresi ortalama 0,095 ms; koşu başına 95. yüzdelik değerlerin ortalaması 0,188 ms.</p></div>
+
+<p class="yer">F7 · 5.11 “e. Çalıştırma” ve 5.12 “d. Kaynak” hücreleri (s.38)</p>
+<p>5.11 e: <span class="eski">“Her deney için JSON ve CSV dosyası; …”</span> → <b>“Her deney için JSON, CSV ve JSONL dosyaları; ortalama ve standart sapmalar.”</b></p>
+<p>5.12 d: <span class="eski">“–-”</span> → <b>“Ek kaynak gerektirmez.”</b></p>
+
+<p class="yer">F8 · Tablo 5.1, “Deney süresi” satırı (s.39)</p>
+<div class="yeni"><p>30 saniye (saldırı 10–20 s (TC-05), 10,5–22,5 s veya 8–28 s arasında)</p></div>
+
+<h2>G. Bölüm 6 – Gereksinimlerin İzlenebilirliği</h2>
+<p class="yer">G1 · Bölüm 6 giriş paragrafı (s.40) – paragrafın tamamını değiştirin</p>
+<div class="yeni"><p>Bu bölümde SRS'teki her gereksinimin hangi bileşenle karşılandığı ve hangi testle doğrulandığı gösterilmiştir. SRS'te gereksinimlerin ayrı kodları olmadığı için gereksinimler bölüm numaralarıyla anılmıştır (örneğin SRS-1.8.1). ÖN-01 dışındaki bütün testler Linux (Ubuntu 24.04) üzerinde yapılmış, simülasyon testleri ns-3.47 ile çalıştırılmıştır. Toplam 110 test adımında 1254 kampanya koşusu yapılmıştır (TC-11…TC-13 ve P01…P09) ve bu koşuların tamamı hatasız bitmiştir. Bunlara ek olarak 12 saldırı doğrulama deneyi (TC-05), 16 hareket deneyi (TC-10), 60 güven ölçüm koşusu (P07), 3 ölçek ölçümü (P04) ve 16 eğitim bölümü (P08) çalıştırılmıştır.</p></div>
+
+<p class="yer">G2 · Tablo 6.1 (s.41) – üç hücreyi değiştirin (“Test Yöntemi” sütunu)</p>
+<ul>
+<li>NS3-TC-P04: <span class="eski">“54 deney + 3 ölçüm”</span> → <b>“54 deney + 3 ölçüm koşusu”</b></li>
+<li>NS3-TC-P07: <span class="eski">“6 durum × 10 tohum”</span> → <b>“6 durum × 10 tohum = 60 koşu”</b></li>
+<li>NS3-TC-P08: <span class="eski">“10 + 6 eğitim bölümü, 100 test deneyi”</span> → <b>“6 + 10 eğitim bölümü (Ağ 1 ve elmas ağ), 100 test deneyi”</b></li>
+</ul>
+
+<p class="yer">G3 · Tablo 6.2'nin yazısı (s.43)</p>
+<div class="yeni"><p>Tablo 6.2 – SRS gereksinimlerinin bileşenlere ve testlere bağlanması (TC = NS3-TC, P = NS3-TC-P)</p></div>
+
+<p class="yer">G4 · 6.3, üçüncü madde (s.45) – maddenin tamamını değiştirin (kalın kısım dahil)</p>
+<div class="yeni"><p><b>Grayhole altında (paketlerin yarısı atılıyor) Fuzzy-MAPPO ve yalnız bulanık mantık saldırganı fark edemedi.</b> Saldırganın güven skoru yaklaşık 0,70'te kaldı; bu değer risk kuralımızın “yüksek risk” kabul ettiği sınırın altındadır. Bu yüzden Fuzzy-MAPPO, güvensiz karşılaştırma politikası ile aynı sonucu verdi (%54,4 (±0,0)). MAPPO v1 ise %74,2 (±2,8) teslim etti; bu sonuç da güven mekanizmasından değil, modelin saldırıdan önce de dürüst komşuyu tercih etmesinden kaynaklanmaktadır. Bu, iyileştirmemiz gereken en önemli zayıflıktır (Bölüm 6.5).</p></div>
+
+<p class="yer">G5 · 6.4.1 Temel Ağlar (P01) (s.46) – paragrafın tamamını değiştirin</p>
+<div class="yeni"><p>Saldırı olmayan zincir ve elmas ağlarda, sabit ve hareketli düğümlerle, üç ekip yöntemi de paketlerin %100'ünü teslim etti. Aynı ağlarda AODV %79–99, OLSR %77–100 teslim etti. Greedy ETX ise döngüler nedeniyle sabit zincirde %31,4, hareketli zincirde %43 teslim etti (Şekil 6.3). Bu koşularda statik ARP açıktır; TC-11'deki değerler bu nedenle farklıdır (Bölüm 7.3).</p></div>
+
+<p class="yer">G6 · 6.4.5 (s.48) – ilk cümleyi değiştirin</p>
+<p class="eski">Eski: “Dürüst bir komşunun güven skorunun 0,5'in altına düşmesini “yanlış alarm” saydık.”</p>
+<div class="yeni"><p>Dürüst bir komşunun güven skorunun 0,5'in altına düşmesini “yanlış alarm” saydık; yalnızca güvenilirliği 0,3 ve üzeri olan ölçümler hesaba katıldı.</p></div>
+
+<p class="yer">G7 · Şekil 6.5'in yazısının hemen altına yeni paragraf ekleyin (s.48)</p>
+<p class="not">Kayıtlardan doğrulandı: şekilde 0,5'in altındaki aykırı değerler çizilmiyor, sabit ağlarda saldırgan için hiç kanıt oluşmamış.</p>
+<div class="yeni"><p>Şekil 6.5'te kutular çeyrekler arası aralığı, çizgiler bu aralığın 1,5 katını gösterir; bunun dışındaki aykırı değerler (0,5'in altına düşen yanlış alarmlar dahil) çizilmemiştir. Sabit ağdaki Grayhole ve Blackhole senaryolarında saldırgan düğümler seçilen yolların üzerinde olmadığından saldırgan için güven kanıtı oluşmamış, bu nedenle şekilde saldırgan kutusu yer almamıştır.</p></div>
+
+<p class="yer">G8 · 6.4.6 ns-3 İçinde Eğitim (P08) (s.49) – paragrafın tamamını değiştirin</p>
+<div class="yeni"><p>PyTorch ile yazdığımız eğitim hattı, modeli ns-3 deneyleri üzerinden eğitti. Önce 10 düğümlü Ağ 1'de Blackhole altında 6 bölüm eğitim yapıldı; bu ağda saldırgan seçilen yolların üzerinde olmadığından bütün bölümlerde teslim oranı %100 oldu ve model öğrenecek bir saldırı durumu görmedi. Ardından elmas Blackhole ağında 10 bölüm eğitim yapıldı (eğitim tohumları 1001–1010). Her bölümden sonra model kaydedildi, parmak izi (SHA-256) alındı ve kaydedilen model yeniden yüklendiğinde aynı kararları verdiği doğrulandı. Elmas ağdaki eğitim sırasında modelin denemeler yaparak paketlerin %82–100'ünü teslim ettiği görüldü. Ancak testte (tohum 42–51) ek eğitim almış model, eski modelle aynı sonucu verdi. Daha uzun eğitim ve daha iyi bir ödül tasarımı gerekiyor.</p></div>
+
+<p class="yer">G9 · 6.5, “Yanlış alarm” ve “Eski betikler” maddeleri (s.49) – iki maddeyi değiştirin</p>
+<div class="yeni">
+<p><b>Yanlış alarm:</b> Yoğun trafikte (%7,8) ve hızlı hareketli Blackhole senaryosunda (%5,7) dürüst komşuların bir kısmı düşük güven aldı. Kanıt eşiğinin ayarlanması gerekiyor.</p>
+<p><b>Eski betikler:</b> Geliştirmenin ilk aşamasından kalan üç deneme betiği çalışmadı. Bu betikler artık kullanılmayan bir programa veya eski bir mesaj biçimine dayanıyor; güncel sistemi test etmiyorlar.</p>
+</div>
+
+<h2>H. Bölüm 7 – Notlar</h2>
+<p class="yer">H1 · Tablo 7.1 (s.50) – “ns-3” satırının altına yeni satır ekleyin</p>
+<table>
+<tr><th style="width:28%">Terim</th><th>Anlamı</th></tr>
+<tr class="a"><td>Test Ortamı</td><td>Bu belgede MANET-Lab simülasyon ve deney altyapısı için kullanılan ad.</td></tr>
+</table>
+<p class="yer">H2 · Tablo 7.2, “ns-3 doğrulaması” satırı, “Projedeki Yeri” hücresi (s.51)</p>
+<div class="yeni"><p>Bu belgenin asıl kanıtı: 110 test adımı, 1254 kampanya koşusu ve ek ölçüm/eğitim koşuları (Bölüm 6)</p></div>
+<p class="yer">H3 · 7.3, ARP maddesi (s.51) – küçük düzeltme</p>
+<p><span class="eski">“TC-11–13 testlerinde”</span> → <b>“TC-11…TC-13 testlerinde”</b></p>
+
+<h2>I. Biçim (isteğe bağlı)</h2>
+<ul>
+<li>Düzeltilmiş PDF'te bütün tablo ve şekil yazıları aynı biçimde yazıldı: “Tablo X.Y – Büyük harfle başlayan, gerisi küçük harf”. Örneğin “Tablo 4.1 - Sistem Bileşenleri ve Görevleri” → “Tablo 4.1 – Sistem bileşenleri ve görevleri”.</li>
+<li>Tablo ve şekil yazılarında kısa çizgi (-) yerine uzun çizgi (–) kullanıldı.</li>
+<li>Düzeltilmiş PDF'e sayfa altı numarası eklendi (kapakta yok). Google Docs'ta: Ekle → Sayfa numaraları.</li>
+<li>Liste sayfasının başlığı şablondaki gibi “ÇİZELGELERİN LİSTESİ” olarak bırakıldı; tablo yazılarında “Tablo” kullanılmaya devam edildi.</li>
+</ul>
+</body>
+</html>

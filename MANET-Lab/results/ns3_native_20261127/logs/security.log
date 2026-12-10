@@ -1,0 +1,13 @@
+[PASS] Forwarding security: none p=0.5 static eligible=0 dropped=0 ratio=None pending=0
+[PASS] Forwarding security: blackhole p=0.5 static eligible=244 dropped=244 ratio=1.0 pending=0
+[PASS] Forwarding security: grayhole p=0.0 static eligible=244 dropped=0 ratio=0.0 pending=0
+[PASS] Forwarding security: grayhole p=0.25 static eligible=244 dropped=69 ratio=0.2827868852459016 pending=0
+[PASS] Forwarding security: grayhole p=0.5 static eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+[PASS] Forwarding security: grayhole p=0.75 static eligible=244 dropped=191 ratio=0.7827868852459017 pending=0
+[PASS] Forwarding security: grayhole p=1.0 static eligible=244 dropped=244 ratio=1.0 pending=0
+[PASS] Forwarding security: grayhole p=0.5 static eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+[PASS] Forwarding security: grayhole p=0.5 static eligible=345 dropped=192 ratio=0.5565217391304348 pending=0
+[PASS] Forwarding security: grayhole p=0.5 random_waypoint eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+[PASS] Forwarding security: grayhole p=0.5 random_walk eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+[PASS] Forwarding security: grayhole p=0.5 gauss_markov eligible=244 dropped=143 ratio=0.5860655737704918 pending=0
+ALL 12 SECURITY INTEGRATION RUNS PASSED

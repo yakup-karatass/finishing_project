@@ -1,0 +1,21 @@
+aodv seed 42 received 581/585 foreground and 1953/1953 background packets
+olsr seed 42 received 450/585 foreground and 1842/1953 background packets
+random_routing seed 42 received 341/585 foreground and 158/1953 background packets
+etx_routing seed 42 received 0/585 foreground and 0/1953 background packets
+aodv seed 43 received 581/585 foreground and 1953/1953 background packets
+olsr seed 43 received 406/585 foreground and 1602/1953 background packets
+random_routing seed 43 received 463/585 foreground and 1088/1953 background packets
+etx_routing seed 43 received 7/585 foreground and 0/1953 background packets
+aodv seed 44 received 581/585 foreground and 1953/1953 background packets
+olsr seed 44 received 455/585 foreground and 1886/1953 background packets
+random_routing seed 44 received 527/585 foreground and 1154/1953 background packets
+etx_routing seed 44 received 281/585 foreground and 382/1953 background packets
+aodv seed 45 received 581/585 foreground and 1953/1953 background packets
+olsr seed 45 received 441/585 foreground and 1768/1953 background packets
+random_routing seed 45 received 536/585 foreground and 1332/1953 background packets
+etx_routing seed 45 received 581/585 foreground and 1953/1953 background packets
+aodv seed 46 received 571/585 foreground and 1953/1953 background packets
+olsr seed 46 received 459/585 foreground and 1917/1953 background packets
+random_routing seed 46 received 543/585 foreground and 1177/1953 background packets
+etx_routing seed 46 received 111/585 foreground and 59/1953 background packets
+NS-3 BACKGROUND TRAFFIC ACCOUNTING VERIFIED FOR 40 TRIALS

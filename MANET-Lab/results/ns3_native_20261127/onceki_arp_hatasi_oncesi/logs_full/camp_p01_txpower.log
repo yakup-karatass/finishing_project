@@ -1,0 +1,22 @@
+Campaign scenario: chain_txpower
+etx_routing seed=42 completed
+team_fmappo seed=42 completed
+team_fuzzy_only seed=42 completed
+team_mappo_v1 seed=42 completed
+etx_routing seed=43 completed
+team_fmappo seed=43 completed
+team_fuzzy_only seed=43 completed
+team_mappo_v1 seed=43 completed
+etx_routing seed=44 completed
+team_fmappo seed=44 completed
+team_fuzzy_only seed=44 completed
+team_mappo_v1 seed=44 completed
+etx_routing seed=45 completed
+team_fmappo seed=45 completed
+team_fuzzy_only seed=45 completed
+team_mappo_v1 seed=45 completed
+etx_routing seed=46 completed
+team_fmappo seed=46 completed
+team_fuzzy_only seed=46 completed
+team_mappo_v1 seed=46 completed
+JSON and CSV results: /home/manet/projects/MANET-Lab/results/ns3_native_20261127/campaigns/p01_txpower/chain_txpower

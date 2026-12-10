@@ -1,0 +1,1 @@
+10-node benchmark, topology seed 42, range 80 m seed=43 nodes=10 wall=2.7s step_p95=8.48ms decide_mean=0.091ms hello/node/s=1.00 samples=42 pdr=0.41025641025641024

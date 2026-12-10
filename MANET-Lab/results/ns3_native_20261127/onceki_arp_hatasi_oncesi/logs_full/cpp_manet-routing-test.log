@@ -1,0 +1,166 @@
+N0 IP: 10.1.0.1 Interface: 1
+N1 IP: 10.1.0.2 Interface: 1
+N2 IP: 10.1.0.3 Interface: 1
+N3 IP: 10.1.0.4 Interface: 1
+
+[t=0] ROUTE A: N0 -> N1 -> N3
+
+========================================
+Time: 2.00 s
+Attempted: 25 | Accepted: 25 | Rejected: 0 | Received: 25
+Node    Output      Forwarded   Delivered   No Route    
+N0      25          0           0           0           
+N1      0           25          0           0           
+N2      0           0           0           0           
+N3      0           0           25          0           
+
+========================================
+Time: 4.00 s
+Attempted: 74 | Accepted: 74 | Rejected: 0 | Received: 74
+Node    Output      Forwarded   Delivered   No Route    
+N0      74          0           0           0           
+N1      0           74          0           0           
+N2      0           0           0           0           
+N3      0           0           74          0           
+
+========================================
+Time: 6.00 s
+Attempted: 123 | Accepted: 123 | Rejected: 0 | Received: 123
+Node    Output      Forwarded   Delivered   No Route    
+N0      123         0           0           0           
+N1      0           123         0           0           
+N2      0           0           0           0           
+N3      0           0           123         0           
+
+========================================
+Time: 8.00 s
+Attempted: 171 | Accepted: 171 | Rejected: 0 | Received: 171
+Node    Output      Forwarded   Delivered   No Route    
+N0      171         0           0           0           
+N1      0           171         0           0           
+N2      0           0           0           0           
+N3      0           0           171         0           
+
+[t=10.00] ROUTE B: N0 -> N2 -> N3
+
+========================================
+Time: 10.00 s
+Attempted: 220 | Accepted: 220 | Rejected: 0 | Received: 220
+Node    Output      Forwarded   Delivered   No Route    
+N0      220         0           0           0           
+N1      0           220         0           0           
+N2      0           0           0           0           
+N3      0           0           220         0           
+
+========================================
+Time: 12.00 s
+Attempted: 269 | Accepted: 269 | Rejected: 0 | Received: 269
+Node    Output      Forwarded   Delivered   No Route    
+N0      269         0           0           0           
+N1      0           220         0           0           
+N2      0           49          0           0           
+N3      0           0           269         0           
+
+========================================
+Time: 14.00 s
+Attempted: 318 | Accepted: 318 | Rejected: 0 | Received: 318
+Node    Output      Forwarded   Delivered   No Route    
+N0      318         0           0           0           
+N1      0           220         0           0           
+N2      0           98          0           0           
+N3      0           0           318         0           
+
+========================================
+Time: 16.00 s
+Attempted: 367 | Accepted: 367 | Rejected: 0 | Received: 367
+Node    Output      Forwarded   Delivered   No Route    
+N0      367         0           0           0           
+N1      0           220         0           0           
+N2      0           147         0           0           
+N3      0           0           367         0           
+
+========================================
+Time: 18.00 s
+Attempted: 416 | Accepted: 416 | Rejected: 0 | Received: 415
+Node    Output      Forwarded   Delivered   No Route    
+N0      416         0           0           0           
+N1      0           220         0           0           
+N2      0           196         0           0           
+N3      0           0           415         0           
+
+[t=20.00] SOURCE ROUTE REMOVED
+
+========================================
+Time: 20.00 s
+Attempted: 464 | Accepted: 464 | Rejected: 0 | Received: 464
+Node    Output      Forwarded   Delivered   No Route    
+N0      464         0           0           0           
+N1      0           220         0           0           
+N2      0           244         0           0           
+N3      0           0           464         0           
+
+========================================
+Time: 22.00 s
+Attempted: 513 | Accepted: 464 | Rejected: 49 | Received: 464
+Node    Output      Forwarded   Delivered   No Route    
+N0      464         0           0           49          
+N1      0           220         0           0           
+N2      0           244         0           0           
+N3      0           0           464         0           
+
+========================================
+Time: 24.00 s
+Attempted: 562 | Accepted: 464 | Rejected: 98 | Received: 464
+Node    Output      Forwarded   Delivered   No Route    
+N0      464         0           0           98          
+N1      0           220         0           0           
+N2      0           244         0           0           
+N3      0           0           464         0           
+
+[t=25.00] ROUTE A: N0 -> N1 -> N3
+
+========================================
+Time: 26.00 s
+Attempted: 611 | Accepted: 489 | Rejected: 122 | Received: 489
+Node    Output      Forwarded   Delivered   No Route    
+N0      489         0           0           122         
+N1      0           245         0           0           
+N2      0           244         0           0           
+N3      0           0           489         0           
+
+========================================
+Time: 28.00 s
+Attempted: 660 | Accepted: 538 | Rejected: 122 | Received: 538
+Node    Output      Forwarded   Delivered   No Route    
+N0      538         0           0           122         
+N1      0           294         0           0           
+N2      0           244         0           0           
+N3      0           0           538         0           
+
+========================================
+FINAL ROUTING TEST RESULTS
+========================================
+Route A received packets: 220
+Route B received packets: 244
+No-route phase received packets: 0
+Restored route received packets: 98
+
+Application attempts: 684
+Socket accepted: 562
+Socket rejected: 122
+Packets delivered: 562
+Payload bytes delivered: 287744
+Application delivery ratio: 82.16%
+
+VALIDATION
+[PASS] Route A delivered packets
+[PASS] Route A used N1
+[PASS] Route B delivered packets
+[PASS] Route B used N2
+[PASS] Route removal stopped delivery
+[PASS] Missing route rejected UDP sends
+[PASS] Route restoration resumed delivery
+[PASS] Restored route used N1
+[PASS] Application packet accounting is correct
+
+CUSTOM ROUTING TEST PASSED

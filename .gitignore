@@ -45,3 +45,17 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Agent state and scratch folders
+.omc/
+tmp/
+.pytest_cache/
+
+# ns-3 test evidence is kept, logs included
+!MANET-Lab/results/**/*.log
+
+# Signed SDD files stay local: this repository is public (unsigned copies are tracked)
+reports/BM495_PROJE_SDD_*.pdf
+reports/SDD_Raporu.pdf
+reports/SDD_Raporu_Duzeltilmis.pdf
+reports/SDD_Raporu_Duzeltilmis.docx

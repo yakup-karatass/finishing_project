@@ -1,0 +1,133 @@
+
+========================================
+ALGORITHM: AODV
+========================================
+t=0.10s | Sent=0 | Received=0 | PDR=N/A | Goodput=0.000
+t=5.10s | Sent=2 | Received=0 | PDR=0.000 | Goodput=0.000
+t=10.10s | Sent=124 | Received=101 | PDR=81.452 | Goodput=40.960
+t=15.10s | Sent=246 | Received=223 | PDR=90.650 | Goodput=60.491
+t=20.10s | Sent=368 | Received=345 | PDR=93.750 | Goodput=70.304
+t=25.10s | Sent=490 | Received=467 | PDR=95.306 | Goodput=76.208
+
+FINAL RESULTS
+Algorithm: AODV
+Native routing: True
+Time: 30.0
+Sent: 585
+Received: 562
+Dropped: 23
+PDR: 96.06837606837607
+Goodput: 76.73173333333334
+Delay: 5.294016072953736
+Metrics samples: 31
+
+[PASS] AODV completed successfully
+
+========================================
+ALGORITHM: OLSR
+========================================
+t=0.10s | Sent=0 | Received=0 | PDR=N/A | Goodput=0.000
+t=5.10s | Sent=2 | Received=2 | PDR=100.000 | Goodput=1.606
+t=10.10s | Sent=124 | Received=124 | PDR=100.000 | Goodput=50.288
+t=15.10s | Sent=246 | Received=246 | PDR=100.000 | Goodput=66.730
+t=20.10s | Sent=368 | Received=368 | PDR=100.000 | Goodput=74.991
+t=25.10s | Sent=490 | Received=490 | PDR=100.000 | Goodput=79.962
+
+FINAL RESULTS
+Algorithm: OLSR
+Native routing: True
+Time: 30.0
+Sent: 585
+Received: 585
+Dropped: 0
+PDR: 100.0
+Goodput: 79.872
+Delay: 1.8088371094017095
+Metrics samples: 31
+
+[PASS] OLSR completed successfully
+
+========================================
+ALGORITHM: Random Routing
+========================================
+t=0.10s | Sent=0 | Received=0 | PDR=N/A | Goodput=0.000
+t=5.10s | Sent=2 | Received=2 | PDR=100.000 | Goodput=1.606
+t=10.10s | Sent=124 | Received=124 | PDR=100.000 | Goodput=50.288
+t=15.10s | Sent=246 | Received=246 | PDR=100.000 | Goodput=66.730
+t=20.10s | Sent=368 | Received=368 | PDR=100.000 | Goodput=74.991
+t=25.10s | Sent=490 | Received=490 | PDR=100.000 | Goodput=79.962
+
+FINAL RESULTS
+Algorithm: Random Routing
+Native routing: False
+Time: 30.0
+Sent: 585
+Received: 585
+Dropped: 0
+PDR: 100.0
+Goodput: 79.872
+Delay: 1.8225771025641027
+Metrics samples: 31
+Applied actions: 900
+Action batches: 300
+Application attempts: 585
+Rejected packets: 0
+
+FINAL ROUTING TABLES
+N0 | Forwarded: 0 | No route: 0
+  Destination N3 -> N2
+N1 | Forwarded: 320 | No route: 0
+  Destination N3 -> N3
+N2 | Forwarded: 265 | No route: 0
+  Destination N3 -> N3
+N3 | Forwarded: 0 | No route: 0
+
+[PASS] Random Routing completed successfully
+
+========================================
+ALGORITHM: Greedy ETX Routing
+========================================
+t=0.10s | Sent=0 | Received=0 | PDR=N/A | Goodput=0.000
+t=5.10s | Sent=2 | Received=2 | PDR=100.000 | Goodput=1.606
+t=10.10s | Sent=124 | Received=124 | PDR=100.000 | Goodput=50.288
+t=15.10s | Sent=246 | Received=246 | PDR=100.000 | Goodput=66.730
+t=20.10s | Sent=368 | Received=368 | PDR=100.000 | Goodput=74.991
+t=25.10s | Sent=490 | Received=490 | PDR=100.000 | Goodput=79.962
+
+FINAL RESULTS
+Algorithm: Greedy ETX Routing
+Native routing: False
+Time: 30.0
+Sent: 585
+Received: 585
+Dropped: 0
+PDR: 100.0
+Goodput: 79.872
+Delay: 1.803283181196581
+Metrics samples: 31
+Applied actions: 900
+Action batches: 300
+Application attempts: 585
+Rejected packets: 0
+
+FINAL ROUTING TABLES
+N0 | Forwarded: 0 | No route: 0
+  Destination N3 -> N1
+N1 | Forwarded: 585 | No route: 0
+  Destination N3 -> N3
+N2 | Forwarded: 0 | No route: 0
+  Destination N3 -> N3
+N3 | Forwarded: 0 | No route: 0
+
+[PASS] Greedy ETX Routing completed successfully
+
+========================================
+ALGORITHM INTEGRATION SUMMARY
+========================================
+Algorithm                    Sent  Received     PDR (%)     Goodput       Delay
+AODV                          585       562      96.068      76.732       5.294
+OLSR                          585       585     100.000      79.872       1.809
+Random Routing                585       585     100.000      79.872       1.823
+Greedy ETX Routing            585       585     100.000      79.872       1.803
+
+ALL ALGORITHM INTEGRATION TESTS PASSED

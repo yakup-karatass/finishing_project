@@ -1,0 +1,26 @@
+
+========================================
+Algorithm: Random Routing
+========================================
+Time: 119.99999999999746
+Sent: 2906
+Received: 213
+Dropped: 2686
+Pending: 7
+PDR (%): 7.329662766689609
+Goodput: 7.270400000000154
+Delay (ms): 412.06159624541624
+Packet accounting: OK
+
+========================================
+Algorithm: Greedy ETX Routing
+========================================
+Time: 119.99999999999746
+Sent: 2906
+Received: 0
+Dropped: 2900
+Pending: 6
+PDR (%): 0.0
+Goodput: 0.0
+Delay (ms): None
+Packet accounting: OK

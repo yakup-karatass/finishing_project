@@ -1,0 +1,37 @@
+{
+ "shared_app": true,
+ "destination_progress": true,
+ "algorithms": [
+  "aodv",
+  "olsr",
+  "random_routing",
+  "etx_routing",
+  "team_fuzzy_only",
+  "team_mappo_v1",
+  "team_fmappo"
+ ],
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "scenarios": [
+  {
+   "name": "grid10_load50_none",
+   "scenario": "../scenarios/grid10_load50_none.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_load200_none",
+   "scenario": "../scenarios/grid10_load200_none.json",
+   "range_m": 80
+  },
+  {
+   "name": "grid10_load800_none",
+   "scenario": "../scenarios/grid10_load800_none.json",
+   "range_m": 80
+  }
+ ]
+}
