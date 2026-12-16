@@ -1,0 +1,220 @@
+"""Policies compared in the RL/AI scaling experiment (numpy inference only).
+
+fz / po / v1 / fm : existing team policies, unchanged (algorithms.team_fmappo).
+fw : Fuzzy-only score on the SAME candidates rl and ai see. rl - fw is the effect
+     of learning; fw - fz is the effect of the wider candidate set alone.
+rl : Fuzzy-MAPPO with RL active. Mamdani risk/suitability are INPUTS; a 27-rule
+     ANFIS actor trained by MAPPO in ns-3 picks among every neighbour that does
+     not move away from the destination. No fuzzy pre-ranking, no fixed gate.
+ai : "Nobetci", a light recurrent policy. A GRU keeps a memory per neighbour,
+     one head estimates the attack probability, one head picks the next hop, and
+     explain() turns the estimate into a Turkish sentence.
+Every policy sees only the local observation of the deciding node.
+"""
+from __future__ import annotations
+
+import math
+import time
+from collections import deque
+
+import numpy as np
+
+from algorithms import team_fmappo as T
+
+F = 14          # features per candidate
+H = 16          # GRU memory per neighbour
+HIST = 12       # memory ticks replayed in training
+TICK_S = 0.5    # memory update period
+RULES = np.array([(r // 9, (r // 3) % 3, r % 3) for r in range(27)])
+RULE_IN = (5, 6, 7)  # risk, suitability, progress
+RISK_FLAG = 0.60
+
+
+def candidates(o):
+    """Return (node ids, feature matrix, team features) of the usable neighbours."""
+    ids, rows, feats = [], [], []
+    own_q = T.clamp(o.queue_length / (o.queue_capacity_packets or 100))
+    own_h = min(1.0, (o.estimated_hops_to_destination or 10) / 10)
+    for n in o.neighbors:
+        direct = n.node_id == o.destination_id
+        if not direct and (n.route_progress is None or n.route_progress < 0):
+            continue
+        f = T.neighbor_features(o, n, 100)
+        age = n.forwarding_observation_age_s
+        stab = n.link_stability if n.link_stability is not None else f["prr"]
+        hops = 0 if direct else (n.advertised_hops or 0)
+        ids.append(n.node_id)
+        feats.append(f)
+        rows.append((f["prr"], stab, f["queue"],
+                     n.trust_score if n.trust_score is not None else .5, n.trust_confidence or 0.0,
+                     f["risk"], f["suit"], 1.0 if direct else min(1.0, n.route_progress), min(1.0, hops / 10),
+                     float(o.previous_next_hop == n.node_id), 2 ** (-age / 2) if age is not None else 0.0,
+                     min(1.0, n.forwarding_observation_count / 150), own_q, own_h))
+    return ids, np.array(rows, dtype=np.float32).reshape(-1, F), feats
+
+
+def fuzzy_hop(o, feats):
+    """What Fuzzy-only would choose for the same observation."""
+    return max(T.select_candidates(o, list(feats)), key=lambda f: (f["suit"] * (1 - f["risk"]), -f["node_id"]))["node_id"]
+
+
+def init_params(kind, seed):
+    """Initial weights: prefer hop progress, know nothing about trust or attacks."""
+    r = np.random.default_rng(seed)
+    if kind == "rl":
+        theta = r.normal(0, .02, (27, F + 1))
+        theta[:, 1 + 7] += 2.0
+        return dict(centers=np.tile([.15, .5, .85], (3, 1)), log_sigma=np.full((3, 3), math.log(.2)), theta=theta)
+    g = lambda *s: r.normal(0, 1 / math.sqrt(s[-1]), s)
+    w = dict(Wx=g(3, H, F), Wh=g(3, H, H), bh=np.zeros((3, H)), A=g(H + F), a0=np.array(-2.0),
+             P1=g(16, H + F), p1=np.zeros(16), P2=r.normal(0, .02, 16), skip=np.zeros(F))
+    w["skip"][7] = 2.0
+    return w
+
+
+def anfis_logits(w, x):
+    phi = np.concatenate([np.ones((len(x), 1)), x], axis=1)
+    mu = np.exp(-(x[:, RULE_IN][:, :, None] - w["centers"]) ** 2 / (2 * np.exp(2 * w["log_sigma"])))
+    fire = mu[:, 0, RULES[:, 0]] * mu[:, 1, RULES[:, 1]] * mu[:, 2, RULES[:, 2]]
+    fire = fire / (fire.sum(1, keepdims=True) + 1e-9)
+    return ((fire @ w["theta"]) * phi).sum(1)
+
+
+def _sig(z):
+    return 1 / (1 + np.exp(-np.clip(z, -30, 30)))
+
+
+def gru(w, x, h):
+    z = _sig(x @ w["Wx"][0].T + h @ w["Wh"][0].T + w["bh"][0])
+    r = _sig(x @ w["Wx"][1].T + h @ w["Wh"][1].T + w["bh"][1])
+    c = np.tanh(x @ w["Wx"][2].T + (r * h) @ w["Wh"][2].T + w["bh"][2])
+    return (1 - z) * h + z * c
+
+
+def ai_heads(w, x, h):
+    """Return (next-hop logits, attack logits)."""
+    u = np.concatenate([h, x], axis=1)
+    attack = u @ w["A"] + w["a0"]
+    return np.tanh(u @ w["P1"].T + w["p1"]) @ w["P2"] + x @ w["skip"], attack
+
+
+def n_params(w):
+    return int(sum(np.size(v) for v in w.values()))
+
+
+class Policy:
+    """Decides for all (node, destination) agents of one simulation step."""
+
+    def __init__(self, kind, weights=None, sample_seed=None, blind=False):
+        self.kind, self.w, self.blind = kind, weights, blind  # blind: hide the Mamdani scores (ablation)
+        self.rng = np.random.default_rng(sample_seed) if sample_seed is not None else None
+        self.team = None
+        if kind in ("fz", "po", "v1", "fm"):
+            cls = dict(fz=T.FuzzyOnlyAlgorithm, po=T.ProgressOnlyAlgorithm, v1=T.MappoV1Algorithm, fm=T.FuzzyMappoAlgorithm)[kind]
+            self.team = cls(); self.team.initialize({"simulator_id": "ns3"}); self.team.reset()
+        self.mem, self.hist, self.next_tick, self.fallbacks = {}, {}, 0.0, 0
+
+    def decide(self, observations, keep=False):
+        """Return {agent: info}. info: hop, ids, x, and for learners logp/attack/h0/hist."""
+        out = {}
+        rows = []
+        for o in observations:
+            ids, x, feats = candidates(o)
+            if self.blind:
+                x[:, 5:7] = .5
+            info = dict(obs=o, ids=ids, x=x, feats=feats, hop=None, attack=None, logp=0.0, choice=0)
+            out[(o.node_id, o.destination_id)] = info
+            if ids:
+                rows.append(info)
+        if self.team is not None:
+            for info in out.values():
+                info["hop"] = self.team.decide(info["obs"]).routing.next_hop_id
+            self.fallbacks = self.team.fallbacks
+            return out
+        if not rows:
+            return out
+        X = np.concatenate([i["x"] for i in rows])
+        if self.kind == "fw":
+            logits, attack = X[:, 6] * (1 - X[:, 5]), None
+        elif self.kind == "rl":
+            logits, attack = anfis_logits(self.w, X), None
+        else:
+            keys = [(i["obs"].node_id, i["obs"].destination_id, n) for i in rows for n in i["ids"]]
+            zero = np.zeros(H, dtype=np.float32)
+            h = np.stack([self.mem.get(k, zero) for k in keys])
+            if observations[0].simulation_time_s >= self.next_tick - 1e-9:
+                self.next_tick = observations[0].simulation_time_s + TICK_S
+                new = gru(self.w, X, h).astype(np.float32)
+                for k, x, old, hn in zip(keys, X, h, new):
+                    self.mem[k] = hn
+                    if keep:
+                        self.hist.setdefault(k, deque(maxlen=HIST)).append((x, old))
+                h = new
+            logits, attack = ai_heads(self.w, X, h)
+        at = 0
+        for info in rows:
+            k = len(info["ids"]); z = logits[at:at + k]; o = info["obs"]
+            if attack is not None:
+                info["attack"] = _sig(attack[at:at + k])
+            at += k
+            if not np.isfinite(z).all():
+                self.fallbacks += 1
+                info["hop"] = fuzzy_hop(o, info["feats"])
+                continue
+            if o.destination_id in info["ids"]:
+                info["choice"] = info["ids"].index(o.destination_id); info["forced"] = True
+            elif self.rng is not None:
+                p = np.exp(z - z.max()); p /= p.sum()
+                info["choice"] = int(self.rng.choice(k, p=p)); info["p"] = p; info["logp"] = float(np.log(p[info["choice"]] + 1e-12))
+            else:
+                info["choice"] = int(np.argmax(z))
+            info["hop"] = info["ids"][info["choice"]]
+        return out
+
+    def history(self, info):
+        """(candidate x HIST x F inputs, tick counts, candidate x H start memory) for truncated BPTT."""
+        o = info["obs"]; k = len(info["ids"])
+        xs, cnt, h0 = np.zeros((k, HIST, F), np.float32), np.zeros(k, np.int64), np.zeros((k, H), np.float32)
+        for i, n in enumerate(info["ids"]):
+            d = self.hist.get((o.node_id, o.destination_id, n))
+            if d:
+                cnt[i] = len(d); h0[i] = d[0][1]
+                xs[i, :len(d)] = [e[0] for e in d]
+        return xs, cnt, h0
+
+    def suspicion(self, info):
+        """Per-candidate attacker flag used for detection scoring."""
+        if info["attack"] is not None:
+            return info["attack"] >= .5
+        return info["x"][:, 5] >= RISK_FLAG
+
+    def latency_ms(self, o):
+        """Wall time of one complete single-agent decision (features included)."""
+        t = time.perf_counter_ns()
+        if self.team is not None:
+            self.team.decide(o)
+        else:
+            ids, x, _ = candidates(o)
+            if ids and self.kind != "fw":
+                if self.kind == "rl":
+                    anfis_logits(self.w, x)
+                else:
+                    h = np.zeros((len(ids), H), np.float32)
+                    ai_heads(self.w, x, gru(self.w, x, h))
+        return (time.perf_counter_ns() - t) / 1e6
+
+
+def explain(info, hop_before=None):
+    """One Turkish sentence about the current decision, built from the model's own outputs."""
+    o, hop = info["obs"], info["hop"]
+    if hop is None or info["attack"] is None:
+        return f"t={o.simulation_time_s:.1f}s dugum {o.node_id}: kullanilabilir komsu yok."
+    worst = int(np.argmax(info["attack"])); p, x = info["attack"][worst], info["x"][worst]
+    text = f"t={o.simulation_time_s:.1f}s dugum {o.node_id} -> {hop} (hedef {o.destination_id})."
+    if p >= .5:
+        why = (f"iletim guveni {x[3]:.2f} (kanit {x[4]:.2f})" if x[4] >= .3 else "taze kanit yok, supheyi hafizasi tasiyor")
+        text += f" Komsu {info['ids'][worst]} icin saldiri olasiligi %{100 * p:.0f}: {why}."
+        text += " Trafik ondan uzaklastirildi." if info["ids"][worst] != hop else " Baska uygun komsu secilmedi."
+    if hop_before is not None and hop_before != hop:
+        text += f" Onceki sonraki-atlama {hop_before} idi."
+    return text
