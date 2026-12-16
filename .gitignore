@@ -59,3 +59,6 @@ reports/BM495_PROJE_SDD_*.pdf
 reports/SDD_Raporu.pdf
 reports/SDD_Raporu_Duzeltilmis.pdf
 reports/SDD_Raporu_Duzeltilmis.docx
+
+# Usta orchestration run folders
+.usta/
