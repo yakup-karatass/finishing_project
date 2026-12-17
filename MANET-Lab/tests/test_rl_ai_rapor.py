@@ -84,7 +84,7 @@ def test_full_suites_missing_median_and_zero_effect(tmp_path):
     assert "Ulaşılmadı" in html and "Fark gösterilemedi" in html
     assert "Köşeden köşeye ölçüm." in html and "72,1 / 11,3" in html
     assert 'id="uzun"' in html and 'id="olcek"' in html and "Sonucu olmayan" not in html
-    assert 6 <= html.count("<article>") <= 9
+    assert 6 <= html.count("<article>") <= 11  # long routes and scale have their own pages
 
 
 def test_print_falls_back_to_edge(tmp_path, monkeypatch):

@@ -1,11 +1,16 @@
 """MANET deneyleri için Türkçe rapor.
 
 python rapor.py --analiz DIR --out RAPOR.pdf [--yorum yorum.json]
+                [--tespit DIR] [--aodv STAB.jsonl AODV.jsonl]
+                [--dogrulama dogrulama_sonuc.json]
 
-yorum.json bir nesnedir. Her değer, bölümün sonuna eklenecek kısa bir
-düz metin paragrafıdır. Bölüm kimlikleri:
+yorum.json bir nesnedir. Bölüm kimliklerinin değeri, bölümün sonuna
+eklenecek kısa bir düz metin paragrafıdır. Bölüm kimlikleri:
 sonuc, sistem, dugum, gru, test, stabilite, hareket, tespit, gecikme, uzun,
-olcek, sinirlar. Örnek: {"sonuc": "Bu çalışma bir ön denemedir."}
+olcek, sinirlar, aodv, tespit_yeni, hafif, literatur_yorum, dogrulama, kosullar.
+literatur ise calisma, yontem, ortam, sonuc ve bizimle_fark alanlarını
+içeren nesnelerin listesidir. kosul_tablosu ise basliklar, satirlar ve
+not alanlarını içerir ve yayınların test koşullarını gösterir.
 """
 import argparse
 from base64 import b64encode
@@ -14,17 +19,20 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from statistics import fmean
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .stability import METHODS, NAMES, policy_name
+    from .stability import METHODS, NAMES, STYLES, estimate, groups, method, policy_name
 else:
-    from stability import METHODS, NAMES, policy_name
+    from stability import METHODS, NAMES, STYLES, estimate, groups, method, policy_name
 
 
 SUITES = dict(stab="Stabilite", gecikme="Yapay gecikme", uzun="Uzun rota", olcek="Ölçek")
+LABELS = {m: name.partition(" (")[0] for m, name in NAMES.items()}
+LITERATURE = ("calisma", "yontem", "ortam", "sonuc", "bizimle_fark")
 DASH = "–"
 BROWSERS = [Path("C:/Program Files/Google/Chrome/Application/chrome.exe"),
             Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"),
@@ -76,15 +84,23 @@ img { display: block; margin: auto; width: 100%; object-fit: contain }
 figcaption { margin: 2mm 0; text-align: left }
 """
 
+EXTRA_CSS = """
+.attack, .detection, .literature, #hafif table { overflow-wrap: anywhere }
+.attack, .literature { table-layout: fixed }
+.attack th:first-child, .literature th:first-child { width: 20% }
+.attack td, .attack th, .detection td, .detection th { font-size: 8.5pt; padding: 1mm }
+.attack td { white-space: pre-line }
+.detection td:first-child { width: 20% }
+"""
+
 # Leave the running header and footer at their original size if a review
 # paragraph or a wrapped table makes a page taller than the print area.
 FIT_PAGES = """<script>
 window.addEventListener('load', () => {
   for (const page of document.querySelectorAll('article')) {
     const main = page.querySelector('main');
-    const height = main.getBoundingClientRect().height;
-    const overflow = page.offsetHeight - parseFloat(getComputedStyle(page).minHeight);
-    if (overflow > 1) main.style.zoom = (height - overflow - 4) / height;
+    const limit = parseFloat(getComputedStyle(page).minHeight);
+    for (let zoom = 1; page.offsetHeight > limit + 1 && zoom > .6; main.style.zoom = zoom) zoom -= .01;
   }
 });
 </script>"""
@@ -159,13 +175,30 @@ def condition(case):
     return f"{motion} · {attack}"
 
 
-def conclusion(d):
+def confirmed(check):
+    """The confirmation may change the first choice only if it is complete."""
+    return check["karar"] if check and check["tam"] and check["karar"] in METHODS else None
+
+
+def conclusion(d, check=None):
     a = d["worst"]
     chosen, ranking, gap = a["choice"], a["ranking"], a["gap"]
     out = ('<h1>Hareketli ağlarda güvenli yönlendirme</h1><p>Hazırlayan:</p><h2>Sonuç</h2>')
+    final = confirmed(check)
+    if final:
+        x = check["hepsi"]["fark"]["ai-rl"]
+        out += f'<div class="winner">Son öneri: {NAMES[final]}</div>'
+        out += (f"<p>Bu öneri {check['yerlesim']} yeni yerleşimdeki bağımsız doğrulamaya dayanır. "
+                f"{LABELS['ai']} ile {LABELS['rl']} arasındaki eşleşmiş fark {num(x)} puan, "
+                f"%95 güven aralığı {interval(x)}. ")
+        if chosen and chosen != final:
+            out += (f"Ana testte önceden yazdığımız kural {LABELS[chosen]} yöntemini seçmişti. "
+                    "Doğrulama bu seçimi değiştirdi. Ayrıntı “Bağımsız doğrulama” sayfasındadır.")
+        out += "</p><h3>Ana testteki ilk seçim</h3>"
     if chosen:
         winner = a["candidates"][chosen]
-        out += f'<div class="winner">Seçilen yöntem: {NAMES[chosen]}</div>'
+        out += (f"<p><strong>İlk seçim: {NAMES[chosen]}</strong></p>" if final else
+                f'<div class="winner">Seçilen yöntem: {NAMES[chosen]}</div>')
         stats = [("Saldırıda teslim", "%" + num(winner["score"])),
                  ("Saldırısız kayıp", num(winner["loss"]) + " puan"),
                  ("Yerleşim sayısı", winner["score"]["topologies"])]
@@ -201,12 +234,14 @@ def conclusion(d):
     return out
 
 
-def system():
+def system(with_aodv=False):
     methods = dict(fz="Bulanık kurallarla uygun ve düşük riskli komşuyu seçer.",
                    fm="Önceden sıralanmış adayları puanlar. Riskli komşuların puanını düşürür.",
                    rl="Hedeften uzaklaşmayan adayları öğrenilmiş bulanık kurallarla doğrudan puanlar.",
                    ai="Her komşunun geçmişini bellekte tutar. Saldırı olasılığını ve rota puanını ayrı hesaplar.",
                    aodv="Gerektiğinde rota arar. Saldırısız deneylerde karşılaştırma için kullanılır.")
+    if with_aodv:
+        methods["aodv"] = "Gerektiğinde rota arar. Saldırılı ve saldırısız deneylerde karşılaştırma için kullanılır."
     return ("<h2>Sistem nasıl çalışır</h2><p>Her düğüm paketi hangi komşuya ileteceğine yerel "
             "ölçümlerle karar verir. Güvenlik bloğu risk, ağ bloğu ise uygunluk puanı üretir.</p>"
             + FLOW + "<p>RL, pekiştirmeli öğrenmedir. MAPPO, düğümlerin birlikte eğitildiği yöntemdir. "
@@ -338,6 +373,12 @@ def stability(d):
         evidence = "Fark gösterilemedi." if includes_zero(x) else "Aralık sıfırı dışlıyor."
         out += (f'<p><strong>{escape(r["effect"])}</strong> · {detail} {r["pairs"]} eşleşmede '
                 f'fark {num(x)} puan, güven aralığı {interval(x)}. {evidence}</p>')
+    cases = [r for r in d["effects"] if r["effect"] == "Bulanık katkı" and r["case"] != "Tümü" and r["delta"]]
+    if cases:
+        out += table(["Koşul", "Bulanık katkı (puan)", "Güven aralığı", "Yorum"],
+                     ([condition(r["case"]), num(r["delta"]), interval(r["delta"]),
+                       "Fark gösterilemedi" if includes_zero(r["delta"]) else "Katkı var" if r["delta"]["value"] > 0
+                       else "Kapalıyken daha iyi"] for r in cases), "compact")
     return out
 
 
@@ -407,6 +448,223 @@ def detection(d, folder):
     return out + ('<p class="note">Medyan farkları için güven aralığı yok. Hız farkı istatistiksel olarak gösterilemedi.</p>')
 
 
+def aodv_page(stab_path, aodv_path):
+    if __package__:
+        from . import aodv_attack
+    else:
+        import aodv_attack
+
+    reference = {(r["case"], r["topo"]): r for r in aodv_attack.rows(aodv_path)
+                 if r.get("attack") != "none"}
+    stab = [r for r in aodv_attack.rows(stab_path) if method(r) in METHODS
+            and r.get("attack") != "none" and (r["case"], r["topo"]) in reference]
+    if not stab:
+        raise ValueError("AODV ile eşleşen saldırı koşusu bulunamadı.")
+    by_method = groups(stab, method)
+    cases = sorted({r["case"] for r in stab})
+    # compare expects every represented method to have data in every case.
+    complete = all(len({r["case"] for r in runs}) == len(cases) for runs in by_method.values())
+    paired = {}
+    for block in ([stab] if complete else by_method.values()):
+        paired.update(aodv_attack.compare(block, reference.values()))
+
+    # compare gives intervals for differences only. For delivery, give each
+    # topology equal weight regardless of how many training seeds it has.
+    delivery = {}
+    matched = {(r["case"], r["topo"]) for r in stab}
+    by_method["aodv"] = [r for key, r in reference.items() if key in matched]
+    for m, rows in by_method.items():
+        for case, runs in groups(rows, lambda r: r["case"]).items():
+            topologies = groups(runs, lambda r: r["topo"])
+            x = estimate((t, fmean(r["apdr"] for r in block), 1) for t, block in topologies.items())
+            delivery[m, case] = f'{num(x)}\n{interval(x)}'
+
+    def difference(m, case):
+        x = paired.get((m, case))
+        if not x:
+            return DASH
+        return f'{num(x["diff"])} ({x["n"]})\n[{num(x["lo"])} / {num(x["hi"])}]'
+
+    methods = ("aodv", *METHODS)
+    return ("<h2>AODV saldırı altında</h2>"
+            "<p>Saldırganlar veri paketlerini sessizce düşürür. Sahte rota yanıtı göndermezler. "
+            "AODV’nin güven mekanizması yoktur. Bu yüzden AODV bir referanstır ve seçime girmez.</p>"
+            "<h3>Saldırı sırasında teslim (%)</h3>"
+            '<p class="note">Köşeli parantezler %95 güven aralığını gösterir. '
+            'Her yerleşimde eğitim tohumlarının ortalamasını aldık.</p>'
+            + table(["Koşul", *[LABELS[m] for m in methods]],
+                    ([condition(c), *[delivery.get((m, c), DASH) for m in methods]] for c in cases),
+                    "compact attack")
+            + "<h3>AODV ile eşleşmiş fark (yüzde puan)</h3>"
+            '<p class="note">Aynı koşul ve yerleşimde yöntemin teslim oranından AODV’nin oranını çıkardık. '
+            'Yuvarlak parantezde eşleşen yerleşim sayısı var. Eksik koşularda her yöntem için '
+            'yalnız AODV ile eşleşen yerleşimleri kullandık.</p>'
+            + table(["Koşul", *[LABELS[m] for m in METHODS]],
+                    (["Tümü" if c == "hepsi" else condition(c), *[difference(m, c) for m in METHODS]]
+                     for c in [*cases, "hepsi"]), "compact attack"))
+
+
+def confirmation(check):
+    def verdict(x):
+        return "Önde" if x["low"] > 0 else "Geride" if x["high"] < 0 else "Fark gösterilemedi"
+
+    def cell(x):
+        return f"{num(x)}\n{interval(x)}"
+
+    tested = {"fz": "fz", "rl": "rl@3", "ai": "ai@1"}
+    total = check["hepsi"]
+    out = ("<h2>Bağımsız doğrulama</h2>"
+           "<p>Ana testte Hafızalı Fuzzy-MAPPO ile Fuzzy-MAPPO arasındaki farkın güven aralığı sıfırı içeriyordu. "
+           "Farkın gerçek olup olmadığını yeni ağlarda bir kez daha ölçtük. Bu testi ana sonucu gördükten sonra "
+           "ekledik. Karar kuralını ise yeni koşular başlamadan yazdık.</p>"
+           "<p><strong>Kural:</strong> Farkın %95 güven aralığının alt sınırı sıfırın üstündeyse son öneri "
+           "Hafızalı Fuzzy-MAPPO olur. Değilse ilk seçim olan Fuzzy-MAPPO kalır.</p>"
+           f"<p>Testte {check['yerlesim']} yeni yerleşim ve yedi saldırı koşulu var. Bu yerleşimleri eğitimde, ayarda "
+           "ve önceki testlerde kullanmadık. Her öğrenen modelin ana testte en düşük puanı alan eğitimini sınadık.</p>")
+    if not check["tam"]:
+        out += "<aside>Doğrulama eksik. Planlanan yerleşimler tamamlanmadığı için karar değişmez.</aside>"
+    out += table(["Yöntem", "Saldırıda teslim (%)", "Güven aralığı"],
+                 ([NAMES[m], num(total["teslim"][p]), interval(total["teslim"][p])] for m, p in tested.items()), "compact")
+    out += "<h3>Eşleşmiş farklar (yüzde puan)</h3>"
+    out += table(["Karşılaştırma", "Fark", "Güven aralığı", "Yorum"],
+                 ([f"{LABELS[a]} – {LABELS[b]}", num(total["fark"][f"{a}-{b}"]), interval(total["fark"][f"{a}-{b}"]),
+                   verdict(total["fark"][f"{a}-{b}"])] for a, b in (("ai", "rl"), ("ai", "fz"), ("rl", "fz"))), "compact")
+    out += (f"<p>Hafızalı model, {check['yerlesim']} yerleşimin {total['onde']} tanesinde Fuzzy-MAPPO’nun önünde. "
+            f"Doğrulamanın sonucu: <strong>{NAMES.get(confirmed(check), 'Karar değişmedi')}</strong>.</p>")
+    cases = [c for c in check if isinstance(check[c], dict) and c != "hepsi"]
+    out += "<h3>Koşullara göre sonuç</h3>"
+    out += table(["Koşul", *[LABELS[m] for m in tested], "Hafızalı – Fuzzy-MAPPO", "Hafızalı – Yalnız Fuzzy"],
+                 ([condition(c), *[num(check[c]["teslim"][p], 1) for p in tested.values()],
+                   cell(check[c]["fark"]["ai-rl"]), cell(check[c]["fark"]["ai-fz"])] for c in cases), "compact attack")
+    return out + ('<p class="note">İlk üç sayı sütunu teslim yüzdesidir. Son iki sütun puan farkını ve %95 güven '
+                  "aralığını gösterir. Tek tek koşullar karar kuralına girmez.</p>")
+
+
+def detection_figure(data):
+    caption = "Boş halka ayar öncesini, dolu nokta ayar sonrasını gösterir."
+    parts = [f'<figure><svg viewBox="0 0 680 172" role="img" aria-label="{caption}">']
+    for start, key, title in ((184, "tespit", "Tespit (≥10 paket, %)"), (450, "yanlış", "Yanlış alarm (%)")):
+        parts.append(f'<text x="{start + 105}" y="15" text-anchor="middle" font-weight="600">{title}</text>')
+        for tick in range(0, 101, 25):
+            x = start + 2.1 * tick
+            parts.append(f'<path d="M{x} 25v120" stroke="#d4dfe4"/>'
+                         f'<text x="{x}" y="163" text-anchor="middle" font-size="12">{tick}</text>')
+        for i, m in enumerate(METHODS):
+            y, color = 40 + i * 30, STYLES[m][0]
+            if key == "tespit":
+                parts.append(f'<text x="0" y="{y + 4}" font-size="14">{LABELS[m]}</text>')
+            before, after = (data[m][phase][key]["değer"] for phase in ("Önce", "Sonra"))
+            if before is not None and after is not None:
+                parts.append(f'<path d="M{start + 210 * before} {y}H{start + 210 * after}" '
+                             f'stroke="{color}" stroke-width="2"/>')
+            for value, radius, fill in ((before, 7, "white"), (after, 3, color)):
+                if value is not None:
+                    parts.append(f'<circle cx="{start + 210 * value}" cy="{y}" r="{radius}" '
+                                 f'fill="{fill}" stroke="{color}" stroke-width="2"/>')
+    return "".join(parts) + f"</svg><figcaption>{caption}</figcaption></figure>"
+
+
+def tuned_detection(data, settings):
+    def cell(x, scale=100):
+        value = num(x["değer"] * scale) if x["değer"] is not None else DASH
+        return f'{value} ({x["n"]})'
+
+    rows = []
+    for m in METHODS:
+        for phase in ("Önce", "Sonra"):
+            stats = data[m][phase]
+            rows.append([LABELS[m], phase, *[cell(stats[k]) for k in ("tespit", "tümü", "yanlış", "doğruluk", "dengeli")],
+                         cell(stats["ortanca"], 1), cell(stats["yüzde_90"], 1)])
+    quiet = [f'{LABELS[m]} · {cell(data[m]["Önce"]["saldırısız"])} / {cell(data[m]["Sonra"]["saldırısız"])}' for m in METHODS]
+    alarms = [f'{LABELS[m]} · {escape(data[m]["Sonra"]["algılayıcı"])} ({num(settings[m]["h"])})'
+              for m in METHODS]
+    return ("<h2>Saldırgan tespiti</h2>"
+            "<p>Bir saldırganı en az bir dürüst düğüm işaretlerse tespit edilmiş saydık. "
+            "Saldırıdan önce verilen alarmı saymadık. Bu deneyde alarm rotayı değiştirmedi.</p>"
+            "<p>Ana ölçü, en az 10 veri paketi alan saldırganların tespit oranıdır. "
+            "Tümü sütunu trafik almayan saldırganları da kapsar.</p>"
+            + detection_figure(data)
+            + "<h3>Ayar öncesi ve sonrası</h3>"
+            '<p class="note">Oranlar yüzde, süreler saniye cinsindendir. Parantezdeki n, düğüm veya süre sayısıdır.</p>'
+            + table(["Yöntem", "Ayar", "Tespit ≥10", "Tümü", "Yanlış alarm", "Doğruluk", "Dengeli doğruluk",
+                     "Medyan", "P90"], rows, "compact detection")
+            + '<p class="note">Doğruluk tüm aracı düğümleri kapsar. Yanlış alarm ve dengeli doğruluk için '
+            'yalnız iletim kanıtı olan aracıları kullandık. Süre, saldırı sırasındaki ilk kanıttan alarma kadar geçer. '
+            'P90, tespitlerin %90’ının tamamlandığı süredir.</p>'
+            "<h3>Saldırı yokken yanlış işaretlenen düğüm (%, önce / sonra)</h3><p>" + " • ".join(quiet) + "</p>"
+            "<h3>Seçilen alarm türü ve eşiği</h3><p>" + " • ".join(alarms) + "</p>"
+            "<p>Öğrenme için 20000+, eşik seçimi için 21000+ numaralı yerleşimleri kullandık. "
+            "Ayarları 301–312 numaralı yerleşimlerde yalnız bir kez sınadık.</p>"
+            "<aside>Trafik almayan saldırgan pasif gözlemle bulunamaz.</aside>")
+
+
+def hybrid_description(k):
+    if isinstance(k, str) and "+" in k:
+        base, threshold = k.split("+")
+        if base not in METHODS or not threshold.isdigit():
+            raise ValueError("karma_ayar.json içinde geçersiz alarm ayarı.")
+        return (f"Seçilen karma aday ({k}), {LABELS[base]} yöntemine bir alarm ekler. "
+                f"Bir komşu hakkında biriken kanıt {threshold} eşiğine ulaşırsa alarm verilir. "
+                "Başka bir komşu varsa alarm verilen komşu 10 saniye boyunca kullanılmaz.")
+    return (f"Seçilen karma adayda k = {num(float(k))}. Bu sayı, bulanık puan ile yapay zekâ (AI) "
+            "puanının nasıl birleştirileceğini belirler. k = 0 yalnız bulanık puanı, k = 1 yalnız AI puanını "
+            "kullanır. Ara değerlerde kanıt güçlendikçe AI puanının ağırlığı artar.")
+
+
+def light_grayhole(delivery, k):
+    def metric(x):
+        return f'{num(x["değer"])} [{num(x["alt"])} / {num(x["üst"])}]'
+
+    def verdict(x):
+        if x["alt"] is None or x["üst"] is None:
+            return DASH
+        if x["alt"] > 0:
+            return "üstün"
+        if x["üst"] < 0:
+            return "geride"
+        return "fark kanıtlanmadı"
+
+    out = ("<h2>Hafif grayhole (%25)</h2>"
+           "<p>Saldırgan her veri paketini %25 olasılıkla düşürür. "
+           "Teslim oranını saldırı süresince ölçtük.</p>"
+           f"<p>{hybrid_description(k)}</p>"
+           "<p>Aynı yerleşimde her yöntemin teslim oranından Yalnız Fuzzy’nin oranını çıkardık. "
+           "Köşeli parantezler %95 güven aralığını gösterir. Burada n, yerleşim sayısıdır.</p>")
+    overall = verdict(delivery["birlikte"]["karma"]["fark"])
+    if overall == "fark kanıtlanmadı":
+        out += "<p><strong>Karma aday ile Yalnız Fuzzy arasında fark kanıtlanmadı.</strong></p>"
+    elif overall != DASH:
+        out += f"<p><strong>Genel sonuçta karma aday Yalnız Fuzzy’ye göre {overall}.</strong></p>"
+    for case in ("birlikte", "sabit_gh25", "hareketli3_gh25"):
+        if case not in delivery:
+            continue
+        title = "Sabit ve hareketli ağlar birlikte" if case == "birlikte" else condition(case)
+        rows = []
+        for m in (*METHODS, "karma"):
+            row = delivery[case][m]
+            value, diff = row["teslim"], row["fark"]
+            rows.append([LABELS.get(m, "Karma"), value["n"], metric(value), metric(diff),
+                         "Referans" if m == "fz" else verdict(diff)])
+        out += f"<h3>{title}</h3>" + table(["Yöntem", "n", "Teslim (%)", "Eşleşmiş fark (puan)", "Yalnız Fuzzy’ye göre"],
+                                         rows, "compact")
+    return out + "<aside>Bu ek deney ana seçimi değiştirmez.</aside>"
+
+
+def literature(rows):
+    return ("<h2>Yayınlarla karşılaştırma</h2>"
+            "<p>Sayılar farklı benzeticilerden ve senaryolardan geldiği için bire bir karşılaştırılamaz.</p>"
+            + table(["Çalışma", "Yöntem", "Ortam", "Sonuç", "Bizimle farkı"],
+                    ([row[field] for field in LITERATURE] for row in rows), "text compact literature"))
+
+
+def paper_conditions(data):
+    return ("<h2>Yayınların test koşulları</h2>"
+            "<p>Teslim oranı; yol uzunluğuna, saldırgan payına, saldırı türüne ve ölçüm süresine bağlıdır. "
+            "Aşağıdaki tablo bu koşulları yan yana koyar.</p>"
+            + table(data["basliklar"], data["satirlar"], "text compact literature conditions5")
+            + f'<p class="note">{escape(data["not"])}</p>')
+
+
 def delays(rows, folder):
     out = ("<h2>Yavaş kararın bedeli</h2><p>Yapay gecikme deneyinde önceki karar, seçilen komşu hâlâ "
            "kullanılabiliyorsa uygulanır. Kayıp, gecikmesiz APDR’den gecikmeli APDR çıkarılarak hesaplanır.</p>")
@@ -438,7 +696,7 @@ def limits(d, missing):
     return out
 
 
-def build_html(d, folder, comments=None):
+def build_html(d, folder, comments=None, *, tespit=None, aodv=None, dogrulama=None):
     def section(key, body):
         comment = (comments or {}).get(key)
         extra = f'<p class="review">{escape(comment)}</p>' if comment else ""
@@ -446,34 +704,51 @@ def build_html(d, folder, comments=None):
 
     missing = [e for e in SUITES if e in d["absent"] or (e != "stab" and not d[e])]
     runs = [r for r in d["coverage"] if r["runs"] and r["exp"] not in missing]
-    pages = [section("sonuc", conclusion(d)),
-             section("sistem", system()) + section("dugum", measurements()),
+    check = read_json(dogrulama) if dogrulama is not None else None
+    pages = [section("sonuc", conclusion(d, check)),
+             section("sistem", system(aodv is not None)) + section("dugum", measurements()),
              section("gru", memory_model()),
              section("test", setup(d, runs))]
-    routes = ""
-    for exp in ("uzun", "olcek"):
-        if exp not in missing:
-            routes += section(exp, f"<h3>{SUITES[exp]}</h3>" + scenarios(d[exp], routes=True))
-    if routes:
-        title = "Uzun rota ve ölçek" if "uzun" not in missing and "olcek" not in missing else "Rota ölçümleri"
-        routes = (f"<h2>{title}</h2><p>Her hücrede teslim yüzdesi ve ortalama atlama sayısı yer alır. "
-                  "Teslim, saldırı varsa APDR, yoksa PDR ile ölçülür.</p>" + routes)
+    routes = [section(exp, f"<h2>{SUITES[exp]} testi</h2><p>Her hücrede teslim yüzdesi ve ortalama atlama sayısı yer alır. "
+                      "Teslim, saldırı varsa APDR, yoksa PDR ile ölçülür.</p>" + scenarios(d[exp], routes=True)
+                      + figure(folder, exp, "Çizgiler %95 güven aralığını gösterir.", 95))
+              for exp in ("uzun", "olcek") if exp not in missing]  # one page each
     if "stab" not in missing:
         if d["stability"]:
             pages.append(section("stabilite", stability(d) + (energy(d) if routes else "")))
+    if check is not None:
+        pages.append(section("dogrulama", confirmation(check)))
+    if "stab" not in missing:
         if d["mobility"]:
             pages.append(section("hareket", mobility(d, folder)))
         if d["escape"] or any(r["flagged"] or r["false_alarm"] for r in d["detection"]):
             pages.append(section("tespit", detection(d, folder)))
+    if aodv is not None:
+        pages.append(section("aodv", aodv_page(*aodv)))
+    if tespit is not None:
+        data = read_json(tespit / "tespit_sonuc.json")
+        settings = read_json(tespit / "tespit_ayar.json")
+        hybrid = read_json(tespit / "karma_ayar.json")
+        pages.append(section("tespit_yeni", tuned_detection(data, settings)))
+        pages.append(section("hafif", light_grayhole(data["teslim"], hybrid["k"])))
     if "gecikme" not in missing:
         pages.append(section("gecikme", delays(d["gecikme"], folder)))
+    has_literature = "literatur" in (comments or {})
+    if has_literature:
+        pages.append(section("literatur_yorum", literature(comments["literatur"])))
+    has_conditions = "kosul_tablosu" in (comments or {})
+    if has_conditions:
+        pages.append(section("kosullar", paper_conditions(comments["kosul_tablosu"])))
+    pages += routes
+    closing = ""
     if not routes and "stab" not in missing:
-        routes = energy(d)
+        closing = energy(d)
         if any(r["lost"] for r in d["series"]):
-            routes += figure(folder, "kayip", "Saldırı başlangıcından sonra saniye başına ortalama paket kaybı.", 77)
-    pages.append(routes + section("sinirlar", limits(d, missing)))
+            closing += figure(folder, "kayip", "Saldırı başlangıcından sonra saniye başına ortalama paket kaybı.", 77)
+    pages.append(closing + section("sinirlar", limits(d, missing)))
+    css = CSS + EXTRA_CSS if aodv is not None or tespit is not None or check is not None or has_literature or has_conditions else CSS
     html = ('<!doctype html><html lang="tr"><meta charset="utf-8">'
-            '<title>Hareketli ağlarda güvenli yönlendirme</title><style>' + CSS + '</style><body>')
+            '<title>Hareketli ağlarda güvenli yönlendirme</title><style>' + css + '</style><body>')
     for i, body in enumerate(pages, 1):
         html += ('<article><header><span>MANET</span><span>YÖNLENDİRME DENEYLERİ</span></header>'
                  f'<main>{body}</main><footer><span>Hareketli ağlarda güvenli yönlendirme</span>'
@@ -504,21 +779,61 @@ def print_pdf(html, output):
     raise RuntimeError(", ".join(errors) or "Chrome ve Edge bulunamadı")
 
 
+def require_file(path):
+    if not path.is_file():
+        raise ValueError(f"Eksik dosya: {path}")
+    return path
+
+
+def read_json(path):
+    try:
+        return json.loads(require_file(path).read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Geçersiz JSON: {path}, satır {exc.lineno}") from exc
+
+
+def read_comments(path):
+    comments = read_json(path)
+    if not isinstance(comments, dict) or any(not isinstance(v, str) for k, v in comments.items()
+                                             if k not in ("literatur", "kosul_tablosu")):
+        raise ValueError("--yorum bölüm kimliklerini metinlere eşlemeli")
+    rows = comments.get("literatur", [])
+    if not isinstance(rows, list) or not all(isinstance(row, dict) and
+            all(isinstance(row.get(k), str) for k in LITERATURE) for row in rows):
+        raise ValueError("--yorum literatur bir liste olmalı. Her satırda şu metinler gerekli: " + ", ".join(LITERATURE))
+    data = comments.get("kosul_tablosu")
+    if data is not None and not (isinstance(data, dict) and isinstance(data.get("not"), str)
+                                 and isinstance(data.get("basliklar"), list) and isinstance(data.get("satirlar"), list)
+                                 and all(isinstance(row, list) and len(row) == len(data["basliklar"])
+                                         for row in data["satirlar"])):
+        raise ValueError("--yorum kosul_tablosu için basliklar, satirlar ve not gerekli")
+    return comments
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analiz", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--yorum", type=Path)
+    parser.add_argument("--tespit", type=Path, metavar="DIR", help="Tespit ve karma sonuçlarının klasörü")
+    parser.add_argument("--aodv", type=Path, nargs=2, metavar=("STAB.jsonl", "AODV.jsonl"),
+                        help="Saldırı altındaki AODV karşılaştırması")
+    parser.add_argument("--dogrulama", type=Path, help="Bağımsız doğrulamanın analiz çıktısı")
     args = parser.parse_args(argv)
     if args.out.suffix.lower() != ".pdf":
         parser.error("--out bir PDF yolu olmalı")
-    d = json.loads((args.analiz / "sonuc.json").read_text(encoding="utf-8-sig"))
-    comments = json.loads(args.yorum.read_text(encoding="utf-8-sig")) if args.yorum else {}
-    if not isinstance(comments, dict) or not all(isinstance(v, str) for v in comments.values()):
-        parser.error("--yorum bölüm kimliklerini metinlere eşlemeli")
+    try:
+        d = read_json(args.analiz / "sonuc.json")
+        comments = read_comments(args.yorum) if args.yorum else {}
+        for path in args.aodv or ():
+            require_file(path)
+        content = build_html(d, args.analiz, comments, tespit=args.tespit, aodv=args.aodv,
+                             dogrulama=args.dogrulama)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        parser.error(f"Rapor verisi okunamadı. {exc}")
     html = args.out.with_suffix(".html")
     html.parent.mkdir(parents=True, exist_ok=True)
-    html.write_text(build_html(d, args.analiz, comments), encoding="utf-8")
+    html.write_text(content, encoding="utf-8")
     print("HTML:", html)
     try:
         print_pdf(html, args.out)

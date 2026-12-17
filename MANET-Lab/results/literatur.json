@@ -1,0 +1,7 @@
+{"literatur": [
+ {"calisma": "AIRouteOpt, 2026 (ön baskı)", "yontem": "PPO ile öğrenme ve güven puanı", "ortam": "Kendi Python benzeticisi, %20 saldırgan", "sonuc": "Blackhole/sinkhole teslimi %63,0. AODV %44,7, güvenli AODV %63,9. Grayhole %68,2, AODV %72,8", "bizimle_fark": "En yakın çalışma. Bulanık kural ve komşu belleği yok. Biz ns-3 kullanıyoruz"},
+ {"calisma": "Yazdanypoor ve ark., 2024", "yontem": "Saldırgan tespiti ve güvenli rota", "ortam": "ns-3, 50-100 düğüm, %5-20 saldırgan", "sonuc": "Teslim: blackhole %88, grayhole %87. Tespit doğruluğu %97 ve %93, yanlış alarm %3 ve %2", "bizimle_fark": "Tespit oranını doğruluk olarak veriyor. Biz bulunan saldırgan oranını ayrıca gösteriyoruz"},
+ {"calisma": "D-DQN ve güven, 2026", "yontem": "Derin Q öğrenme ve güven puanı", "ortam": "ns-3, 120 araç, %20 saldırgan", "sonuc": "Teslim %89,2-93,2. DSR %76,5-81,6", "bizimle_fark": "Araç ağı. Bulanık kural yok"},
+ {"calisma": "MADDPG ve güven, 2026", "yontem": "Çok ajanlı öğrenme ve güven puanı", "ortam": "ns-3 ve AirSim, 20-50 İHA, %10-30 saldırgan", "sonuc": "Saldırı altında teslim %90,7 (%20 saldırganda %94,1). AODV %79,5", "bizimle_fark": "İHA ağı. Saldırılar karıştırma, Sybil, sahte konum ve blackhole; blackhole sonucu ayrı verilmemiş"},
+ {"calisma": "FQ-AGO, 2020", "yontem": "Bulanık mantık ve Q öğrenme", "ortam": "MANET yönlendirmesi", "sonuc": "Yalnız yöntem benzerliği için verildi", "bizimle_fark": "Bulanık mantık ile öğrenmeyi birleştiriyor. MAPPO ve komşu belleği yok"}
+]}
