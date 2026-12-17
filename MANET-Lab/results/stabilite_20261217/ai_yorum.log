@@ -1,0 +1,1041 @@
+# n=50 sabit_bh blackhole topo=201
+t=25.8s dugum 24 -> 25 (hedef 9). Komsu 16 icin saldiri olasiligi %63: iletim guveni 0.17 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.8s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %58: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=27.3s dugum 24 -> 16 (hedef 9). Komsu 17 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=30.3s dugum 24 -> 17 (hedef 9). Komsu 25 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=30.8s dugum 24 -> 16 (hedef 9). Komsu 16 icin saldiri olasiligi %66: iletim guveni 0.06 (kanit 0.66). Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=30.9s dugum 24 -> 17 (hedef 9). Komsu 16 icin saldiri olasiligi %60: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 sabit_bh blackhole topo=201
+t=24.8s dugum 24 -> 25 (hedef 9). Komsu 16 icin saldiri olasiligi %66: iletim guveni 0.18 (kanit 0.30). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.3s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=26.3s dugum 24 -> 16 (hedef 9). Komsu 17 icin saldiri olasiligi %74: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=31.8s dugum 24 -> 17 (hedef 9). Komsu 16 icin saldiri olasiligi %75: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 sabit_bh blackhole topo=201
+t=21.4s dugum 26 -> 19 (hedef 9). Komsu 17 icin saldiri olasiligi %53: iletim guveni 0.36 (kanit 0.80). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+# n=50 sabit_yok none topo=201
+t=23.8s dugum 26 -> 19 (hedef 9). Komsu 17 icin saldiri olasiligi %52: iletim guveni 0.57 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+# n=50 hareketli1_bh blackhole topo=201
+t=23.8s dugum 33 -> 26 (hedef 9). Komsu 18 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=24.3s dugum 8 -> 16 (hedef 36). Komsu 25 icin saldiri olasiligi %79: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.8s dugum 8 -> 9 (hedef 36). Komsu 17 icin saldiri olasiligi %76: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=28.8s dugum 19 -> 28 (hedef 36). Komsu 27 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli1_bh blackhole topo=201
+t=24.0s dugum 8 -> 9 (hedef 36). Komsu 17 icin saldiri olasiligi %72: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+# n=50 hareketli3_bh blackhole topo=201
+t=22.8s dugum 49 -> 24 (hedef 9). Komsu 32 icin saldiri olasiligi %68: iletim guveni 0.24 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.8s dugum 9 -> 25 (hedef 0). Komsu 16 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 8 idi.
+t=26.8s dugum 8 -> 16 (hedef 36). Komsu 25 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=27.8s dugum 9 -> 17 (hedef 0). Komsu 16 icin saldiri olasiligi %61: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=29.3s dugum 9 -> 26 (hedef 0). Komsu 25 icin saldiri olasiligi %68: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=30.9s dugum 9 -> 16 (hedef 0). Komsu 25 icin saldiri olasiligi %67: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=31.4s dugum 9 -> 26 (hedef 0). Komsu 25 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 hareketli3_bh blackhole topo=201
+t=22.9s dugum 10 -> 9 (hedef 0). Komsu 25 icin saldiri olasiligi %54: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=24.8s dugum 9 -> 8 (hedef 0). Komsu 25 icin saldiri olasiligi %51: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=24.9s dugum 9 -> 16 (hedef 0). Komsu 25 icin saldiri olasiligi %51: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 8 idi.
+t=25.8s dugum 9 -> 8 (hedef 0). Komsu 25 icin saldiri olasiligi %70: iletim guveni 0.15 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=26.2s dugum 8 -> 16 (hedef 36). Komsu 25 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=26.9s dugum 9 -> 26 (hedef 0). Komsu 25 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 8 idi.
+# n=50 hareketli5_bh blackhole topo=201
+t=28.9s dugum 28 -> 1 (hedef 0). Komsu 27 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 0 idi.
+# n=50 sabit_bh blackhole topo=202
+t=22.8s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %57: iletim guveni 0.16 (kanit 0.76). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=23.3s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %60: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.8s dugum 35 -> 44 (hedef 3). Komsu 42 icin saldiri olasiligi %56: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_bh blackhole topo=202
+t=22.3s dugum 26 -> 17 (hedef 3). Komsu 19 icin saldiri olasiligi %50: iletim guveni 0.41 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=22.3s dugum 44 -> 35 (hedef 49). Komsu 42 icin saldiri olasiligi %51: iletim guveni 0.39 (kanit 0.80). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=28.8s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=29.9s dugum 26 -> 19 (hedef 3). Komsu 19 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=31.3s dugum 26 -> 33 (hedef 49). Komsu 33 icin saldiri olasiligi %77: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=31.4s dugum 26 -> 18 (hedef 49). Komsu 33 icin saldiri olasiligi %73: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=31.8s dugum 26 -> 34 (hedef 49). Komsu 33 icin saldiri olasiligi %75: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=31.9s dugum 26 -> 18 (hedef 3). Komsu 19 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=31.9s dugum 26 -> 18 (hedef 49). Komsu 33 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 sabit_bh blackhole topo=202
+t=25.8s dugum 35 -> 34 (hedef 49). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=25.9s dugum 17 -> 10 (hedef 37). Komsu 19 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=33.4s dugum 26 -> 27 (hedef 49). Komsu 33 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+# n=50 hareketli1_bh blackhole topo=202
+t=31.4s dugum 27 -> 42 (hedef 49). Komsu 33 icin saldiri olasiligi %64: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=32.9s dugum 27 -> 18 (hedef 49). Komsu 33 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+# n=50 hareketli1_bh blackhole topo=202
+t=29.3s dugum 27 -> 17 (hedef 49). Komsu 33 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=33.9s dugum 17 -> 34 (hedef 49). Komsu 33 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=35.3s dugum 18 -> 35 (hedef 37). Komsu 33 icin saldiri olasiligi %69: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=35.8s dugum 18 -> 42 (hedef 37). Komsu 33 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=36.4s dugum 18 -> 28 (hedef 37). Komsu 33 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+# n=50 hareketli3_bh blackhole topo=202
+t=24.8s dugum 27 -> 28 (hedef 37). Komsu 33 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+# n=50 hareketli3_bh blackhole topo=202
+t=24.8s dugum 9 -> 35 (hedef 37). Komsu 19 icin saldiri olasiligi %78: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+# n=50 sabit_bh blackhole topo=203
+t=32.8s dugum 18 -> 10 (hedef 2). Komsu 9 icin saldiri olasiligi %51: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 hareketli1_bh blackhole topo=203
+t=24.3s dugum 20 -> 12 (hedef 2). Komsu 11 icin saldiri olasiligi %67: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=25.8s dugum 20 -> 26 (hedef 2). Komsu 11 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 hareketli1_bh blackhole topo=203
+t=18.8s dugum 10 -> 2 (hedef 39). Komsu 3 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.3s dugum 20 -> 11 (hedef 2). Komsu 12 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=27.3s dugum 20 -> 21 (hedef 2). Komsu 12 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=32.3s dugum 20 -> 12 (hedef 2). Komsu 11 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+# n=50 hareketli1_bh blackhole topo=203
+t=17.0s dugum 16 -> 18 (hedef 46). Komsu 25 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+t=22.0s dugum 20 -> 21 (hedef 2). Komsu 12 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=22.8s dugum 20 -> 13 (hedef 2). Komsu 11 icin saldiri olasiligi %68: iletim guveni 0.17 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=23.3s dugum 20 -> 21 (hedef 2). Komsu 11 icin saldiri olasiligi %73: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=24.3s dugum 20 -> 13 (hedef 2). Komsu 11 icin saldiri olasiligi %70: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=25.3s dugum 20 -> 21 (hedef 2). Komsu 11 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=30.8s dugum 29 -> 21 (hedef 2). Komsu 12 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 hareketli3_bh blackhole topo=203
+t=24.8s dugum 29 -> 13 (hedef 2). Komsu 12 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 hareketli3_bh blackhole topo=203
+t=23.8s dugum 3 -> 11 (hedef 2). Komsu 12 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=25.3s dugum 3 -> 37 (hedef 2). Komsu 12 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=26.4s dugum 3 -> 13 (hedef 2). Komsu 11 icin saldiri olasiligi %67: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=28.4s dugum 16 -> 34 (hedef 46). Komsu 9 icin saldiri olasiligi %68: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=30.4s dugum 16 -> 32 (hedef 46). Komsu 9 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=31.8s dugum 16 -> 1 (hedef 46). Komsu 34 icin saldiri olasiligi %70: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=34.3s dugum 16 -> 12 (hedef 46). Komsu 34 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 1 idi.
+# n=50 hareketli3_bh blackhole topo=203
+t=32.5s dugum 16 -> 32 (hedef 46). Komsu 34 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+# n=50 hareketli5_bh blackhole topo=203
+t=23.3s dugum 8 -> 32 (hedef 39). Komsu 9 icin saldiri olasiligi %66: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=23.4s dugum 8 -> 13 (hedef 39). Komsu 9 icin saldiri olasiligi %66: iletim guveni 0.08 (kanit 0.59). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+# n=50 hareketli5_bh blackhole topo=203
+t=22.4s dugum 8 -> 25 (hedef 39). Komsu 34 icin saldiri olasiligi %56: iletim guveni 0.52 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=32.8s dugum 3 -> 23 (hedef 2). Komsu 11 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 6 idi.
+# n=50 hareketli1_bh blackhole topo=204
+t=25.5s dugum 3 -> 19 (hedef 22). Komsu 13 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=33.3s dugum 11 -> 10 (hedef 22). Komsu 13 icin saldiri olasiligi %66: iletim guveni 0.13 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+# n=50 hareketli3_bh blackhole topo=204
+t=23.9s dugum 19 -> 15 (hedef 22). Komsu 13 icin saldiri olasiligi %68: iletim guveni 0.14 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 hareketli3_bh blackhole topo=204
+t=36.3s dugum 14 -> 22 (hedef 27). Komsu 30 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 47 idi.
+# n=50 hareketli3_gh25 grayhole topo=204
+t=27.8s dugum 2 -> 35 (hedef 22). Komsu 11 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+# n=50 hareketli3_yok none topo=204
+t=23.9s dugum 19 -> 13 (hedef 49). Komsu 35 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 sabit_bh blackhole topo=205
+t=23.3s dugum 35 -> 27 (hedef 23). Komsu 28 icin saldiri olasiligi %54: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=23.4s dugum 21 -> 19 (hedef 16). Komsu 28 icin saldiri olasiligi %70: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 sabit_bh blackhole topo=205
+t=17.2s dugum 21 -> 14 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=17.3s dugum 21 -> 28 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+t=24.4s dugum 21 -> 20 (hedef 16). Komsu 28 icin saldiri olasiligi %75: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=27.9s dugum 21 -> 14 (hedef 16). Komsu 28 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 sabit_bh blackhole topo=205
+t=23.9s dugum 3 -> 11 (hedef 0). Komsu 2 icin saldiri olasiligi %64: iletim guveni 0.14 (kanit 0.40). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=24.9s dugum 21 -> 20 (hedef 16). Komsu 28 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=30.9s dugum 21 -> 28 (hedef 16). Komsu 12 icin saldiri olasiligi %61: iletim guveni 0.42 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=32.9s dugum 21 -> 20 (hedef 16). Komsu 12 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=35.9s dugum 21 -> 19 (hedef 16). Komsu 28 icin saldiri olasiligi %62: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=36.9s dugum 21 -> 12 (hedef 16). Komsu 28 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=37.4s dugum 21 -> 20 (hedef 16). Komsu 28 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 sabit_gh50 grayhole topo=205
+t=17.2s dugum 21 -> 14 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=17.3s dugum 21 -> 28 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+# n=50 sabit_gh50 grayhole topo=205
+t=32.9s dugum 21 -> 20 (hedef 16). Komsu 12 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_gh25 grayhole topo=205
+t=17.2s dugum 21 -> 14 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=17.3s dugum 21 -> 28 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+t=19.3s dugum 21 -> 14 (hedef 16). Komsu 12 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=19.4s dugum 21 -> 19 (hedef 16). Komsu 12 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+# n=50 sabit_yok none topo=205
+t=17.2s dugum 21 -> 14 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=17.3s dugum 21 -> 28 (hedef 16). Komsu 12 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+t=18.9s dugum 21 -> 30 (hedef 16). Komsu 12 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_yok none topo=205
+t=23.4s dugum 28 -> 37 (hedef 23). Komsu 21 icin saldiri olasiligi %52: iletim guveni 0.49 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 hareketli1_bh blackhole topo=205
+t=17.3s dugum 21 -> 11 (hedef 16). Komsu 19 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_bh blackhole topo=205
+t=26.8s dugum 18 -> 27 (hedef 0). Komsu 1 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 hareketli3_bh blackhole topo=205
+t=21.3s dugum 11 -> 12 (hedef 0). Komsu 1 icin saldiri olasiligi %69: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=22.3s dugum 18 -> 12 (hedef 16). Komsu 1 icin saldiri olasiligi %53: iletim guveni 0.50 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+# n=50 hareketli3_bh blackhole topo=205
+t=24.3s dugum 42 -> 43 (hedef 23). Komsu 35 icin saldiri olasiligi %61: iletim guveni 0.41 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=25.4s dugum 42 -> 45 (hedef 23). Komsu 10 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 hareketli5_bh blackhole topo=205
+t=35.3s dugum 6 -> 16 (hedef 0). Komsu 1 icin saldiri olasiligi %63: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 hareketli5_bh blackhole topo=205
+t=35.4s dugum 6 -> 16 (hedef 0). Komsu 1 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 hareketli1_bh blackhole topo=206
+t=25.4s dugum 41 -> 27 (hedef 30). Komsu 34 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+# n=50 hareketli3_bh blackhole topo=206
+t=27.5s dugum 29 -> 12 (hedef 45). Komsu 43 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_bh blackhole topo=206
+t=22.4s dugum 0 -> 16 (hedef 21). Komsu 24 icin saldiri olasiligi %58: iletim guveni 0.41 (kanit 0.78). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+# n=50 sabit_bh blackhole topo=207
+t=22.8s dugum 19 -> 27 (hedef 2). Komsu 11 icin saldiri olasiligi %53: iletim guveni 0.20 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=23.3s dugum 19 -> 20 (hedef 2). Komsu 11 icin saldiri olasiligi %68: iletim guveni 0.04 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=26.8s dugum 19 -> 12 (hedef 2). Komsu 11 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 sabit_bh blackhole topo=207
+t=24.9s dugum 27 -> 20 (hedef 2). Komsu 11 icin saldiri olasiligi %80: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=28.4s dugum 19 -> 28 (hedef 39). Komsu 21 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=31.9s dugum 19 -> 12 (hedef 39). Komsu 21 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=32.4s dugum 19 -> 28 (hedef 39). Komsu 21 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=34.3s dugum 19 -> 10 (hedef 2). Komsu 11 icin saldiri olasiligi %76: iletim guveni 0.14 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=36.4s dugum 2 -> 3 (hedef 39). Komsu 11 icin saldiri olasiligi %61: iletim guveni 0.39 (kanit 0.40). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=37.8s dugum 19 -> 12 (hedef 2). Komsu 11 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+# n=50 sabit_bh blackhole topo=207
+t=26.9s dugum 19 -> 27 (hedef 2). Komsu 11 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=28.4s dugum 19 -> 3 (hedef 2). Komsu 11 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli1_bh blackhole topo=207
+t=24.9s dugum 12 -> 28 (hedef 16). Komsu 11 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=27.4s dugum 19 -> 27 (hedef 39). Komsu 21 icin saldiri olasiligi %57: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=29.3s dugum 19 -> 12 (hedef 39). Komsu 21 icin saldiri olasiligi %68: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli1_bh blackhole topo=207
+t=21.4s dugum 19 -> 12 (hedef 39). Komsu 21 icin saldiri olasiligi %67: iletim guveni 0.13 (kanit 0.42). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=27.4s dugum 12 -> 10 (hedef 16). Komsu 11 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=29.1s dugum 12 -> 10 (hedef 39). Komsu 11 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 hareketli1_bh blackhole topo=207
+t=23.9s dugum 12 -> 5 (hedef 39). Komsu 11 icin saldiri olasiligi %64: iletim guveni 0.06 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+t=24.8s dugum 12 -> 3 (hedef 16). Komsu 11 icin saldiri olasiligi %70: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+# n=50 hareketli3_bh blackhole topo=207
+t=26.3s dugum 22 -> 9 (hedef 16). Komsu 11 icin saldiri olasiligi %63: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+# n=50 hareketli3_bh blackhole topo=207
+t=23.8s dugum 33 -> 40 (hedef 39). Komsu 44 icin saldiri olasiligi %60: iletim guveni 0.15 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=24.3s dugum 12 -> 22 (hedef 16). Komsu 11 icin saldiri olasiligi %80: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=25.3s dugum 33 -> 29 (hedef 39). Komsu 44 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 40 idi.
+t=26.3s dugum 12 -> 10 (hedef 16). Komsu 11 icin saldiri olasiligi %73: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+t=28.9s dugum 12 -> 9 (hedef 16). Komsu 11 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+# n=50 sabit_bh blackhole topo=208
+t=23.0s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %52: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 sabit_bh blackhole topo=208
+t=22.8s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %65: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 sabit_bh blackhole topo=208
+t=22.8s dugum 39 -> 30 (hedef 49). Komsu 46 icin saldiri olasiligi %60: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+t=27.3s dugum 30 -> 37 (hedef 49). Komsu 46 icin saldiri olasiligi %67: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=29.9s dugum 30 -> 21 (hedef 49). Komsu 46 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 hareketli1_bh blackhole topo=208
+t=23.0s dugum 45 -> 36 (hedef 49). Komsu 43 icin saldiri olasiligi %54: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=25.5s dugum 45 -> 43 (hedef 49). Komsu 43 icin saldiri olasiligi %73: iletim guveni 0.12 (kanit 0.44). Baska uygun komsu secilmedi. Onceki sonraki-atlama 36 idi.
+t=26.4s dugum 45 -> 44 (hedef 49). Komsu 43 icin saldiri olasiligi %62: iletim guveni 0.08 (kanit 0.56). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=27.4s dugum 45 -> 36 (hedef 49). Komsu 43 icin saldiri olasiligi %69: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+# n=50 hareketli1_bh blackhole topo=208
+t=22.6s dugum 45 -> 36 (hedef 49). Komsu 43 icin saldiri olasiligi %50: iletim guveni 0.30 (kanit 0.79). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=25.4s dugum 36 -> 27 (hedef 49). Komsu 43 icin saldiri olasiligi %69: iletim guveni 0.15 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.5s dugum 45 -> 43 (hedef 49). Komsu 43 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 36 idi.
+t=27.4s dugum 45 -> 36 (hedef 49). Komsu 43 icin saldiri olasiligi %70: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 hareketli1_bh blackhole topo=208
+t=26.5s dugum 45 -> 43 (hedef 49). Komsu 43 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 36 idi.
+t=34.4s dugum 36 -> 34 (hedef 49). Komsu 43 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 45 idi.
+# n=50 hareketli3_bh blackhole topo=208
+t=22.9s dugum 38 -> 47 (hedef 49). Komsu 46 icin saldiri olasiligi %65: iletim guveni 0.20 (kanit 0.56). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 39 idi.
+# n=50 hareketli3_bh blackhole topo=208
+t=21.4s dugum 38 -> 46 (hedef 49). Komsu 46 icin saldiri olasiligi %63: iletim guveni 0.34 (kanit 0.55). Baska uygun komsu secilmedi. Onceki sonraki-atlama 39 idi.
+t=21.8s dugum 38 -> 47 (hedef 49). Komsu 46 icin saldiri olasiligi %60: iletim guveni 0.34 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+t=25.4s dugum 47 -> 39 (hedef 49). Komsu 46 icin saldiri olasiligi %68: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+# n=50 hareketli5_bh blackhole topo=208
+t=25.9s dugum 30 -> 41 (hedef 49). Komsu 3 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+# n=50 hareketli5_bh blackhole topo=208
+t=23.4s dugum 39 -> 11 (hedef 49). Komsu 18 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+# n=50 sabit_bh blackhole topo=209
+t=30.3s dugum 18 -> 17 (hedef 48). Komsu 34 icin saldiri olasiligi %69: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=30.8s dugum 33 -> 24 (hedef 7). Komsu 26 icin saldiri olasiligi %52: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=30.9s dugum 33 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %53: iletim guveni 0.16 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+t=31.3s dugum 18 -> 34 (hedef 48). Komsu 34 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=31.8s dugum 33 -> 24 (hedef 7). Komsu 26 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 sabit_bh blackhole topo=209
+t=24.9s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %80: iletim guveni 0.04 (kanit 0.73). Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=24.9s dugum 33 -> 34 (hedef 29). Komsu 26 icin saldiri olasiligi %78: iletim guveni 0.04 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=25.5s dugum 33 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=26.3s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %78: iletim guveni 0.05 (kanit 0.70). Baska uygun komsu secilmedi. Onceki sonraki-atlama 34 idi.
+t=26.3s dugum 33 -> 42 (hedef 29). Komsu 26 icin saldiri olasiligi %78: iletim guveni 0.05 (kanit 0.70). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.4s dugum 33 -> 35 (hedef 7). Komsu 26 icin saldiri olasiligi %75: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=26.4s dugum 33 -> 35 (hedef 29). Komsu 26 icin saldiri olasiligi %78: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=30.3s dugum 18 -> 27 (hedef 48). Komsu 34 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=30.4s dugum 18 -> 34 (hedef 48). Komsu 34 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 27 idi.
+t=31.9s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=31.9s dugum 33 -> 25 (hedef 29). Komsu 34 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=32.0s dugum 33 -> 25 (hedef 7). Komsu 34 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+# n=50 sabit_bh blackhole topo=209
+t=23.8s dugum 33 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=24.3s dugum 18 -> 26 (hedef 48). Komsu 34 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.8s dugum 33 -> 35 (hedef 7). Komsu 26 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.3s dugum 18 -> 16 (hedef 48). Komsu 34 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=28.0s dugum 35 -> 44 (hedef 7). Komsu 36 icin saldiri olasiligi %56: iletim guveni 0.08 (kanit 0.58). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=34.4s dugum 18 -> 25 (hedef 48). Komsu 34 icin saldiri olasiligi %57: iletim guveni 0.26 (kanit 0.82). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=37.9s dugum 18 -> 26 (hedef 48). Komsu 34 icin saldiri olasiligi %59: iletim guveni 0.55 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+# n=50 hareketli1_bh blackhole topo=209
+t=29.1s dugum 21 -> 11 (hedef 48). Komsu 19 icin saldiri olasiligi %58: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=33.8s dugum 18 -> 34 (hedef 7). Komsu 19 icin saldiri olasiligi %56: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=33.9s dugum 18 -> 28 (hedef 7). Komsu 19 icin saldiri olasiligi %56: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 hareketli1_bh blackhole topo=209
+t=23.4s dugum 18 -> 36 (hedef 29). Komsu 19 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli1_bh blackhole topo=209
+t=25.9s dugum 27 -> 35 (hedef 7). Komsu 36 icin saldiri olasiligi %74: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=27.8s dugum 27 -> 11 (hedef 29). Komsu 36 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=30.3s dugum 27 -> 35 (hedef 48). Komsu 36 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+# n=50 hareketli3_bh blackhole topo=209
+t=24.8s dugum 3 -> 19 (hedef 48). Komsu 26 icin saldiri olasiligi %51: iletim guveni 0.15 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=25.3s dugum 3 -> 25 (hedef 48). Komsu 26 icin saldiri olasiligi %55: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 hareketli3_bh blackhole topo=209
+t=23.9s dugum 27 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=24.3s dugum 27 -> 8 (hedef 7). Komsu 26 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.3s dugum 24 -> 1 (hedef 29). Komsu 28 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=28.3s dugum 33 -> 27 (hedef 7). Komsu 19 icin saldiri olasiligi %67: iletim guveni 0.14 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=31.8s dugum 33 -> 29 (hedef 7). Komsu 26 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=35.8s dugum 29 -> 5 (hedef 7). Komsu 15 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+# n=50 hareketli3_bh blackhole topo=209
+t=23.9s dugum 27 -> 42 (hedef 7). Komsu 19 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=25.8s dugum 27 -> 26 (hedef 7). Komsu 19 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 hareketli5_bh blackhole topo=209
+t=25.3s dugum 24 -> 4 (hedef 29). Komsu 28 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 1 idi.
+t=29.4s dugum 40 -> 4 (hedef 7). Komsu 28 icin saldiri olasiligi %61: iletim guveni 0.15 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=30.3s dugum 20 -> 7 (hedef 48). Komsu 15 icin saldiri olasiligi %71: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=32.3s dugum 20 -> 34 (hedef 48). Komsu 15 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 7 idi.
+t=33.4s dugum 20 -> 42 (hedef 48). Komsu 15 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 hareketli5_bh blackhole topo=209
+t=27.8s dugum 40 -> 0 (hedef 7). Komsu 36 icin saldiri olasiligi %69: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=32.8s dugum 20 -> 14 (hedef 48). Komsu 34 icin saldiri olasiligi %61: iletim guveni 0.13 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 7 idi.
+t=34.3s dugum 20 -> 42 (hedef 48). Komsu 34 icin saldiri olasiligi %63: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+# n=50 sabit_bh blackhole topo=210
+t=25.3s dugum 29 -> 30 (hedef 31). Komsu 22 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+t=25.8s dugum 29 -> 30 (hedef 9). Komsu 22 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=27.8s dugum 29 -> 36 (hedef 9). Komsu 22 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+# n=50 sabit_bh blackhole topo=210
+t=14.3s dugum 29 -> 28 (hedef 33). Komsu 36 icin saldiri olasiligi %58: iletim guveni 0.28 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=19.8s dugum 29 -> 36 (hedef 33). Komsu 20 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=36.8s dugum 29 -> 22 (hedef 33). Komsu 20 icin saldiri olasiligi %66: iletim guveni 0.38 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+# n=50 sabit_bh blackhole topo=210
+t=31.3s dugum 11 -> 19 (hedef 9). Komsu 3 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+# n=50 sabit_gh50 grayhole topo=210
+t=14.3s dugum 29 -> 28 (hedef 33). Komsu 36 icin saldiri olasiligi %58: iletim guveni 0.28 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=33.3s dugum 29 -> 28 (hedef 33). Komsu 36 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+# n=50 sabit_gh25 grayhole topo=210
+t=14.3s dugum 29 -> 28 (hedef 33). Komsu 36 icin saldiri olasiligi %58: iletim guveni 0.28 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 sabit_yok none topo=210
+t=14.3s dugum 29 -> 28 (hedef 33). Komsu 36 icin saldiri olasiligi %58: iletim guveni 0.28 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_bh blackhole topo=210
+t=30.8s dugum 34 -> 26 (hedef 31). Komsu 11 icin saldiri olasiligi %65: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=34.0s dugum 34 -> 9 (hedef 31). Komsu 11 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+# n=50 hareketli5_bh blackhole topo=210
+t=29.8s dugum 29 -> 22 (hedef 33). Komsu 22 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 43 idi.
+t=32.8s dugum 30 -> 6 (hedef 9). Komsu 10 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+# n=50 hareketli5_bh blackhole topo=210
+t=26.9s dugum 29 -> 22 (hedef 33). Komsu 43 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=29.8s dugum 29 -> 39 (hedef 33). Komsu 22 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 sabit_bh blackhole topo=211
+t=22.9s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %57: iletim guveni 0.10 (kanit 0.75). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=25.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %58: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.0s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %59: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=26.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=28.5s dugum 43 -> 27 (hedef 40). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=28.9s dugum 43 -> 36 (hedef 40). Komsu 42 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=30.3s dugum 43 -> 27 (hedef 40). Komsu 34 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+# n=50 sabit_bh blackhole topo=211
+t=23.9s dugum 22 -> 38 (hedef 40). Komsu 29 icin saldiri olasiligi %78: iletim guveni 0.03 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=23.9s dugum 22 -> 13 (hedef 8). Komsu 29 icin saldiri olasiligi %78: iletim guveni 0.03 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=24.3s dugum 22 -> 13 (hedef 40). Komsu 29 icin saldiri olasiligi %78: iletim guveni 0.03 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+t=31.4s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %74: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=32.9s dugum 35 -> 26 (hedef 40). Komsu 42 icin saldiri olasiligi %72: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=36.4s dugum 35 -> 33 (hedef 40). Komsu 34 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=37.0s dugum 35 -> 42 (hedef 40). Komsu 34 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+# n=50 sabit_bh blackhole topo=211
+t=23.4s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %54: iletim guveni 0.10 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=24.3s dugum 43 -> 27 (hedef 40). Komsu 42 icin saldiri olasiligi %70: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=24.3s dugum 26 -> 17 (hedef 40). Komsu 24 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=25.3s dugum 43 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.11 (kanit 0.47). Baska uygun komsu secilmedi. Onceki sonraki-atlama 27 idi.
+t=25.4s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %58: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=25.9s dugum 43 -> 35 (hedef 8). Komsu 42 icin saldiri olasiligi %70: iletim guveni 0.07 (kanit 0.59). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=30.3s dugum 43 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+# n=50 hareketli1_bh blackhole topo=211
+t=22.9s dugum 23 -> 13 (hedef 8). Komsu 29 icin saldiri olasiligi %58: iletim guveni 0.18 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 6 idi.
+# n=50 hareketli1_bh blackhole topo=211
+t=25.8s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %73: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+# n=50 hareketli1_bh blackhole topo=211
+t=14.8s dugum 22 -> 29 (hedef 40). Komsu 37 icin saldiri olasiligi %53: iletim guveni 0.27 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 hareketli5_bh blackhole topo=211
+t=21.4s dugum 23 -> 47 (hedef 8). Komsu 6 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+# n=50 sabit_bh blackhole topo=212
+t=24.3s dugum 19 -> 26 (hedef 38). Komsu 28 icin saldiri olasiligi %71: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=27.3s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=32.8s dugum 46 -> 44 (hedef 49). Komsu 37 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 sabit_bh blackhole topo=212
+t=23.3s dugum 19 -> 27 (hedef 38). Komsu 28 icin saldiri olasiligi %75: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=26.8s dugum 35 -> 44 (hedef 38). Komsu 37 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=27.3s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %73: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=28.3s dugum 35 -> 36 (hedef 38). Komsu 37 icin saldiri olasiligi %71: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=28.8s dugum 46 -> 44 (hedef 49). Komsu 44 icin saldiri olasiligi %78: iletim guveni 0.07 (kanit 0.61). Baska uygun komsu secilmedi. Onceki sonraki-atlama 30 idi.
+t=30.8s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %73: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+# n=50 sabit_bh blackhole topo=212
+t=23.3s dugum 19 -> 12 (hedef 38). Komsu 28 icin saldiri olasiligi %70: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=23.8s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %74: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=25.3s dugum 46 -> 45 (hedef 49). Komsu 37 icin saldiri olasiligi %67: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=33.3s dugum 27 -> 35 (hedef 38). Komsu 28 icin saldiri olasiligi %58: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=34.9s dugum 11 -> 12 (hedef 38). Komsu 20 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli1_bh blackhole topo=212
+t=22.8s dugum 12 -> 19 (hedef 38). Komsu 28 icin saldiri olasiligi %53: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 hareketli1_bh blackhole topo=212
+t=26.4s dugum 45 -> 36 (hedef 49). Komsu 43 icin saldiri olasiligi %77: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 hareketli3_bh blackhole topo=212
+t=23.3s dugum 36 -> 22 (hedef 49). Komsu 44 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 hareketli3_bh blackhole topo=212
+t=25.3s dugum 36 -> 22 (hedef 49). Komsu 43 icin saldiri olasiligi %69: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+# n=50 hareketli3_bh blackhole topo=212
+t=22.8s dugum 36 -> 29 (hedef 49). Komsu 43 icin saldiri olasiligi %64: iletim guveni 0.27 (kanit 0.58). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=23.9s dugum 36 -> 44 (hedef 49). Komsu 43 icin saldiri olasiligi %68: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=25.4s dugum 36 -> 13 (hedef 49). Komsu 43 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=30.8s dugum 13 -> 28 (hedef 49). Komsu 44 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=31.3s dugum 13 -> 3 (hedef 49). Komsu 44 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 hareketli5_bh blackhole topo=212
+t=24.4s dugum 3 -> 29 (hedef 49). Komsu 44 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 hareketli5_bh blackhole topo=212
+t=20.3s dugum 15 -> 10 (hedef 0). Komsu 13 icin saldiri olasiligi %58: iletim guveni 0.41 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=20.4s dugum 15 -> 18 (hedef 0). Komsu 13 icin saldiri olasiligi %58: iletim guveni 0.40 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=25.9s dugum 10 -> 23 (hedef 38). Komsu 20 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+# n=50 hareketli3_gh25 grayhole topo=212
+t=24.8s dugum 15 -> 5 (hedef 0). Komsu 13 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_yok none topo=212
+t=25.1s dugum 15 -> 5 (hedef 0). Komsu 13 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 gecikme0 blackhole topo=201
+t=25.8s dugum 24 -> 25 (hedef 9). Komsu 16 icin saldiri olasiligi %63: iletim guveni 0.17 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.8s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %58: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=27.3s dugum 24 -> 16 (hedef 9). Komsu 17 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=30.3s dugum 24 -> 17 (hedef 9). Komsu 25 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=30.8s dugum 24 -> 16 (hedef 9). Komsu 16 icin saldiri olasiligi %66: iletim guveni 0.06 (kanit 0.66). Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=30.9s dugum 24 -> 17 (hedef 9). Komsu 16 icin saldiri olasiligi %60: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 gecikme2 blackhole topo=201
+t=23.3s dugum 33 -> 26 (hedef 9). Komsu 25 icin saldiri olasiligi %55: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=26.4s dugum 48 -> 32 (hedef 9). Komsu 32 icin saldiri olasiligi %67: iletim guveni 0.12 (kanit 0.45). Baska uygun komsu secilmedi. Onceki sonraki-atlama 40 idi.
+t=26.9s dugum 48 -> 40 (hedef 9). Komsu 32 icin saldiri olasiligi %59: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=27.8s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=28.3s dugum 9 -> 2 (hedef 36). Komsu 18 icin saldiri olasiligi %71: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=28.4s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %71: iletim guveni 0.04 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=28.5s dugum 9 -> 2 (hedef 36). Komsu 18 icin saldiri olasiligi %72: iletim guveni 0.05 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=28.7s dugum 9 -> 16 (hedef 36). Komsu 18 icin saldiri olasiligi %72: iletim guveni 0.05 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=28.8s dugum 9 -> 2 (hedef 36). Komsu 18 icin saldiri olasiligi %73: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=29.8s dugum 9 -> 18 (hedef 36). Komsu 18 icin saldiri olasiligi %74: iletim guveni 0.09 (kanit 0.52). Baska uygun komsu secilmedi. Onceki sonraki-atlama 2 idi.
+t=29.9s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %68: iletim guveni 0.10 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=30.9s dugum 9 -> 2 (hedef 36). Komsu 18 icin saldiri olasiligi %71: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=32.3s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+# n=50 gecikme1 blackhole topo=201
+t=23.4s dugum 48 -> 32 (hedef 9). Komsu 32 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 41 idi.
+t=23.7s dugum 48 -> 41 (hedef 9). Komsu 32 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=27.7s dugum 26 -> 19 (hedef 9). Komsu 17 icin saldiri olasiligi %53: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=28.5s dugum 26 -> 27 (hedef 9). Komsu 17 icin saldiri olasiligi %67: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=28.8s dugum 26 -> 19 (hedef 9). Komsu 17 icin saldiri olasiligi %70: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 gecikme4 blackhole topo=201
+t=22.3s dugum 8 -> 10 (hedef 36). Komsu 16 icin saldiri olasiligi %54: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=23.8s dugum 8 -> 16 (hedef 36). Komsu 16 icin saldiri olasiligi %65: iletim guveni 0.17 (kanit 0.32). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=24.8s dugum 8 -> 10 (hedef 36). Komsu 16 icin saldiri olasiligi %50: iletim guveni 0.10 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=25.1s dugum 8 -> 9 (hedef 36). Komsu 16 icin saldiri olasiligi %57: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=26.8s dugum 8 -> 10 (hedef 36). Komsu 16 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=27.4s dugum 43 -> 27 (hedef 9). Komsu 27 icin saldiri olasiligi %68: iletim guveni 0.14 (kanit 0.38). Baska uygun komsu secilmedi. Onceki sonraki-atlama 36 idi.
+t=28.3s dugum 43 -> 36 (hedef 9). Komsu 27 icin saldiri olasiligi %57: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=29.4s dugum 48 -> 32 (hedef 9). Komsu 32 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 40 idi.
+t=29.7s dugum 9 -> 18 (hedef 36). Komsu 18 icin saldiri olasiligi %67: iletim guveni 0.17 (kanit 0.32). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=29.9s dugum 9 -> 10 (hedef 36). Komsu 18 icin saldiri olasiligi %59: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=30.3s dugum 9 -> 2 (hedef 36). Komsu 18 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+# n=50 gecikme0 blackhole topo=202
+t=22.8s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %57: iletim guveni 0.16 (kanit 0.76). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=23.3s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %60: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.8s dugum 35 -> 44 (hedef 3). Komsu 42 icin saldiri olasiligi %56: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 gecikme1 blackhole topo=202
+t=22.8s dugum 38 -> 45 (hedef 49). Komsu 36 icin saldiri olasiligi %50: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=23.3s dugum 43 -> 44 (hedef 3). Komsu 42 icin saldiri olasiligi %55: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=24.0s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=27.8s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %59: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=30.3s dugum 44 -> 42 (hedef 49). Komsu 42 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 43 idi.
+t=30.5s dugum 44 -> 35 (hedef 49). Komsu 42 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=30.7s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=30.8s dugum 44 -> 35 (hedef 49). Komsu 42 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=30.9s dugum 44 -> 35 (hedef 3). Komsu 42 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=30.9s dugum 28 -> 27 (hedef 3). Komsu 19 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=31.4s dugum 44 -> 42 (hedef 49). Komsu 42 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=34.3s dugum 28 -> 19 (hedef 3). Komsu 27 icin saldiri olasiligi %56: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=34.4s dugum 28 -> 12 (hedef 3). Komsu 27 icin saldiri olasiligi %56: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=35.0s dugum 28 -> 20 (hedef 3). Komsu 27 icin saldiri olasiligi %60: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 gecikme2 blackhole topo=202
+t=24.4s dugum 17 -> 26 (hedef 37). Komsu 19 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=24.8s dugum 44 -> 43 (hedef 49). Komsu 42 icin saldiri olasiligi %66: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=25.0s dugum 26 -> 27 (hedef 3). Komsu 19 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.8s dugum 26 -> 35 (hedef 37). Komsu 19 icin saldiri olasiligi %70: iletim guveni 0.05 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=25.9s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %73: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=26.4s dugum 26 -> 18 (hedef 3). Komsu 19 icin saldiri olasiligi %73: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=26.4s dugum 17 -> 19 (hedef 37). Komsu 19 icin saldiri olasiligi %74: iletim guveni 0.09 (kanit 0.53). Baska uygun komsu secilmedi. Onceki sonraki-atlama 18 idi.
+t=26.5s dugum 26 -> 27 (hedef 3). Komsu 19 icin saldiri olasiligi %74: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=26.5s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %69: iletim guveni 0.10 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=27.4s dugum 17 -> 26 (hedef 37). Komsu 19 icin saldiri olasiligi %71: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=27.9s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %70: iletim guveni 0.13 (kanit 0.42). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=28.3s dugum 26 -> 35 (hedef 49). Komsu 33 icin saldiri olasiligi %56: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=29.4s dugum 26 -> 25 (hedef 49). Komsu 33 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=29.5s dugum 17 -> 26 (hedef 37). Komsu 19 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=30.4s dugum 26 -> 35 (hedef 49). Komsu 33 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=31.8s dugum 26 -> 25 (hedef 49). Komsu 33 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+# n=50 gecikme4 blackhole topo=202
+t=23.9s dugum 43 -> 35 (hedef 3). Komsu 36 icin saldiri olasiligi %55: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=24.0s dugum 38 -> 37 (hedef 49). Komsu 36 icin saldiri olasiligi %59: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 45 idi.
+t=24.8s dugum 38 -> 45 (hedef 49). Komsu 36 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=25.0s dugum 38 -> 37 (hedef 49). Komsu 36 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 45 idi.
+t=25.1s dugum 38 -> 45 (hedef 49). Komsu 36 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=26.8s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %65: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=28.3s dugum 17 -> 19 (hedef 37). Komsu 19 icin saldiri olasiligi %74: iletim guveni 0.07 (kanit 0.61). Baska uygun komsu secilmedi. Onceki sonraki-atlama 18 idi.
+t=29.3s dugum 17 -> 18 (hedef 37). Komsu 19 icin saldiri olasiligi %64: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=31.0s dugum 26 -> 18 (hedef 3). Komsu 19 icin saldiri olasiligi %72: iletim guveni 0.13 (kanit 0.40). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=31.3s dugum 26 -> 27 (hedef 3). Komsu 19 icin saldiri olasiligi %71: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=32.5s dugum 26 -> 17 (hedef 3). Komsu 19 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 gecikme0 blackhole topo=203
+t=32.8s dugum 18 -> 10 (hedef 2). Komsu 9 icin saldiri olasiligi %51: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 gecikme2 blackhole topo=203
+t=23.8s dugum 16 -> 17 (hedef 46). Komsu 24 icin saldiri olasiligi %61: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+t=24.8s dugum 16 -> 25 (hedef 46). Komsu 24 icin saldiri olasiligi %71: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.9s dugum 16 -> 17 (hedef 46). Komsu 24 icin saldiri olasiligi %72: iletim guveni 0.09 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+# n=50 gecikme4 blackhole topo=203
+t=17.8s dugum 16 -> 17 (hedef 46). Komsu 25 icin saldiri olasiligi %51: iletim guveni 0.35 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+t=23.8s dugum 16 -> 24 (hedef 46). Komsu 24 icin saldiri olasiligi %68: iletim guveni 0.07 (kanit 0.60). Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=25.3s dugum 16 -> 17 (hedef 46). Komsu 24 icin saldiri olasiligi %61: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+# n=50 gecikme4 blackhole topo=204
+t=24.4s dugum 31 -> 30 (hedef 27). Komsu 30 icin saldiri olasiligi %68: iletim guveni 0.11 (kanit 0.48). Baska uygun komsu secilmedi. Onceki sonraki-atlama 38 idi.
+t=25.8s dugum 31 -> 38 (hedef 27). Komsu 30 icin saldiri olasiligi %61: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+# n=50 gecikme0 blackhole topo=205
+t=23.3s dugum 35 -> 27 (hedef 23). Komsu 28 icin saldiri olasiligi %54: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=23.4s dugum 21 -> 19 (hedef 16). Komsu 28 icin saldiri olasiligi %70: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 gecikme2 blackhole topo=205
+t=18.9s dugum 12 -> 21 (hedef 23). Komsu 21 icin saldiri olasiligi %55: iletim guveni 0.09 (kanit 0.52). Baska uygun komsu secilmedi. Onceki sonraki-atlama 14 idi.
+t=24.9s dugum 35 -> 44 (hedef 23). Komsu 28 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=26.3s dugum 35 -> 28 (hedef 23). Komsu 28 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 44 idi.
+t=27.0s dugum 35 -> 44 (hedef 23). Komsu 28 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=32.7s dugum 44 -> 37 (hedef 23). Komsu 28 icin saldiri olasiligi %52: iletim guveni 0.17 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+# n=50 gecikme4 blackhole topo=205
+t=19.9s dugum 12 -> 21 (hedef 23). Komsu 21 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 14 idi.
+t=26.9s dugum 35 -> 44 (hedef 23). Komsu 28 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=27.3s dugum 35 -> 28 (hedef 23). Komsu 28 icin saldiri olasiligi %58: iletim guveni 0.04 (kanit 0.74). Baska uygun komsu secilmedi. Onceki sonraki-atlama 44 idi.
+t=29.3s dugum 35 -> 44 (hedef 23). Komsu 28 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=30.3s dugum 35 -> 36 (hedef 23). Komsu 28 icin saldiri olasiligi %73: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=31.0s dugum 35 -> 44 (hedef 23). Komsu 28 icin saldiri olasiligi %74: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+# n=50 gecikme2 blackhole topo=206
+t=25.0s dugum 1 -> 9 (hedef 21). Komsu 3 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=25.3s dugum 1 -> 3 (hedef 21). Komsu 3 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 9 idi.
+t=27.1s dugum 1 -> 9 (hedef 21). Komsu 3 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 gecikme4 blackhole topo=206
+t=22.3s dugum 41 -> 42 (hedef 30). Komsu 34 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=22.8s dugum 1 -> 9 (hedef 21). Komsu 3 icin saldiri olasiligi %55: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=24.3s dugum 1 -> 3 (hedef 21). Komsu 3 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 9 idi.
+# n=50 gecikme0 blackhole topo=207
+t=22.8s dugum 19 -> 27 (hedef 2). Komsu 11 icin saldiri olasiligi %53: iletim guveni 0.20 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=23.3s dugum 19 -> 20 (hedef 2). Komsu 11 icin saldiri olasiligi %68: iletim guveni 0.04 (kanit 0.72). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=26.8s dugum 19 -> 12 (hedef 2). Komsu 11 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 gecikme1 blackhole topo=207
+t=24.3s dugum 27 -> 18 (hedef 2). Komsu 11 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=24.4s dugum 27 -> 19 (hedef 2). Komsu 11 icin saldiri olasiligi %68: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=25.4s dugum 27 -> 18 (hedef 2). Komsu 11 icin saldiri olasiligi %72: iletim guveni 0.06 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.5s dugum 27 -> 19 (hedef 2). Komsu 11 icin saldiri olasiligi %72: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+# n=50 gecikme2 blackhole topo=207
+t=23.8s dugum 0 -> 2 (hedef 39). Komsu 1 icin saldiri olasiligi %58: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 1 idi.
+t=24.3s dugum 0 -> 16 (hedef 39). Komsu 1 icin saldiri olasiligi %67: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=25.8s dugum 20 -> 27 (hedef 2). Komsu 11 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.9s dugum 0 -> 2 (hedef 39). Komsu 1 icin saldiri olasiligi %71: iletim guveni 0.09 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=25.9s dugum 20 -> 11 (hedef 2). Komsu 11 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 27 idi.
+t=26.8s dugum 0 -> 16 (hedef 39). Komsu 1 icin saldiri olasiligi %68: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=26.8s dugum 27 -> 11 (hedef 2). Komsu 11 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 18 idi.
+t=27.4s dugum 27 -> 19 (hedef 2). Komsu 11 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=27.5s dugum 27 -> 18 (hedef 2). Komsu 11 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 gecikme0 blackhole topo=208
+t=23.0s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %52: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 gecikme4 blackhole topo=207
+t=22.8s dugum 12 -> 19 (hedef 16). Komsu 11 icin saldiri olasiligi %58: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=23.1s dugum 0 -> 16 (hedef 39). Komsu 1 icin saldiri olasiligi %51: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=23.2s dugum 0 -> 9 (hedef 39). Komsu 1 icin saldiri olasiligi %51: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=23.3s dugum 20 -> 11 (hedef 2). Komsu 11 icin saldiri olasiligi %55: iletim guveni 0.11 (kanit 0.47). Baska uygun komsu secilmedi. Onceki sonraki-atlama 19 idi.
+t=23.4s dugum 0 -> 16 (hedef 39). Komsu 1 icin saldiri olasiligi %61: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=23.6s dugum 0 -> 9 (hedef 39). Komsu 1 icin saldiri olasiligi %61: iletim guveni 0.07 (kanit 0.59). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=23.8s dugum 0 -> 1 (hedef 39). Komsu 1 icin saldiri olasiligi %65: iletim guveni 0.08 (kanit 0.57). Baska uygun komsu secilmedi. Onceki sonraki-atlama 9 idi.
+t=24.8s dugum 12 -> 20 (hedef 16). Komsu 11 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.8s dugum 0 -> 9 (hedef 39). Komsu 1 icin saldiri olasiligi %60: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 1 idi.
+t=27.8s dugum 0 -> 16 (hedef 39). Komsu 1 icin saldiri olasiligi %66: iletim guveni 0.13 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=29.2s dugum 0 -> 9 (hedef 39). Komsu 1 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 gecikme1 blackhole topo=208
+t=24.0s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 gecikme2 blackhole topo=208
+t=25.3s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=25.4s dugum 2 -> 3 (hedef 6). Komsu 3 icin saldiri olasiligi %70: iletim guveni 0.04 (kanit 0.74). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=25.5s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=25.9s dugum 2 -> 3 (hedef 6). Komsu 3 icin saldiri olasiligi %72: iletim guveni 0.04 (kanit 0.73). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=26.0s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %66: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=26.1s dugum 2 -> 3 (hedef 6). Komsu 3 icin saldiri olasiligi %72: iletim guveni 0.04 (kanit 0.72). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=26.2s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %66: iletim guveni 0.05 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=26.3s dugum 2 -> 3 (hedef 6). Komsu 3 icin saldiri olasiligi %73: iletim guveni 0.05 (kanit 0.70). Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=27.4s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %65: iletim guveni 0.05 (kanit 0.70). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 gecikme4 blackhole topo=208
+t=25.9s dugum 41 -> 42 (hedef 4). Komsu 34 icin saldiri olasiligi %61: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=27.0s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %65: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=30.4s dugum 2 -> 3 (hedef 6). Komsu 3 icin saldiri olasiligi %69: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+t=31.1s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %53: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 gecikme0 blackhole topo=209
+t=30.3s dugum 18 -> 17 (hedef 48). Komsu 34 icin saldiri olasiligi %69: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=30.8s dugum 33 -> 24 (hedef 7). Komsu 26 icin saldiri olasiligi %52: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=30.9s dugum 33 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %53: iletim guveni 0.16 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+t=31.3s dugum 18 -> 34 (hedef 48). Komsu 34 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 17 idi.
+t=31.8s dugum 33 -> 24 (hedef 7). Komsu 26 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 gecikme1 blackhole topo=209
+t=24.8s dugum 27 -> 19 (hedef 7). Komsu 26 icin saldiri olasiligi %53: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=25.1s dugum 27 -> 11 (hedef 7). Komsu 26 icin saldiri olasiligi %53: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=25.1s dugum 35 -> 27 (hedef 29). Komsu 36 icin saldiri olasiligi %62: iletim guveni 0.03 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=29.3s dugum 35 -> 33 (hedef 48). Komsu 34 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=35.8s dugum 33 -> 35 (hedef 29). Komsu 26 icin saldiri olasiligi %58: iletim guveni 0.23 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 41 idi.
+t=36.2s dugum 33 -> 41 (hedef 29). Komsu 26 icin saldiri olasiligi %60: iletim guveni 0.26 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=36.3s dugum 33 -> 35 (hedef 29). Komsu 26 icin saldiri olasiligi %64: iletim guveni 0.26 (kanit 0.59). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 41 idi.
+t=36.4s dugum 33 -> 41 (hedef 29). Komsu 26 icin saldiri olasiligi %64: iletim guveni 0.27 (kanit 0.57). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=36.9s dugum 33 -> 25 (hedef 7). Komsu 26 icin saldiri olasiligi %62: iletim guveni 0.31 (kanit 0.49). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=37.3s dugum 33 -> 25 (hedef 29). Komsu 26 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 41 idi.
+t=37.8s dugum 33 -> 41 (hedef 29). Komsu 26 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+# n=50 gecikme2 blackhole topo=209
+t=25.3s dugum 18 -> 27 (hedef 48). Komsu 34 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=25.4s dugum 18 -> 34 (hedef 48). Komsu 34 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 27 idi.
+t=30.0s dugum 33 -> 35 (hedef 7). Komsu 26 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=30.3s dugum 18 -> 25 (hedef 48). Komsu 34 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=31.9s dugum 33 -> 25 (hedef 7). Komsu 26 icin saldiri olasiligi %73: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+# n=50 gecikme4 blackhole topo=209
+t=22.3s dugum 20 -> 28 (hedef 48). Komsu 28 icin saldiri olasiligi %50: iletim guveni 0.18 (kanit 0.60). Baska uygun komsu secilmedi. Onceki sonraki-atlama 27 idi.
+t=23.0s dugum 20 -> 11 (hedef 48). Komsu 28 icin saldiri olasiligi %52: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=23.9s dugum 20 -> 28 (hedef 48). Komsu 28 icin saldiri olasiligi %67: iletim guveni 0.06 (kanit 0.64). Baska uygun komsu secilmedi. Onceki sonraki-atlama 11 idi.
+t=24.4s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=24.9s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=25.3s dugum 20 -> 27 (hedef 48). Komsu 28 icin saldiri olasiligi %61: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=26.4s dugum 33 -> 35 (hedef 7). Komsu 26 icin saldiri olasiligi %60: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=26.4s dugum 33 -> 35 (hedef 29). Komsu 26 icin saldiri olasiligi %60: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=27.1s dugum 20 -> 11 (hedef 48). Komsu 28 icin saldiri olasiligi %70: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=27.3s dugum 35 -> 27 (hedef 7). Komsu 36 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=27.4s dugum 35 -> 26 (hedef 7). Komsu 36 icin saldiri olasiligi %69: iletim guveni 0.04 (kanit 0.76). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=27.8s dugum 35 -> 27 (hedef 7). Komsu 36 icin saldiri olasiligi %70: iletim guveni 0.04 (kanit 0.76). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=28.8s dugum 35 -> 26 (hedef 7). Komsu 36 icin saldiri olasiligi %72: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=28.9s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %69: iletim guveni 0.12 (kanit 0.45). Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=28.9s dugum 33 -> 34 (hedef 29). Komsu 26 icin saldiri olasiligi %69: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=29.4s dugum 33 -> 35 (hedef 7). Komsu 26 icin saldiri olasiligi %62: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=29.4s dugum 20 -> 27 (hedef 48). Komsu 28 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=31.4s dugum 35 -> 27 (hedef 7). Komsu 36 icin saldiri olasiligi %70: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=31.4s dugum 35 -> 27 (hedef 29). Komsu 36 icin saldiri olasiligi %72: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=31.9s dugum 33 -> 26 (hedef 7). Komsu 26 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=32.5s dugum 35 -> 27 (hedef 29). Komsu 36 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=33.8s dugum 35 -> 43 (hedef 48). Komsu 26 icin saldiri olasiligi %66: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=34.3s dugum 35 -> 43 (hedef 7). Komsu 26 icin saldiri olasiligi %65: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=35.3s dugum 35 -> 44 (hedef 7). Komsu 26 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+# n=50 gecikme0 blackhole topo=210
+t=25.3s dugum 29 -> 30 (hedef 31). Komsu 22 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+t=25.8s dugum 29 -> 30 (hedef 9). Komsu 22 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=27.8s dugum 29 -> 36 (hedef 9). Komsu 22 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+# n=50 gecikme1 blackhole topo=211
+t=22.7s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %53: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=22.8s dugum 43 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %60: iletim guveni 0.06 (kanit 0.63). Baska uygun komsu secilmedi. Onceki sonraki-atlama 34 idi.
+t=22.9s dugum 2 -> 1 (hedef 8). Komsu 9 icin saldiri olasiligi %54: iletim guveni 0.16 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=24.1s dugum 2 -> 1 (hedef 40). Komsu 9 icin saldiri olasiligi %72: iletim guveni 0.05 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=30.9s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %50: iletim guveni 0.08 (kanit 0.58). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=31.0s dugum 35 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %57: iletim guveni 0.07 (kanit 0.59). Baska uygun komsu secilmedi. Onceki sonraki-atlama 43 idi.
+t=31.4s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %55: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+# n=50 gecikme0 blackhole topo=211
+t=22.9s dugum 35 -> 43 (hedef 40). Komsu 42 icin saldiri olasiligi %57: iletim guveni 0.10 (kanit 0.75). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=25.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %58: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.0s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %59: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=26.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=28.5s dugum 43 -> 27 (hedef 40). Komsu 42 icin saldiri olasiligi %68: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=28.9s dugum 43 -> 36 (hedef 40). Komsu 42 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=30.3s dugum 43 -> 27 (hedef 40). Komsu 34 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+# n=50 gecikme2 blackhole topo=211
+t=28.9s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=30.3s dugum 43 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %73: iletim guveni 0.07 (kanit 0.62). Baska uygun komsu secilmedi. Onceki sonraki-atlama 34 idi.
+t=30.4s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %67: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=30.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %71: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=31.0s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %72: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=31.4s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %72: iletim guveni 0.08 (kanit 0.58). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=31.5s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %73: iletim guveni 0.08 (kanit 0.57). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=32.3s dugum 43 -> 42 (hedef 40). Komsu 42 icin saldiri olasiligi %72: iletim guveni 0.13 (kanit 0.41). Baska uygun komsu secilmedi. Onceki sonraki-atlama 34 idi.
+t=32.4s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %64: iletim guveni 0.14 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=32.5s dugum 43 -> 34 (hedef 40). Komsu 42 icin saldiri olasiligi %70: iletim guveni 0.15 (kanit 0.36). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=32.9s dugum 43 -> 35 (hedef 40). Komsu 42 icin saldiri olasiligi %67: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 gecikme4 blackhole topo=211
+t=24.5s dugum 22 -> 13 (hedef 40). Komsu 29 icin saldiri olasiligi %70: iletim guveni 0.07 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+t=25.8s dugum 13 -> 12 (hedef 40). Komsu 20 icin saldiri olasiligi %58: iletim guveni 0.06 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=25.8s dugum 13 -> 11 (hedef 8). Komsu 20 icin saldiri olasiligi %59: iletim guveni 0.06 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=25.9s dugum 13 -> 21 (hedef 40). Komsu 20 icin saldiri olasiligi %67: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=26.4s dugum 13 -> 12 (hedef 40). Komsu 20 icin saldiri olasiligi %68: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=27.0s dugum 22 -> 38 (hedef 40). Komsu 29 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=27.0s dugum 22 -> 38 (hedef 8). Komsu 29 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+# n=50 gecikme0 blackhole topo=212
+t=24.3s dugum 19 -> 26 (hedef 38). Komsu 28 icin saldiri olasiligi %71: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=27.3s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=32.8s dugum 46 -> 44 (hedef 49). Komsu 37 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 gecikme1 blackhole topo=212
+t=23.8s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %57: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=28.3s dugum 19 -> 20 (hedef 38). Komsu 28 icin saldiri olasiligi %61: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=30.3s dugum 46 -> 44 (hedef 49). Komsu 37 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=32.3s dugum 19 -> 26 (hedef 38). Komsu 20 icin saldiri olasiligi %60: iletim guveni 0.05 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=32.6s dugum 19 -> 20 (hedef 38). Komsu 20 icin saldiri olasiligi %66: iletim guveni 0.05 (kanit 0.71). Baska uygun komsu secilmedi. Onceki sonraki-atlama 26 idi.
+t=33.4s dugum 19 -> 26 (hedef 38). Komsu 20 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 gecikme2 blackhole topo=212
+t=23.8s dugum 19 -> 20 (hedef 38). Komsu 28 icin saldiri olasiligi %54: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=24.3s dugum 46 -> 44 (hedef 49). Komsu 37 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=27.4s dugum 11 -> 20 (hedef 38). Komsu 20 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 4 idi.
+t=31.8s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=34.2s dugum 19 -> 28 (hedef 38). Komsu 28 icin saldiri olasiligi %61: iletim guveni 0.14 (kanit 0.38). Baska uygun komsu secilmedi. Onceki sonraki-atlama 20 idi.
+# n=50 gecikme4 blackhole topo=212
+t=23.3s dugum 46 -> 37 (hedef 49). Komsu 37 icin saldiri olasiligi %67: iletim guveni 0.11 (kanit 0.47). Baska uygun komsu secilmedi. Onceki sonraki-atlama 44 idi.
+t=23.9s dugum 46 -> 44 (hedef 49). Komsu 44 icin saldiri olasiligi %60: iletim guveni 0.07 (kanit 0.59). Baska uygun komsu secilmedi. Onceki sonraki-atlama 37 idi.
+t=24.0s dugum 46 -> 37 (hedef 49). Komsu 37 icin saldiri olasiligi %64: iletim guveni 0.08 (kanit 0.57). Baska uygun komsu secilmedi. Onceki sonraki-atlama 44 idi.
+t=24.3s dugum 46 -> 44 (hedef 49). Komsu 44 icin saldiri olasiligi %65: iletim guveni 0.08 (kanit 0.56). Baska uygun komsu secilmedi. Onceki sonraki-atlama 37 idi.
+t=25.4s dugum 19 -> 20 (hedef 38). Komsu 28 icin saldiri olasiligi %58: iletim guveni 0.08 (kanit 0.58). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=27.3s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %63: iletim guveni 0.05 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=27.9s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %70: iletim guveni 0.05 (kanit 0.68). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=28.0s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %71: iletim guveni 0.06 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=28.1s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %71: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=28.4s dugum 46 -> 38 (hedef 49). Komsu 44 icin saldiri olasiligi %72: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=28.5s dugum 46 -> 44 (hedef 49). Komsu 44 icin saldiri olasiligi %72: iletim guveni 0.07 (kanit 0.61). Baska uygun komsu secilmedi. Onceki sonraki-atlama 38 idi.
+t=28.6s dugum 46 -> 38 (hedef 49). Komsu 44 icin saldiri olasiligi %66: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=29.0s dugum 46 -> 44 (hedef 49). Komsu 44 icin saldiri olasiligi %72: iletim guveni 0.08 (kanit 0.56). Baska uygun komsu secilmedi. Onceki sonraki-atlama 38 idi.
+t=30.3s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %63: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=31.4s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %72: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=31.8s dugum 46 -> 37 (hedef 49). Komsu 44 icin saldiri olasiligi %70: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=31.9s dugum 46 -> 30 (hedef 49). Komsu 44 icin saldiri olasiligi %70: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=32.5s dugum 46 -> 38 (hedef 49). Komsu 44 icin saldiri olasiligi %69: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=34.5s dugum 19 -> 20 (hedef 38). Komsu 20 icin saldiri olasiligi %58: iletim guveni 0.34 (kanit 0.72). Baska uygun komsu secilmedi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_bh blackhole topo=401
+t=23.3s dugum 25 -> 26 (hedef 40). Komsu 32 icin saldiri olasiligi %58: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+# n=50 hareketli5_bh blackhole topo=401
+t=32.3s dugum 43 -> 20 (hedef 40). Komsu 33 icin saldiri olasiligi %52: iletim guveni 0.08 (kanit 0.59). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=33.8s dugum 43 -> 3 (hedef 40). Komsu 33 icin saldiri olasiligi %70: iletim guveni 0.09 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 sabit_bh blackhole topo=402
+t=22.8s dugum 11 -> 12 (hedef 6). Komsu 4 icin saldiri olasiligi %53: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=23.3s dugum 11 -> 20 (hedef 6). Komsu 4 icin saldiri olasiligi %68: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=23.4s dugum 11 -> 12 (hedef 6). Komsu 4 icin saldiri olasiligi %68: iletim guveni 0.04 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=24.3s dugum 11 -> 20 (hedef 6). Komsu 4 icin saldiri olasiligi %73: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=25.8s dugum 11 -> 3 (hedef 6). Komsu 4 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=28.3s dugum 3 -> 12 (hedef 6). Komsu 4 icin saldiri olasiligi %55: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=28.4s dugum 3 -> 11 (hedef 6). Komsu 4 icin saldiri olasiligi %55: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=29.3s dugum 3 -> 12 (hedef 6). Komsu 4 icin saldiri olasiligi %67: iletim guveni 0.09 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=30.3s dugum 3 -> 4 (hedef 6). Komsu 4 icin saldiri olasiligi %67: iletim guveni 0.12 (kanit 0.44). Baska uygun komsu secilmedi. Onceki sonraki-atlama 12 idi.
+# n=50 hareketli3_bh blackhole topo=402
+t=24.3s dugum 36 -> 30 (hedef 2). Komsu 18 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=24.4s dugum 36 -> 21 (hedef 2). Komsu 18 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=32.3s dugum 42 -> 33 (hedef 46). Komsu 33 icin saldiri olasiligi %53: iletim guveni 0.08 (kanit 0.55). Baska uygun komsu secilmedi. Onceki sonraki-atlama 49 idi.
+t=32.4s dugum 42 -> 49 (hedef 46). Komsu 33 icin saldiri olasiligi %52: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=32.9s dugum 42 -> 33 (hedef 46). Komsu 33 icin saldiri olasiligi %61: iletim guveni 0.07 (kanit 0.61). Baska uygun komsu secilmedi. Onceki sonraki-atlama 49 idi.
+# n=50 hareketli5_bh blackhole topo=402
+t=22.9s dugum 42 -> 33 (hedef 46). Komsu 33 icin saldiri olasiligi %63: iletim guveni 0.10 (kanit 0.51). Baska uygun komsu secilmedi. Onceki sonraki-atlama 49 idi.
+t=24.3s dugum 42 -> 24 (hedef 46). Komsu 33 icin saldiri olasiligi %56: iletim guveni 0.06 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=25.9s dugum 42 -> 27 (hedef 46). Komsu 33 icin saldiri olasiligi %63: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+# n=50 sabit_bh blackhole topo=403
+t=22.8s dugum 19 -> 27 (hedef 24). Komsu 26 icin saldiri olasiligi %54: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=26.3s dugum 20 -> 27 (hedef 16). Komsu 18 icin saldiri olasiligi %59: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=28.3s dugum 10 -> 26 (hedef 48). Komsu 18 icin saldiri olasiligi %62: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+t=28.3s dugum 20 -> 19 (hedef 16). Komsu 18 icin saldiri olasiligi %74: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli1_bh blackhole topo=403
+t=22.8s dugum 28 -> 20 (hedef 24). Komsu 18 icin saldiri olasiligi %57: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=26.8s dugum 20 -> 28 (hedef 16). Komsu 18 icin saldiri olasiligi %70: iletim guveni 0.18 (kanit 0.30). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=26.8s dugum 20 -> 28 (hedef 24). Komsu 18 icin saldiri olasiligi %70: iletim guveni 0.18 (kanit 0.30). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=28.4s dugum 20 -> 2 (hedef 16). Komsu 18 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=28.4s dugum 20 -> 2 (hedef 24). Komsu 18 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 hareketli5_bh blackhole topo=404
+t=32.9s dugum 14 -> 23 (hedef 46). Komsu 7 icin saldiri olasiligi %52: iletim guveni 0.15 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+# n=50 sabit_bh blackhole topo=405
+t=22.3s dugum 28 -> 29 (hedef 39). Komsu 30 icin saldiri olasiligi %55: iletim guveni 0.05 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=22.8s dugum 28 -> 30 (hedef 39). Komsu 30 icin saldiri olasiligi %67: iletim guveni 0.04 (kanit 0.72). Baska uygun komsu secilmedi. Onceki sonraki-atlama 29 idi.
+t=22.9s dugum 28 -> 29 (hedef 39). Komsu 30 icin saldiri olasiligi %61: iletim guveni 0.05 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=23.0s dugum 22 -> 30 (hedef 43). Komsu 29 icin saldiri olasiligi %53: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=23.3s dugum 22 -> 14 (hedef 3). Komsu 29 icin saldiri olasiligi %67: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=23.4s dugum 47 -> 46 (hedef 3). Komsu 31 icin saldiri olasiligi %66: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+t=23.8s dugum 28 -> 21 (hedef 39). Komsu 30 icin saldiri olasiligi %71: iletim guveni 0.05 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=24.8s dugum 22 -> 29 (hedef 43). Komsu 29 icin saldiri olasiligi %73: iletim guveni 0.08 (kanit 0.56). Baska uygun komsu secilmedi. Onceki sonraki-atlama 30 idi.
+t=29.3s dugum 14 -> 30 (hedef 39). Komsu 30 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 21 idi.
+t=30.3s dugum 14 -> 30 (hedef 39). Komsu 30 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 21 idi.
+# n=50 hareketli1_bh blackhole topo=405
+t=23.0s dugum 23 -> 39 (hedef 43). Komsu 30 icin saldiri olasiligi %51: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=23.4s dugum 47 -> 30 (hedef 3). Komsu 38 icin saldiri olasiligi %55: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+t=25.8s dugum 20 -> 12 (hedef 39). Komsu 29 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=27.3s dugum 47 -> 23 (hedef 3). Komsu 38 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=29.3s dugum 47 -> 46 (hedef 3). Komsu 30 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 23 idi.
+# n=50 hareketli5_bh blackhole topo=405
+t=23.3s dugum 23 -> 13 (hedef 43). Komsu 31 icin saldiri olasiligi %70: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=24.3s dugum 5 -> 13 (hedef 39). Komsu 31 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 7 idi.
+# n=50 hareketli3_bh blackhole topo=405
+t=25.4s dugum 23 -> 13 (hedef 3). Komsu 29 icin saldiri olasiligi %53: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 6 idi.
+t=26.3s dugum 23 -> 39 (hedef 3). Komsu 29 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.52). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=26.4s dugum 23 -> 31 (hedef 3). Komsu 29 icin saldiri olasiligi %68: iletim guveni 0.10 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 39 idi.
+t=26.5s dugum 23 -> 39 (hedef 43). Komsu 29 icin saldiri olasiligi %69: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=26.5s dugum 23 -> 39 (hedef 3). Komsu 29 icin saldiri olasiligi %68: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 31 idi.
+# n=50 hareketli3_bh blackhole topo=406
+t=28.8s dugum 29 -> 26 (hedef 0). Komsu 9 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+# n=50 hareketli5_bh blackhole topo=406
+t=34.9s dugum 24 -> 41 (hedef 6). Komsu 12 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+# n=50 sabit_bh blackhole topo=408
+t=27.4s dugum 11 -> 12 (hedef 39). Komsu 20 icin saldiri olasiligi %61: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=32.9s dugum 11 -> 20 (hedef 39). Komsu 12 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 hareketli1_bh blackhole topo=408
+t=22.8s dugum 44 -> 42 (hedef 4). Komsu 37 icin saldiri olasiligi %56: iletim guveni 0.22 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=23.3s dugum 21 -> 36 (hedef 24). Komsu 28 icin saldiri olasiligi %66: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=23.8s dugum 19 -> 4 (hedef 39). Komsu 20 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=25.3s dugum 21 -> 29 (hedef 24). Komsu 28 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=32.4s dugum 29 -> 38 (hedef 24). Komsu 20 icin saldiri olasiligi %57: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=34.4s dugum 29 -> 18 (hedef 24). Komsu 28 icin saldiri olasiligi %66: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 38 idi.
+# n=50 sabit_bh blackhole topo=409
+t=23.4s dugum 12 -> 13 (hedef 7). Komsu 5 icin saldiri olasiligi %61: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=23.9s dugum 12 -> 5 (hedef 7). Komsu 5 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 13 idi.
+t=24.3s dugum 12 -> 4 (hedef 7). Komsu 5 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+t=24.4s dugum 12 -> 5 (hedef 7). Komsu 5 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 4 idi.
+# n=50 hareketli1_bh blackhole topo=409
+t=22.8s dugum 44 -> 35 (hedef 3). Komsu 29 icin saldiri olasiligi %61: iletim guveni 0.18 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 hareketli5_bh blackhole topo=410
+t=22.9s dugum 21 -> 16 (hedef 24). Komsu 3 icin saldiri olasiligi %60: iletim guveni 0.17 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=23.3s dugum 21 -> 0 (hedef 24). Komsu 3 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 sabit_bh blackhole topo=411
+t=22.8s dugum 34 -> 32 (hedef 0). Komsu 25 icin saldiri olasiligi %52: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=23.3s dugum 34 -> 33 (hedef 0). Komsu 25 icin saldiri olasiligi %67: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+# n=50 hareketli1_bh blackhole topo=412
+t=23.3s dugum 11 -> 21 (hedef 38). Komsu 20 icin saldiri olasiligi %71: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=25.8s dugum 11 -> 26 (hedef 38). Komsu 20 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+t=25.8s dugum 26 -> 36 (hedef 38). Komsu 36 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 28 idi.
+t=25.8s dugum 11 -> 26 (hedef 23). Komsu 20 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+# n=50 hareketli1_bh blackhole topo=413
+t=23.8s dugum 11 -> 10 (hedef 5). Komsu 4 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+# n=50 hareketli3_bh blackhole topo=413
+t=22.8s dugum 34 -> 20 (hedef 6). Komsu 17 icin saldiri olasiligi %53: iletim guveni 0.23 (kanit 0.65). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=25.0s dugum 34 -> 3 (hedef 6). Komsu 12 icin saldiri olasiligi %60: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=25.3s dugum 19 -> 2 (hedef 0). Komsu 1 icin saldiri olasiligi %63: iletim guveni 0.15 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=25.5s dugum 34 -> 20 (hedef 6). Komsu 12 icin saldiri olasiligi %62: iletim guveni 0.18 (kanit 0.30). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=25.8s dugum 19 -> 11 (hedef 0). Komsu 1 icin saldiri olasiligi %64: iletim guveni 0.17 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=26.3s dugum 19 -> 21 (hedef 0). Komsu 1 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 sabit_bh blackhole topo=414
+t=27.3s dugum 37 -> 36 (hedef 1). Komsu 28 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_bh blackhole topo=416
+t=24.3s dugum 19 -> 11 (hedef 15). Komsu 20 icin saldiri olasiligi %70: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=24.9s dugum 19 -> 28 (hedef 15). Komsu 20 icin saldiri olasiligi %70: iletim guveni 0.17 (kanit 0.33). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+# n=50 sabit_bh blackhole topo=417
+t=25.6s dugum 44 -> 36 (hedef 3). Komsu 35 icin saldiri olasiligi %64: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=25.8s dugum 44 -> 35 (hedef 3). Komsu 35 icin saldiri olasiligi %71: iletim guveni 0.04 (kanit 0.74). Baska uygun komsu secilmedi. Onceki sonraki-atlama 36 idi.
+t=26.2s dugum 44 -> 36 (hedef 3). Komsu 35 icin saldiri olasiligi %65: iletim guveni 0.04 (kanit 0.73). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=26.3s dugum 4 -> 5 (hedef 7). Komsu 6 icin saldiri olasiligi %57: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=27.3s dugum 44 -> 43 (hedef 3). Komsu 35 icin saldiri olasiligi %73: iletim guveni 0.06 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=30.3s dugum 5 -> 13 (hedef 7). Komsu 6 icin saldiri olasiligi %61: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 14 idi.
+t=30.8s dugum 5 -> 4 (hedef 7). Komsu 6 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=30.9s dugum 5 -> 13 (hedef 7). Komsu 14 icin saldiri olasiligi %62: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=31.8s dugum 5 -> 4 (hedef 7). Komsu 14 icin saldiri olasiligi %69: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=33.3s dugum 5 -> 6 (hedef 7). Komsu 14 icin saldiri olasiligi %69: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=36.9s dugum 8 -> 1 (hedef 7). Komsu 1 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 10 idi.
+# n=50 hareketli1_bh blackhole topo=417
+t=35.8s dugum 43 -> 28 (hedef 7). Komsu 29 icin saldiri olasiligi %70: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=36.3s dugum 43 -> 28 (hedef 3). Komsu 29 icin saldiri olasiligi %70: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+# n=50 hareketli3_bh blackhole topo=417
+t=23.4s dugum 34 -> 33 (hedef 7). Komsu 35 icin saldiri olasiligi %69: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+# n=50 hareketli3_bh blackhole topo=419
+t=24.3s dugum 23 -> 44 (hedef 33). Komsu 38 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=24.4s dugum 23 -> 30 (hedef 33). Komsu 38 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+# n=50 sabit_bh blackhole topo=420
+t=24.3s dugum 12 -> 20 (hedef 49). Komsu 28 icin saldiri olasiligi %68: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+# n=50 hareketli1_bh blackhole topo=420
+t=24.3s dugum 45 -> 36 (hedef 33). Komsu 44 icin saldiri olasiligi %70: iletim guveni 0.12 (kanit 0.45). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=24.4s dugum 36 -> 18 (hedef 4). Komsu 19 icin saldiri olasiligi %57: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_bh blackhole topo=421
+t=32.8s dugum 26 -> 33 (hedef 36). Komsu 35 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=33.3s dugum 26 -> 27 (hedef 30). Komsu 35 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=33.3s dugum 26 -> 27 (hedef 36). Komsu 35 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=36.8s dugum 26 -> 35 (hedef 30). Komsu 19 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=36.8s dugum 26 -> 35 (hedef 36). Komsu 19 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 hareketli3_bh blackhole topo=421
+t=26.2s dugum 28 -> 13 (hedef 30). Komsu 22 icin saldiri olasiligi %50: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 sabit_bh blackhole topo=422
+t=27.4s dugum 19 -> 27 (hedef 39). Komsu 21 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 21 idi.
+# n=50 hareketli1_bh blackhole topo=422
+t=24.4s dugum 4 -> 13 (hedef 32). Komsu 2 icin saldiri olasiligi %69: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 hareketli3_bh blackhole topo=422
+t=26.8s dugum 26 -> 16 (hedef 39). Komsu 42 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=27.3s dugum 26 -> 11 (hedef 39). Komsu 42 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 hareketli5_bh blackhole topo=422
+t=24.4s dugum 4 -> 18 (hedef 32). Komsu 25 icin saldiri olasiligi %52: iletim guveni 0.14 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=50 sabit_bh blackhole topo=423
+t=22.9s dugum 12 -> 19 (hedef 24). Komsu 10 icin saldiri olasiligi %52: iletim guveni 0.13 (kanit 0.76). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=23.8s dugum 18 -> 17 (hedef 24). Komsu 26 icin saldiri olasiligi %72: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=23.9s dugum 18 -> 17 (hedef 40). Komsu 26 icin saldiri olasiligi %72: iletim guveni 0.10 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=24.5s dugum 17 -> 26 (hedef 7). Komsu 10 icin saldiri olasiligi %61: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=25.8s dugum 17 -> 10 (hedef 7). Komsu 10 icin saldiri olasiligi %71: iletim guveni 0.06 (kanit 0.64). Baska uygun komsu secilmedi. Onceki sonraki-atlama 26 idi.
+t=26.9s dugum 12 -> 11 (hedef 24). Komsu 10 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+# n=50 hareketli1_bh blackhole topo=423
+t=33.8s dugum 13 -> 3 (hedef 7). Komsu 14 icin saldiri olasiligi %64: iletim guveni 0.13 (kanit 0.42). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+t=34.3s dugum 13 -> 5 (hedef 7). Komsu 14 icin saldiri olasiligi %66: iletim guveni 0.14 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+# n=50 hareketli1_bh blackhole topo=424
+t=23.9s dugum 2 -> 20 (hedef 7). Komsu 12 icin saldiri olasiligi %59: iletim guveni 0.06 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=23.9s dugum 11 -> 2 (hedef 15). Komsu 12 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=23.9s dugum 2 -> 20 (hedef 15). Komsu 12 icin saldiri olasiligi %59: iletim guveni 0.06 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=24.4s dugum 2 -> 4 (hedef 7). Komsu 12 icin saldiri olasiligi %67: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=24.4s dugum 2 -> 4 (hedef 15). Komsu 12 icin saldiri olasiligi %67: iletim guveni 0.07 (kanit 0.60). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=100 uzun_bh blackhole topo=201
+t=40.4s dugum 74 -> 85 (hedef 99). Komsu 76 icin saldiri olasiligi %61: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 76 idi.
+t=42.4s dugum 74 -> 84 (hedef 99). Komsu 76 icin saldiri olasiligi %73: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 85 idi.
+# n=100 uzun_bh blackhole topo=202
+t=43.4s dugum 63 -> 62 (hedef 90). Komsu 72 icin saldiri olasiligi %66: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 72 idi.
+t=45.4s dugum 63 -> 52 (hedef 90). Komsu 72 icin saldiri olasiligi %75: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 62 idi.
+t=45.8s dugum 63 -> 52 (hedef 99). Komsu 72 icin saldiri olasiligi %70: iletim guveni 0.11 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 53 idi.
+t=46.3s dugum 63 -> 53 (hedef 99). Komsu 72 icin saldiri olasiligi %68: iletim guveni 0.15 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 52 idi.
+# n=100 uzun_bh blackhole topo=205
+t=46.8s dugum 72 -> 71 (hedef 90). Komsu 81 icin saldiri olasiligi %52: iletim guveni 0.07 (kanit 0.62). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 81 idi.
+# n=100 uzun_bh blackhole topo=207
+t=37.9s dugum 25 -> 45 (hedef 90). Komsu 36 icin saldiri olasiligi %69: iletim guveni 0.09 (kanit 0.53). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+# n=100 uzun_bh blackhole topo=211
+t=43.4s dugum 76 -> 77 (hedef 99). Komsu 78 icin saldiri olasiligi %63: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 78 idi.
+# n=100 hareketli3_bh blackhole topo=201
+t=23.8s dugum 23 -> 41 (hedef 18). Komsu 13 icin saldiri olasiligi %72: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+# n=100 sabit_bh blackhole topo=202
+t=26.3s dugum 57 -> 67 (hedef 88). Komsu 68 icin saldiri olasiligi %61: iletim guveni 0.06 (kanit 0.64). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 66 idi.
+# n=100 hareketli3_bh blackhole topo=202
+t=22.9s dugum 95 -> 97 (hedef 37). Komsu 77 icin saldiri olasiligi %50: iletim guveni 0.10 (kanit 0.75). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 77 idi.
+t=23.3s dugum 95 -> 94 (hedef 37). Komsu 77 icin saldiri olasiligi %67: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 97 idi.
+t=26.8s dugum 94 -> 85 (hedef 37). Komsu 77 icin saldiri olasiligi %59: iletim guveni 0.06 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 95 idi.
+# n=100 sabit_bh blackhole topo=203
+t=25.3s dugum 87 -> 97 (hedef 73). Komsu 85 icin saldiri olasiligi %58: iletim guveni 0.04 (kanit 0.74). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 85 idi.
+# n=200 hareketli3_bh blackhole topo=202
+t=22.8s dugum 112 -> 110 (hedef 162). Komsu 142 icin saldiri olasiligi %55: iletim guveni 0.14 (kanit 0.40). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 127 idi.
+# n=100 sabit_bh blackhole topo=204
+t=22.8s dugum 16 -> 15 (hedef 3). Komsu 5 icin saldiri olasiligi %52: iletim guveni 0.18 (kanit 0.77). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+t=26.9s dugum 48 -> 38 (hedef 22). Komsu 37 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+# n=200 hareketli3_bh blackhole topo=203
+t=26.8s dugum 80 -> 64 (hedef 8). Komsu 81 icin saldiri olasiligi %53: iletim guveni 0.14 (kanit 0.38). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 78 idi.
+# n=100 sabit_bh blackhole topo=205
+t=27.8s dugum 44 -> 46 (hedef 79). Komsu 46 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 35 idi.
+t=33.9s dugum 77 -> 67 (hedef 79). Komsu 68 icin saldiri olasiligi %60: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 78 idi.
+# n=200 hareketli3_bh blackhole topo=204
+t=31.3s dugum 112 -> 140 (hedef 182). Komsu 128 icin saldiri olasiligi %56: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 172 idi.
+# n=200 hareketli3_bh blackhole topo=206
+t=24.3s dugum 153 -> 123 (hedef 131). Komsu 124 icin saldiri olasiligi %54: iletim guveni 0.13 (kanit 0.42). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 125 idi.
+# n=100 hareketli3_bh blackhole topo=207
+t=23.3s dugum 61 -> 75 (hedef 88). Komsu 54 icin saldiri olasiligi %68: iletim guveni 0.07 (kanit 0.61). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 73 idi.
+# n=100 hareketli3_bh blackhole topo=208
+t=26.8s dugum 57 -> 78 (hedef 51). Komsu 47 icin saldiri olasiligi %51: iletim guveni 0.45 (kanit 0.70). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 68 idi.
+# n=100 sabit_bh blackhole topo=209
+t=24.4s dugum 21 -> 11 (hedef 60). Komsu 31 icin saldiri olasiligi %71: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+# n=200 hareketli3_bh blackhole topo=208
+t=22.9s dugum 148 -> 117 (hedef 74). Komsu 149 icin saldiri olasiligi %55: iletim guveni 0.30 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 132 idi.
+# n=100 hareketli3_bh blackhole topo=209
+t=24.8s dugum 33 -> 32 (hedef 29). Komsu 36 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=27.3s dugum 33 -> 47 (hedef 29). Komsu 26 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+# n=100 sabit_bh blackhole topo=210
+t=26.4s dugum 33 -> 44 (hedef 63). Komsu 53 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 53 idi.
+t=29.9s dugum 44 -> 43 (hedef 63). Komsu 53 icin saldiri olasiligi %59: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 54 idi.
+t=33.3s dugum 43 -> 33 (hedef 63). Komsu 53 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 54 idi.
+t=33.4s dugum 43 -> 44 (hedef 63). Komsu 53 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=33.9s dugum 43 -> 33 (hedef 63). Komsu 54 icin saldiri olasiligi %53: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=34.1s dugum 43 -> 44 (hedef 63). Komsu 54 icin saldiri olasiligi %54: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=34.6s dugum 43 -> 33 (hedef 63). Komsu 54 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=34.9s dugum 43 -> 44 (hedef 63). Komsu 54 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=35.4s dugum 43 -> 53 (hedef 63). Komsu 54 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=35.5s dugum 43 -> 42 (hedef 63). Komsu 54 icin saldiri olasiligi %59: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 53 idi.
+# n=100 hareketli3_bh blackhole topo=210
+t=24.9s dugum 34 -> 43 (hedef 63). Komsu 42 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=24.9s dugum 34 -> 21 (hedef 31). Komsu 42 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+# n=200 hareketli3_bh blackhole topo=210
+t=22.8s dugum 199 -> 185 (hedef 182). Komsu 198 icin saldiri olasiligi %65: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 186 idi.
+# n=200 hareketli3_bh blackhole topo=211
+t=28.9s dugum 46 -> 63 (hedef 171). Komsu 92 icin saldiri olasiligi %55: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 48 idi.
+# n=50 sabit_gh25 grayhole topo=201
+t=17.0s dugum 25 -> 26 (hedef 36). Komsu 27 icin saldiri olasiligi %74: iletim guveni 0.45 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=17.8s dugum 25 -> 26 (hedef 9). Komsu 27 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+# n=50 sabit_bh blackhole topo=201
+t=17.0s dugum 25 -> 26 (hedef 36). Komsu 27 icin saldiri olasiligi %74: iletim guveni 0.45 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=17.8s dugum 25 -> 26 (hedef 9). Komsu 27 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=22.3s dugum 48 -> 40 (hedef 9). Komsu 32 icin saldiri olasiligi %54: iletim guveni 0.43 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 32 idi.
+t=25.3s dugum 26 -> 27 (hedef 9). Komsu 17 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=25.4s dugum 26 -> 25 (hedef 9). Komsu 17 icin saldiri olasiligi %58: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+t=26.0s dugum 26 -> 27 (hedef 9). Komsu 17 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=27.3s dugum 26 -> 19 (hedef 9). Komsu 17 icin saldiri olasiligi %83: iletim guveni 0.12 (kanit 0.44). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 27 idi.
+# n=50 sabit_bh blackhole topo=203
+t=23.3s dugum 18 -> 11 (hedef 2). Komsu 9 icin saldiri olasiligi %52: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=26.9s dugum 18 -> 19 (hedef 2). Komsu 10 icin saldiri olasiligi %78: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 2 idi.
+t=27.3s dugum 18 -> 20 (hedef 2). Komsu 10 icin saldiri olasiligi %76: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=27.5s dugum 18 -> 19 (hedef 2). Komsu 10 icin saldiri olasiligi %77: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=27.9s dugum 18 -> 20 (hedef 2). Komsu 10 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=28.8s dugum 18 -> 9 (hedef 2). Komsu 10 icin saldiri olasiligi %62: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_bh blackhole topo=201
+t=24.8s dugum 9 -> 25 (hedef 36). Komsu 27 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=25.3s dugum 9 -> 11 (hedef 36). Komsu 27 icin saldiri olasiligi %63: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 25 idi.
+t=25.8s dugum 9 -> 34 (hedef 36). Komsu 27 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=26.3s dugum 9 -> 43 (hedef 36). Komsu 27 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 34 idi.
+t=26.3s dugum 9 -> 8 (hedef 0). Komsu 25 icin saldiri olasiligi %69: iletim guveni 0.14 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 16 idi.
+t=26.4s dugum 9 -> 28 (hedef 36). Komsu 27 icin saldiri olasiligi %64: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.
+t=26.9s dugum 8 -> 16 (hedef 36). Komsu 25 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=26.9s dugum 9 -> 17 (hedef 0). Komsu 25 icin saldiri olasiligi %77: iletim guveni 0.16 (kanit 0.34). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 8 idi.
+t=27.3s dugum 9 -> 11 (hedef 0). Komsu 25 icin saldiri olasiligi %80: iletim guveni 0.18 (kanit 0.31). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+t=27.8s dugum 9 -> 26 (hedef 0). Komsu 25 icin saldiri olasiligi %82: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=30.9s dugum 9 -> 32 (hedef 0). Komsu 16 icin saldiri olasiligi %69: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+t=36.9s dugum 9 -> 41 (hedef 36). Komsu 16 icin saldiri olasiligi %73: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+# n=50 hareketli3_gh25 grayhole topo=201
+t=20.8s dugum 18 -> 25 (hedef 0). Komsu 16 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+# n=50 hareketli3_bh blackhole topo=203
+t=34.4s dugum 16 -> 12 (hedef 46). Komsu 34 icin saldiri olasiligi %71: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 18 idi.
+# n=50 sabit_bh blackhole topo=205
+t=27.9s dugum 19 -> 12 (hedef 23). Komsu 28 icin saldiri olasiligi %81: iletim guveni 0.13 (kanit 0.41). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+# n=50 hareketli3_bh blackhole topo=204
+t=29.9s dugum 14 -> 47 (hedef 27). Komsu 30 icin saldiri olasiligi %81: iletim guveni 0.17 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 hareketli3_gh25 grayhole topo=205
+t=31.8s dugum 10 -> 42 (hedef 0). Komsu 1 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 17 idi.
+# n=50 hareketli3_bh blackhole topo=206
+t=25.4s dugum 0 -> 33 (hedef 21). Komsu 24 icin saldiri olasiligi %69: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 8 idi.
+# n=50 sabit_bh blackhole topo=207
+t=24.3s dugum 19 -> 27 (hedef 39). Komsu 21 icin saldiri olasiligi %75: iletim guveni 0.10 (kanit 0.51). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=24.3s dugum 19 -> 27 (hedef 2). Komsu 11 icin saldiri olasiligi %74: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=27.8s dugum 27 -> 20 (hedef 2). Komsu 11 icin saldiri olasiligi %78: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 19 idi.
+t=30.8s dugum 27 -> 18 (hedef 16). Komsu 11 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 26 idi.
+# n=50 sabit_bh blackhole topo=208
+t=22.3s dugum 2 -> 10 (hedef 6). Komsu 3 icin saldiri olasiligi %60: iletim guveni 0.43 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 3 idi.
+t=22.3s dugum 39 -> 30 (hedef 49). Komsu 46 icin saldiri olasiligi %54: iletim guveni 0.43 (kanit 0.81). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+# n=50 sabit_bh blackhole topo=209
+t=24.3s dugum 21 -> 37 (hedef 48). Komsu 28 icin saldiri olasiligi %80: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 20 idi.
+t=28.3s dugum 37 -> 36 (hedef 48). Komsu 36 icin saldiri olasiligi %86: iletim guveni 0.10 (kanit 0.49). Baska uygun komsu secilmedi. Onceki sonraki-atlama 29 idi.
+t=28.4s dugum 37 -> 45 (hedef 48). Komsu 36 icin saldiri olasiligi %81: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=33.9s dugum 45 -> 29 (hedef 48). Komsu 36 icin saldiri olasiligi %76: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=35.3s dugum 45 -> 37 (hedef 48). Komsu 36 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=35.5s dugum 45 -> 29 (hedef 48). Komsu 36 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+# n=50 hareketli3_bh blackhole topo=208
+t=20.4s dugum 38 -> 47 (hedef 49). Komsu 46 icin saldiri olasiligi %53: iletim guveni 0.33 (kanit 0.63). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 39 idi.
+# n=50 sabit_gh25 grayhole topo=209
+t=26.3s dugum 33 -> 34 (hedef 7). Komsu 26 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=26.8s dugum 33 -> 34 (hedef 48). Komsu 40 icin saldiri olasiligi %83: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 41 idi.
+# n=50 sabit_bh blackhole topo=210
+t=24.3s dugum 29 -> 21 (hedef 31). Komsu 22 icin saldiri olasiligi %79: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=27.9s dugum 21 -> 30 (hedef 31). Komsu 22 icin saldiri olasiligi %65: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 23 idi.
+t=29.4s dugum 21 -> 37 (hedef 31). Komsu 22 icin saldiri olasiligi %66: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=30.4s dugum 21 -> 13 (hedef 31). Komsu 22 icin saldiri olasiligi %60: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=31.3s dugum 21 -> 37 (hedef 31). Komsu 30 icin saldiri olasiligi %71: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=32.3s dugum 21 -> 13 (hedef 31). Komsu 30 icin saldiri olasiligi %71: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 37 idi.
+t=32.5s dugum 13 -> 22 (hedef 31). Komsu 22 icin saldiri olasiligi %67: iletim guveni 0.11 (kanit 0.47). Baska uygun komsu secilmedi. Onceki sonraki-atlama 21 idi.
+t=33.4s dugum 13 -> 14 (hedef 31). Komsu 22 icin saldiri olasiligi %73: iletim guveni 0.08 (kanit 0.56). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+# n=50 hareketli3_bh blackhole topo=210
+t=16.8s dugum 30 -> 35 (hedef 9). Komsu 20 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+t=23.8s dugum 19 -> 30 (hedef 9). Komsu 10 icin saldiri olasiligi %68: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=24.3s dugum 17 -> 20 (hedef 31). Komsu 4 icin saldiri olasiligi %61: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 10 idi.
+t=27.3s dugum 19 -> 35 (hedef 9). Komsu 30 icin saldiri olasiligi %67: iletim guveni 0.22 (kanit 0.37). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 11 idi.
+t=30.3s dugum 19 -> 11 (hedef 9). Komsu 30 icin saldiri olasiligi %51: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 35 idi.
+t=31.4s dugum 29 -> 37 (hedef 33). Komsu 38 icin saldiri olasiligi %66: iletim guveni 0.12 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 31 idi.
+# n=50 sabit_bh blackhole topo=211
+t=21.9s dugum 35 -> 33 (hedef 40). Komsu 42 icin saldiri olasiligi %51: iletim guveni 0.55 (kanit 0.83). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 42 idi.
+t=23.0s dugum 35 -> 26 (hedef 40). Komsu 42 icin saldiri olasiligi %84: iletim guveni 0.06 (kanit 0.67). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 33 idi.
+t=25.9s dugum 26 -> 33 (hedef 40). Komsu 42 icin saldiri olasiligi %56: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 24 idi.
+# n=50 hareketli3_gh25 grayhole topo=210
+t=16.8s dugum 30 -> 35 (hedef 9). Komsu 20 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 28 idi.
+# n=50 sabit_bh blackhole topo=212
+t=23.3s dugum 46 -> 38 (hedef 49). Komsu 37 icin saldiri olasiligi %85: iletim guveni 0.09 (kanit 0.54). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=25.8s dugum 38 -> 46 (hedef 49). Komsu 37 icin saldiri olasiligi %72: iletim guveni 0.08 (kanit 0.56). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=25.9s dugum 38 -> 30 (hedef 49). Komsu 37 icin saldiri olasiligi %72: iletim guveni 0.08 (kanit 0.55). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+t=26.5s dugum 38 -> 46 (hedef 49). Komsu 37 icin saldiri olasiligi %80: iletim guveni 0.10 (kanit 0.50). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 30 idi.
+t=27.4s dugum 11 -> 27 (hedef 38). Komsu 20 icin saldiri olasiligi %80: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+t=27.8s dugum 38 -> 29 (hedef 49). Komsu 37 icin saldiri olasiligi %84: iletim guveni 0.14 (kanit 0.39). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 46 idi.
+t=29.8s dugum 35 -> 36 (hedef 38). Komsu 37 icin saldiri olasiligi %61: iletim guveni 0.11 (kanit 0.47). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=29.9s dugum 38 -> 45 (hedef 49). Komsu 46 icin saldiri olasiligi %78: iletim guveni 0.16 (kanit 0.35). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 29 idi.
+t=29.9s dugum 35 -> 44 (hedef 38). Komsu 37 icin saldiri olasiligi %61: iletim guveni 0.11 (kanit 0.48). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=30.5s dugum 35 -> 36 (hedef 38). Komsu 37 icin saldiri olasiligi %76: iletim guveni 0.13 (kanit 0.43). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=31.8s dugum 35 -> 28 (hedef 38). Komsu 37 icin saldiri olasiligi %83: iletim guveni 0.17 (kanit 0.32). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 36 idi.
+t=33.8s dugum 35 -> 37 (hedef 38). Komsu 37 icin saldiri olasiligi %74: taze kanit yok, supheyi hafizasi tasiyor. Baska uygun komsu secilmedi. Onceki sonraki-atlama 28 idi.
+# n=50 hareketli3_gh25 grayhole topo=211
+t=15.9s dugum 22 -> 13 (hedef 40). Komsu 37 icin saldiri olasiligi %63: iletim guveni 0.49 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 47 idi.
+t=16.4s dugum 22 -> 47 (hedef 40). Komsu 37 icin saldiri olasiligi %69: iletim guveni 0.49 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+# n=50 hareketli3_bh blackhole topo=211
+t=15.9s dugum 22 -> 13 (hedef 40). Komsu 37 icin saldiri olasiligi %63: iletim guveni 0.49 (kanit 0.69). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 47 idi.
+t=16.4s dugum 22 -> 47 (hedef 40). Komsu 37 icin saldiri olasiligi %69: iletim guveni 0.49 (kanit 0.66). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 13 idi.
+t=22.9s dugum 23 -> 28 (hedef 8). Komsu 21 icin saldiri olasiligi %63: iletim guveni 0.25 (kanit 0.46). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 4 idi.
+# n=50 hareketli3_bh blackhole topo=212
+t=22.3s dugum 36 -> 22 (hedef 49). Komsu 43 icin saldiri olasiligi %68: iletim guveni 0.50 (kanit 0.71). Trafik ondan uzaklastirildi. Onceki sonraki-atlama 44 idi.
+t=23.5s dugum 10 -> 9 (hedef 38). Komsu 20 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 5 idi.
+t=25.3s dugum 10 -> 5 (hedef 38). Komsu 20 icin saldiri olasiligi %71: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 9 idi.
+t=25.3s dugum 23 -> 31 (hedef 38). Komsu 37 icin saldiri olasiligi %57: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 22 idi.
+t=27.9s dugum 22 -> 43 (hedef 49). Komsu 44 icin saldiri olasiligi %73: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 12 idi.
+t=29.4s dugum 22 -> 12 (hedef 49). Komsu 44 icin saldiri olasiligi %67: taze kanit yok, supheyi hafizasi tasiyor. Trafik ondan uzaklastirildi. Onceki sonraki-atlama 43 idi.

@@ -1,0 +1,146 @@
+{
+ "literatur": [
+  {
+   "calisma": "AIRouteOpt, 2026 (ön baskı)",
+   "yontem": "PPO ile öğrenme ve güven puanı",
+   "ortam": "Kendi Python benzeticisi, %20 saldırgan",
+   "sonuc": "Blackhole/sinkhole teslimi %63,0. AODV %44,7, güvenli AODV %63,9. Grayhole %68,2, AODV %72,8",
+   "bizimle_fark": "En yakın çalışma. Bulanık kural ve komşu belleği yok. Biz ns-3 kullanıyoruz"
+  },
+  {
+   "calisma": "Yazdanypoor ve ark., 2024",
+   "yontem": "Saldırgan tespiti ve güvenli rota",
+   "ortam": "ns-3, 50-100 düğüm, %5-20 saldırgan",
+   "sonuc": "Teslim: blackhole %88, grayhole %87. Tespit doğruluğu %97 ve %93, yanlış alarm %3 ve %2",
+   "bizimle_fark": "Tespit oranını doğruluk olarak veriyor. Biz bulunan saldırgan oranını ayrıca gösteriyoruz"
+  },
+  {
+   "calisma": "D-DQN ve güven, 2026",
+   "yontem": "Derin Q öğrenme ve güven puanı",
+   "ortam": "ns-3, 120 araç, %20 saldırgan",
+   "sonuc": "Teslim %89,2-93,2. DSR %76,5-81,6",
+   "bizimle_fark": "Araç ağı. Bulanık kural yok"
+  },
+  {
+   "calisma": "MADDPG ve güven, 2026",
+   "yontem": "Çok ajanlı öğrenme ve güven puanı",
+   "ortam": "ns-3 ve AirSim, 20-50 İHA, %10-30 saldırgan",
+   "sonuc": "Saldırı altında teslim %90,7 (%20 saldırganda %94,1). AODV %79,5",
+   "bizimle_fark": "İHA ağı. Saldırılar karıştırma, Sybil, sahte konum ve blackhole; blackhole sonucu ayrı verilmemiş"
+  },
+  {
+   "calisma": "FQ-AGO, 2020",
+   "yontem": "Bulanık mantık ve Q öğrenme",
+   "ortam": "MANET yönlendirmesi",
+   "sonuc": "Yalnız yöntem benzerliği için verildi",
+   "bizimle_fark": "Bulanık mantık ile öğrenmeyi birleştiriyor. MAPPO ve komşu belleği yok"
+  }
+ ],
+ "kosul_tablosu": {
+  "basliklar": [
+   "Koşul",
+   "Bizim test",
+   "Yazdanypoor 2024",
+   "D-DQN ve güven 2026",
+   "MADDPG ve güven 2026",
+   "AIRouteOpt 2026"
+  ],
+  "satirlar": [
+   [
+    "Benzetici",
+    "ns-3.47",
+    "ns-3",
+    "ns-3 ve SUMO",
+    "ns-3 ve AirSim",
+    "Kendi Python kodu"
+   ],
+   [
+    "Düğüm ve alan",
+    "50 düğüm, yaklaşık 360x320 m",
+    "50-100 düğüm, 1000x1000 m",
+    "120 araç, 2000x2000 m",
+    "20-50 İHA, 1 km²",
+    "Belirtilmemiş"
+   ],
+   [
+    "Menzil",
+    "80 m",
+    "Belirtilmemiş",
+    "250 m",
+    "150-200 m",
+    "Sinyal modeline bağlı"
+   ],
+   [
+    "Hız",
+    "0, 1, 3 ve 5 m/s",
+    "1-20 m/s",
+    "En çok 50 km/h",
+    "10-15 m/s",
+    "En çok 20 m/s"
+   ],
+   [
+    "Saldırgan payı",
+    "%20",
+    "%5, %10 ve %20. Sonuç ayrılmamış",
+    "%20",
+    "%10-30",
+    "%20"
+   ],
+   [
+    "Saldırı",
+    "Kara delik, gri delik %50 ve %25",
+    "Kara delik ve seçici gri delik",
+    "Kara delik ve gri delik karışık",
+    "Karıştırma, Sybil, sahte konum, kara delik",
+    "Kara delik, sinkhole, gri delik"
+   ],
+   [
+    "Yol uzunluğu",
+    "4-8 atlama",
+    "Belirtilmemiş",
+    "Belirtilmemiş",
+    "Belirtilmemiş",
+    "1,74-2,0 atlama"
+   ],
+   [
+    "Ölçüm aralığı",
+    "Yalnız saldırı anı",
+    "Belirtilmemiş",
+    "50 s’lik aralıklar",
+    "Belirtilmemiş",
+    "Isınma hariç"
+   ],
+   [
+    "Klasik yöntemin teslimi",
+    "AODV %49,9",
+    "DSR %78-79",
+    "DSR %76,5-81,6",
+    "AODV %79,5",
+    "AODV %44,7"
+   ],
+   [
+    "Önerilen yöntemin teslimi",
+    "Hafızalı %65,6, Fuzzy-MAPPO %62,2",
+    "%88 ve %87",
+    "%89,2-93,2",
+    "%90,7",
+    "%63,0"
+   ]
+  ],
+  "not": "Belirtilmemiş, makale metninde bu bilgiyi bulamadığımızı gösterir."
+ },
+ "sonuc": "Hafızalı model saldırı altında ortalamada en yüksek teslimi verdi: ana testte %65,6, yeni ağlarda %67,8. Üstünlük kara delikten gelir. 100 ve 200 düğümde de Yalnız Fuzzy’nin yaklaşık 8 puan önünde kaldı. Önerinin üç sınırı var. Yaklaşık 10 atlamalı uzun rotalarda Fuzzy-MAPPO 13,7 puan önde çıktı. Gri delikte hafızalı modelin üstünlüğü gösterilemedi. Bulanık puanların bu modele katkısı da gösterilemedi: puanlar kapalıyken tek eğitimde teslim daha yüksek çıktı.",
+ "stabilite": "Hafızalı model en dengeli sonucu verdi. En kötü onda birlik dilimde teslim %45,5, diğer yöntemlerde %30-33. Ana testte hiçbir saldırılı koşusunda teslim %20’nin altına inmedi. Eğitimsiz modele göre 6,47 puanlık fark, öğrenmenin işe yaradığını gösterir. Bulanık puanların hafızalı modele katkısı ise gösterilemedi. Aynı dört koşulda bulanık puanlar kapalıyken teslim %70,8, açıkken üç eğitimde %66,0, %69,1 ve %66,7. Kapalı sürümün tek eğitimi var. Bu yüzden bulanık puanların zarar verdiği sonucu da çıkarılamaz. Model ham ölçümleri zaten görüyor; aynı bilgiyi kendisi öğrenmiş olabilir. Bunu ayrıca sınamadık.",
+ "dogrulama": "Hafızalı modelin farkı hareketli ağlardaki kara delikte en büyük: 1 m/s hızda 10,7, 3 m/s hızda 11,2 puan. Bu test en zayıf eğitimleri karşılaştırır. Ana testte iki modelin 1 numaralı eğitimleri arasında fark yoktu (-0,04 puan, aralık [-3,97 / 3,67]). Hafızalı modelin üç eğitimi ana testte %64,2-68,0, Fuzzy-MAPPO’nunkiler %60,3-64,3 aralığında kaldı.",
+ "aodv": "Dört yöntem de ortalamada AODV’nin önünde. En büyük fark 15,7 puanla hafızalı modelde. Sabit ağda %25 gri delikte ise fark yok: AODV %79,4, diğer yöntemler %79,2-79,7.",
+ "tespit": "Bu sayfa ana testteki ilk alarm ayarını gösterir. Oranlar düğüm çiftleri üzerinden hesaplandığı için sonraki tespit sayfasındaki oranlarla doğrudan karşılaştırılamaz.",
+ "tespit_yeni": "Yeni alarm Yalnız Fuzzy’de tespiti %22,6’dan %44,6’ya, Fuzzy-MAPPO’da %20,4’ten %54,8’e çıkardı. Hafızalı modelde artış küçük: %29,8’den %34,8’e. Eşikleri ayar ağlarında en çok %5 yanlış alarma göre seçtik. Fuzzy-MAPPO testte bu sınırı aştı (%9,9). Doğruluk oranını dikkatli okumak gerekir: hiç alarm vermeyen bir yöntem de bu ağda %77,3 doğruluk alır. Yayınlardaki %93-97 düzeyine ulaşamadık.",
+ "hafif": "Karma aday sabit ağda Yalnız Fuzzy’yi 5,08 puan geçti ve bu farkın aralığı sıfırı dışlıyor. Hareketli ağda aynı kazanç görülmedi. İki ağ birlikte ele alınınca hiçbir yöntem Yalnız Fuzzy’den üstün çıkmadı. Bu yüzden hafif gri delikte Yalnız Fuzzy yeterli bir seçenektir.",
+ "gecikme": "Geç karar en çok Fuzzy-MAPPO’yu etkiledi. Kayıp 1 saniyede 9,0, 2 saniyede 10,9, 4 saniyede 12,6 puan. Hafızalı modelde ve Yalnız Fuzzy’de anlamlı bir kayıp gösterilemedi.",
+ "literatur_yorum": "Taradığımız yayınlarda bulanık kuralları, MAPPO’yu ve komşu başına belleği birleştiren bir çalışmaya rastlamadık. Bu, böyle bir çalışmanın olmadığını kanıtlamaz.",
+ "kosullar": "Bizim testte yollar uzun ve teslim yalnız saldırı sürerken ölçülüyor. Klasik yöntem de bizde %49,9’da kalırken üç yayında %76-82 aralığında. Bu yüzden %87-93 ile %65,6 doğrudan karşılaştırılamaz. Hangi yöntemin daha iyi olduğunu görmek için aynı koşullarda test gerekir.",
+ "sinirlar": "Saldırganlar paketleri düşürür, fakat sahte rota ilan etmez. Sahte rota ilan eden kara delik burada sınanmadı. Uzun rota ve ölçek testlerinde her öğrenen modelin yalnız bir eğitimi var. Bu yüzden o sonuçlar eğitimler arasındaki farkı göstermez. 200 düğüm yalnız hareketli ağda sınandı. Bulanık katkı testi yalnız hafızalı modeli kapsar ve kapalı sürümün tek eğitimine dayanır. Fuzzy-MAPPO bulanık kurallarla karar verdiği için bu sonuç ona uygulanamaz.",
+ "uzun": "Uzun rotada sonuç ana testten farklı: Fuzzy-MAPPO en iyi yöntem. Hafızalı modele göre fark kara delikte 16,0 puan [7,7 / 23,2], gri delikte 11,4 puan [3,9 / 18,9]. Hafızalı model kara delikte 12 yerleşimin 4’ünde %20’nin altına indi, Fuzzy-MAPPO 1’inde indi. Gri delikte hafızalı model Yalnız Fuzzy’nin de 7,7 puan gerisinde. Modeller 2-5 atlamalı rotalarla eğitildi. Nedeni ayrıca sınamadık.",
+ "hareket": "Saldırı yokken 3 m/s hız, teslimi yöntemlerimizde yaklaşık %80-82’ye, AODV’de %65,1’e indirir. Hareketli kara delikte en yüksek teslim her hızda hafızalı modelde.",
+ "olcek": "Büyük ağda hafızalı modelin avantajı korundu. Saldırı altında Yalnız Fuzzy’ye göre 100 düğümde 8,0 puan [3,4 / 12,9], 200 düğümde 7,9 puan [3,3 / 12,4] önde. Fuzzy-MAPPO’ya göre 200 düğümlü hareketli kara delikte 9,4 puan önde [2,1 / 16,2]. 100 düğümde iki model arasında anlamlı fark yok: 1,7 puan [-3,2 / 6,4]. Gri delikte hafızalı modelin hiçbir yönteme karşı anlamlı üstünlüğü yok. Bu testte yollar yaklaşık 4-6 atlama, uzun rota testinde yaklaşık 10. İki test birlikte, uzun rotadaki zayıflığın düğüm sayısından çok yol uzunluğuyla ilgili olduğuna işaret ediyor."
+}

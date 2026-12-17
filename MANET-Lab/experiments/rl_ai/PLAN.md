@@ -35,3 +35,29 @@ Rapor 17 Aralık'a istendi ve bilgisayar yalnız gece açık kalabiliyor. Seçim
 - `uzun`: 100 düğüm, köşeden köşeye (400 yerine; 400 düğümde tek koşu yaklaşık 20 dakika).
 - `olcek`: 100 düğüm 4 koşul, 200 düğüm yalnız hareketli blackhole ve hafif grayhole.
 - Saldırganlar her yerleşimde rastgele yeniden seçilir; bir yerleşimde bütün yöntemler aynı saldırganlarla yarışır.
+
+## Değişiklik 2 (16 Aralık 2026, 16:55; `stab` sürerken, yeni modellerin test sonuçlarına bakılmadan)
+Seçim kuralı ve adaylar AYNI. Aşağıdakiler ek deneydir; ana seçimi değiştirmez.
+
+1. **AODV referansı** (`aodv_attack.py`): `stab` saldırı koşulları, aynı yerleşim, saldırgan ve tohumlar. Aday değildir. Saldırgan paketi sessizce düşürür, sahte rota ilan etmez.
+2. **Saldırgan tespiti** (`tespit.py`): Alarm katmanı yönlendirme kararını değiştirmez. Bütün yöntemler (fz, fm, rl, ai) aynı kurallarla ayarlanır.
+   - Ayar yalnız 20000+ (öğrenme) ve 21000+ (eşik) yerleşimlerinde yapılır; test 301-312'de bir kez yapılır.
+   - Eşik kuralı: eşik yerleşimlerinde dürüst düğüm yanlış alarmı en çok %5 iken en yüksek tespit.
+   - Ana ölçü: en az 10 veri paketi almış saldırganların, en az bir dürüst düğümce işaretlenen oranı. Yanında her zaman: bütün saldırganlara göre oran, yanlış alarm, doğruluk, dengeli doğruluk, süre.
+   - Hiç trafik almayan saldırgan paket düşürmemiştir; pasif gözlemle bulunamaz. Bu sınır raporda yazılır.
+3. **Hafif grayhole** (`karma`): yeni bir karma yönlendirme denemesi. Kanıt zayıfken bulanık puan, kanıt güçlüyken AI puanı ağır basar. Tek parametresi 21000+ yerleşimlerinde seçilir, 301-312'de bir kez sınanır. Fuzzy'ye denk veya üstün çıkmazsa öyle yazılır.
+
+## Değişiklik 3 (16 Aralık 2026, 18:00; test yerleşimlerinden önce. Bakılan veri: 20000 numaralı öğrenme yerleşimi ve 21000'de tek bir `karma@0.85` deneme koşusu)
+- `karma` adaylarına alarmlı yönlendirme eklendi: biriktirmeli test (SPRT) bir komşuda eşiği aşarsa o komşu 10 saniye aday olmaz (başka komşu varsa). Taban olarak bulanık puan (`fz+h`), Fuzzy-MAPPO (`rl+h`) veya AI (`ai+h`), eşik h = 5 veya 15.
+- Adaylar: k = 0, 0.85, 1 ve fz+5, fz+15, rl+5, rl+15, ai+5, ai+15. Seçim kuralı aynı: 21000+ yerleşimlerinde en iyi hafif grayhole teslimi, blackhole'da AI'dan en çok 2 puan düşük. Seçilen tek aday 301-312'de bir kez sınanır. Ana seçimi (PLAN, "Seçim kuralı") değiştirmez.
+- Bağımsız kod incelemesinden sonra tespit ölçüsü sıkılaştırıldı: saldırıdan önce yanan alarm tespit sayılmaz; yalnız dürüst gözlemcinin saldırı sırasında verdiği paketler kanıt sayılır.
+
+## Değişiklik 4: bağımsız doğrulama (16 Aralık 2026, 23:52; `stab` sonuçları GÖRÜLDÜKTEN sonra, yeni yerleşimlerde tek koşu yapılmadan)
+**Neden:** `stab` sonucunda en kötü tohumlar arasındaki ai - rl farkı +3,9 puan, %95 GA [-0,7, +8,2]. Seçim kuralı bu yüzden `rl` diyor. Bu karar geçerli kalır ve raporda yazılır. Fark gerçek mi sorusu yeni veriyle sınanır.
+- Yerleşimler: 401-424 (24 adet, daha önce hiçbir eğitim, ayar veya testte kullanılmadı). Koşullar: `stab`ın 7 saldırı koşulu.
+- Yöntemler: `fz` ve `stab`ta en kötü çıkan tohumlar: `rl@3`, `ai@1`. Toplam 504 koşu.
+- Ana ölçü: koşullar üzerinden ortalama apdr farkı `ai@1 - rl@3`, yerleşim kümeli %95 güven aralığı, yalnız yeni 24 yerleşim (eski 12 ile birleştirilmez).
+- Karar: aralığın alt sınırı sıfırın üstündeyse son öneri Hafızalı Fuzzy-MAPPO (`ai`) olur. Değilse ilk seçim (`rl`) kalır.
+- Destek: `ai@1 - fz`, `rl@3 - fz`. Kararı değiştirmez.
+- Tek sefer yapılır. Yerleşim sonradan eklenmez. 24 yerleşim tamamlanmazsa sonuç "eksik" diye yazılır ve karar değiştirmez.
+- Sıra (17 Aralık 00:10): `olcek`, `ainf` eğitiminden önce koşar; gece sınırı 10:00. İçerik değişmedi.
