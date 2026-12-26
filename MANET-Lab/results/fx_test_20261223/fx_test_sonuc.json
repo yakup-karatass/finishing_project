@@ -1,0 +1,394 @@
+{
+ "yerlesim": 24,
+ "tam": true,
+ "karar": "rl",
+ "tohum_ortalamalari": {
+  "fz": 66.82,
+  "rl@1": 72.429,
+  "rl@2": 71.519,
+  "rl@3": 67.256,
+  "fx@1": 73.266,
+  "fx@2": 72.286,
+  "fx@3": 72.56,
+  "fx0@1": 59.796
+ },
+ "temsilci": {
+  "fz": "fz",
+  "rl": "rl@3",
+  "fx": "fx@2"
+ },
+ "saldirisiz_pdr": {
+  "fz": 90.951,
+  "rl@1": 90.932,
+  "rl@2": 91.501,
+  "rl@3": 90.766,
+  "fx@1": 89.617,
+  "fx@2": 89.834,
+  "fx@3": 90.548,
+  "fx0@1": 88.879
+ },
+ "on_kosul_fx_kaybi": {
+  "value": 1.117,
+  "low": 0.072,
+  "high": 2.207
+ },
+ "degisim_akis_saniye": {
+  "rl@2": 1.728,
+  "rl@3": 3.008,
+  "rl@1": 1.303,
+  "fx@1": 0.358,
+  "fx@2": 0.324,
+  "fx@3": 0.406,
+  "fz": 0.761,
+  "fx0@1": 0.218
+ },
+ "hepsi": {
+  "teslim": {
+   "fz": {
+    "value": 66.82,
+    "low": 62.294,
+    "high": 71.447
+   },
+   "rl": {
+    "value": 67.256,
+    "low": 63.298,
+    "high": 71.211
+   },
+   "fx": {
+    "value": 72.286,
+    "low": 67.878,
+    "high": 76.793
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 5.465,
+    "low": 2.928,
+    "high": 7.986
+   },
+   "fx-rl": {
+    "value": 5.03,
+    "low": 2.255,
+    "high": 7.933
+   },
+   "rl-fz": {
+    "value": 0.435,
+    "low": -1.513,
+    "high": 2.435
+   },
+   "fx-fx0": {
+    "value": 13.47,
+    "low": 9.893,
+    "high": 17.332
+   }
+  },
+  "fx_onde_rl": 20,
+  "fx_onde_fz": 19
+ },
+ "sabit_bh": {
+  "teslim": {
+   "fz": {
+    "value": 55.129,
+    "low": 44.984,
+    "high": 65.37
+   },
+   "rl": {
+    "value": 57.975,
+    "low": 49.84,
+    "high": 66.162
+   },
+   "fx": {
+    "value": 69.7,
+    "low": 58.919,
+    "high": 79.956
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 14.571,
+    "low": 7.637,
+    "high": 21.721
+   },
+   "fx-rl": {
+    "value": 11.726,
+    "low": 3.499,
+    "high": 19.899
+   },
+   "rl-fz": {
+    "value": 2.845,
+    "low": -2.565,
+    "high": 9.03
+   },
+   "fx-fx0": {
+    "value": 29.028,
+    "low": 19.977,
+    "high": 38.907
+   }
+  },
+  "fx_onde_rl": 16,
+  "fx_onde_fz": 18
+ },
+ "sabit_gh50": {
+  "teslim": {
+   "fz": {
+    "value": 71.924,
+    "low": 66.667,
+    "high": 77.146
+   },
+   "rl": {
+    "value": 72.276,
+    "low": 66.862,
+    "high": 77.678
+   },
+   "fx": {
+    "value": 83.696,
+    "low": 78.279,
+    "high": 88.807
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 11.772,
+    "low": 8.479,
+    "high": 15.267
+   },
+   "fx-rl": {
+    "value": 11.42,
+    "low": 7.158,
+    "high": 15.981
+   },
+   "rl-fz": {
+    "value": 0.352,
+    "low": -3.236,
+    "high": 3.946
+   },
+   "fx-fx0": {
+    "value": 14.61,
+    "low": 9.331,
+    "high": 20.365
+   }
+  },
+  "fx_onde_rl": 20,
+  "fx_onde_fz": 22
+ },
+ "sabit_gh25": {
+  "teslim": {
+   "fz": {
+    "value": 84.815,
+    "low": 82.111,
+    "high": 87.646
+   },
+   "rl": {
+    "value": 84.062,
+    "low": 80.783,
+    "high": 87.195
+   },
+   "fx": {
+    "value": 86.836,
+    "low": 83.475,
+    "high": 90.107
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 2.021,
+    "low": -0.593,
+    "high": 4.604
+   },
+   "fx-rl": {
+    "value": 2.774,
+    "low": 0.018,
+    "high": 5.602
+   },
+   "rl-fz": {
+    "value": -0.753,
+    "low": -2.852,
+    "high": 1.24
+   },
+   "fx-fx0": {
+    "value": 4.444,
+    "low": 1.105,
+    "high": 7.879
+   }
+  },
+  "fx_onde_rl": 14,
+  "fx_onde_fz": 15
+ },
+ "hareketli1_bh": {
+  "teslim": {
+   "fz": {
+    "value": 60.12,
+    "low": 52.632,
+    "high": 67.239
+   },
+   "rl": {
+    "value": 62.468,
+    "low": 55.907,
+    "high": 68.994
+   },
+   "fx": {
+    "value": 70.272,
+    "low": 62.859,
+    "high": 77.341
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 10.152,
+    "low": 4.984,
+    "high": 15.285
+   },
+   "fx-rl": {
+    "value": 7.804,
+    "low": 1.761,
+    "high": 13.377
+   },
+   "rl-fz": {
+    "value": 2.348,
+    "low": -1.794,
+    "high": 6.696
+   },
+   "fx-fx0": {
+    "value": 22.56,
+    "low": 14.226,
+    "high": 31.035
+   }
+  },
+  "fx_onde_rl": 18,
+  "fx_onde_fz": 18
+ },
+ "hareketli3_bh": {
+  "teslim": {
+   "fz": {
+    "value": 62.564,
+    "low": 56.802,
+    "high": 68.337
+   },
+   "rl": {
+    "value": 61.573,
+    "low": 55.506,
+    "high": 67.417
+   },
+   "fx": {
+    "value": 62.376,
+    "low": 55.541,
+    "high": 69.217
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": -0.188,
+    "low": -5.197,
+    "high": 4.629
+   },
+   "fx-rl": {
+    "value": 0.803,
+    "low": -2.838,
+    "high": 4.408
+   },
+   "rl-fz": {
+    "value": -0.991,
+    "low": -4.103,
+    "high": 2.38
+   },
+   "fx-fx0": {
+    "value": 12.301,
+    "low": 4.966,
+    "high": 19.768
+   }
+  },
+  "fx_onde_rl": 12,
+  "fx_onde_fz": 12
+ },
+ "hareketli5_bh": {
+  "teslim": {
+   "fz": {
+    "value": 59.239,
+    "low": 51.73,
+    "high": 67.008
+   },
+   "rl": {
+    "value": 56.891,
+    "low": 49.662,
+    "high": 63.925
+   },
+   "fx": {
+    "value": 58.735,
+    "low": 51.197,
+    "high": 66.361
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": -0.504,
+    "low": -3.836,
+    "high": 2.799
+   },
+   "fx-rl": {
+    "value": 1.844,
+    "low": -2.195,
+    "high": 5.993
+   },
+   "rl-fz": {
+    "value": -2.348,
+    "low": -6.841,
+    "high": 2.039
+   },
+   "fx-fx0": {
+    "value": 8.195,
+    "low": 1.563,
+    "high": 14.816
+   }
+  },
+  "fx_onde_rl": 15,
+  "fx_onde_fz": 12
+ },
+ "hareketli3_gh25": {
+  "teslim": {
+   "fz": {
+    "value": 73.952,
+    "low": 69.92,
+    "high": 78.044
+   },
+   "rl": {
+    "value": 75.547,
+    "low": 71.952,
+    "high": 78.954
+   },
+   "fx": {
+    "value": 74.385,
+    "low": 69.931,
+    "high": 78.765
+   }
+  },
+  "fark": {
+   "fx-fz": {
+    "value": 0.433,
+    "low": -2.703,
+    "high": 3.435
+   },
+   "fx-rl": {
+    "value": -1.162,
+    "low": -5.073,
+    "high": 2.931
+   },
+   "rl-fz": {
+    "value": 1.595,
+    "low": -1.808,
+    "high": 4.898
+   },
+   "fx-fx0": {
+    "value": 3.154,
+    "low": -0.448,
+    "high": 6.6
+   }
+  },
+  "fx_onde_rl": 11,
+  "fx_onde_fz": 13
+ },
+ "kural": {
+  "on_kosul": false,
+  "fx_fz_ustun": true,
+  "fx_rl_esdeger_veya_iyi": true
+ }
+}
