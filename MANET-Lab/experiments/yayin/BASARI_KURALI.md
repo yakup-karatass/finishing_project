@@ -26,3 +26,31 @@ için sınır testten önce +1'e indirildi. Bu değişiklik raporda da belirtili
 
 **Karar:** 1 ve 4 geçerse yol değeri + kurtarma mimarisi sürer. 2 veya 3 geçmezse o bileşen için katkı iddiası yazılmaz.
 Başarısız koşular sayılır ve bildirilir. Sonuç olumsuzsa da raporlanır.
+
+---
+
+# Kural 6: fx@1 kurtarma yığınında, tüm ağ ölçütleri (27.12.2026 00:55, kb_dev sonuçları okunmadan ve test başlamadan yazıldı)
+
+**Neden ayrı ağlar:** 701-712 ekibin T2/T3 testi için, 713-730 ekibin sonraki testleri için kalıyor. Bu test hiç kullanılmamış **801-818** (18 ağ, 50 düğüm) ağlarında bir kez yapılır.
+Makine macOS, ikili `manetkurtarma16` (ölçüm ve kb kancaları; kb kapalıyken 14 ile birebir aynı). Ubuntu sonuçlarıyla sayı sayı karşılaştırılmaz.
+
+**kb'nin adaya katılması (geliştirme 611-616, `~/yayin/kb_dev.jsonl`):** `kurt:fx@1+T+kb` ile `kurt:fx@1+T` karşılaştırılır (T = s3+l20+d1000+u1+y4).
+Üç koşul birlikte aranır: (a) 10 saldırılı vakanın ortalama teslimi en az +1 puan artmalı ve alt sınır > 0 olmalı; (b) hiçbir vakanın 6 ağ ortalaması 3 puandan fazla düşmemeli;
+(c) saldırısız teslim en çok 0,5 puan düşmeli. Geçerse aday `kurt:fx@1+T+kb` olur ve `kurt:fx@1+T` de teste girer. Geçmezse aday `kurt:fx@1+T` olur ve kb teste girmez.
+
+**Vakalar (16):** sabit ve hareketli3 için bh, gh25, sh, tm, oo, fl, jm, yok.
+**Politikalar:** `kurt:fz+T`, `kurt:ai@1+T`, `kurt:rl@3+T` (ekibin adayı, referans), `kurt:fx@1+T`, kb geçtiyse `kurt:fx@1+T+kb`.
+**İstatistik:** yerleşim kümeli eşleştirilmiş bootstrap, 10000 örnek, tohum 1, %95 aralık (`ozet_tum.py`).
+
+| No | Soru | Geçme koşulu |
+|---|---|---|
+| K1 | Teslim: aday referanstan iyi mi? (14 saldırılı vakanın ortalaması, apdr) | Fark en az +1 puan, alt sınır > 0 |
+| K2 | Gecikme | Saldırısız p95 en çok 50 ms (sabit ve hareketli ayrı); saldırılı p95 farkının üst sınırı en çok +10 ms |
+| K3 | Bant genişliği ve yük | Kanal kullanımı (ort.) ve havadaki trafik referansın en çok 1,1 katı; kurtarma ek gönderimi en çok 1,5 katı |
+| K4 | Güvenilirlik | Yanlış alarm en çok referans + 1 puan; en kötü akışın teslimi en çok 1 puan düşük; kesinti süresi en çok +0,5 s |
+| K5 | Saldırı yokken zarar | Teslim kaybı en çok 1 puan |
+| K6 | Bulanık ve RL katkısı (aday − `kurt:fz+T`, aday − `kurt:ai@1+T`, K1 ölçüsüyle) | En az +1 puan, alt sınır > 0; geçmezse katkı iddiası yazılmaz |
+
+Diğer ölçütler de (goodput, jitter, p99, 100 ms içinde teslim, kontrol yükü, MAC tekrar ve düşürme, Jain, enerji, rota değişimi, tespit süresi) farkları ve aralıklarıyla raporlanır; geçme koşulları yok.
+**Karar:** K1, K2 ve K5 geçerse aday ekibe yeni ana algoritma olarak önerilir; K3 ve K4 de raporlanır. Geçmezse `kurt:rl@3+T` ana aday olarak kalır. Sonuç olumsuz da olsa yazılır.
+**Başarısız koşu:** bir kez tekrarlanır; yine olmazsa o ağ o karşılaştırmadan çıkar ve sayısı bildirilir. Test başladıktan sonra hiçbir ayar değişmez.
