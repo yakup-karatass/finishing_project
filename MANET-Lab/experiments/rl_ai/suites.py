@@ -64,9 +64,9 @@ def run(job):
         elif kind in ("fz", "fm"):
             policy = P.Policy(kind)
         else:
-            net = {"rl": "rl", "rl0": "rl", "ai": "ai", "ainf": "ai"}[kind]
-            w = P.init_params(net, int(seed)) if kind == "rl0" else dict(np.load(Path(job["models"]) / f"{kind}_{seed}" / "best.npz"))
-            policy = P.Policy(net, w, blind=kind == "ainf")
+            net = {"rl": "rl", "rl0": "rl", "ai": "ai", "ainf": "ai", "fx": "fx", "fx0": "fx", "af": "rl", "ca": "rl", "ov": "rl"}[kind]
+            w = P.init_params(net, int(seed)) if kind in ("rl0", "fx0") else dict(np.load(Path(job["models"]) / f"{kind if kind not in ('af', 'ca', 'ov') else 'rl'}_{seed}" / "best.npz"))
+            policy = P.Policy(kind if kind in ("af", "ca", "ov") else net, w, blind=kind == "ainf")
         r, _ = env.episode(sc, job["seed"], policy, log=log, lag=job["lag"])
     except Exception as e:
         r = dict(error=repr(e)[:300])

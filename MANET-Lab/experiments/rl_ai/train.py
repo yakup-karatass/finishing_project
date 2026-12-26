@@ -75,7 +75,7 @@ def batchify(trajs, kind, critic, torch):
             for row in s["rows"]:
                 rows.append(row); adv.append(ad)
     n, k = len(rows), max(len(r["x"]) for r in rows)
-    b = dict(x=np.zeros((n, k, P.F), np.float32), mask=np.zeros((n, k), bool), y=np.zeros((n, k), np.float32))
+    b = dict(x=np.zeros((n, k, rows[0]["x"].shape[1]), np.float32), mask=np.zeros((n, k), bool), y=np.zeros((n, k), np.float32))
     if kind == "ai":
         b.update(hist=np.zeros((n, k, P.HIST, P.F), np.float32), cnt=np.zeros((n, k), np.int64), h0=np.zeros((n, k, P.H), np.float32))
     for i, r in enumerate(rows):
@@ -93,7 +93,22 @@ def batchify(trajs, kind, critic, torch):
 def forward(w, b, kind, torch):
     """Torch twin of policies.anfis_logits / gru / ai_heads. Returns masked log-probs and attack logits."""
     x = b["x"]
-    if kind == "rl":
+    if kind == "fx":
+        u = x[..., [3, 4, P.F, P.F + 2]]
+        hi = torch.sigmoid((u - w["c1"]) / torch.exp(w["s1"]))
+        mu1 = torch.stack([1 - hi, hi], -1)                                   # (..., 4, 2)
+        r16 = torch.tensor(P.RULES16)
+        fire1 = mu1[..., 0, r16[:, 0]] * mu1[..., 1, r16[:, 1]] * mu1[..., 2, r16[:, 2]] * mu1[..., 3, r16[:, 3]]
+        fire1 = fire1 / (fire1.sum(-1, keepdim=True) + 1e-9)
+        risk = fire1 @ torch.sigmoid(w["q1"])
+        a = torch.stack([risk, x[..., 6], x[..., 7]], -1)
+        rules = torch.tensor(P.RULES)
+        phi = torch.cat([torch.ones_like(x[..., :1]), x], -1)
+        mu = torch.exp(-(a.unsqueeze(-1) - w["centers"]) ** 2 / (2 * torch.exp(2 * w["log_sigma"])))
+        fire = mu[..., 0, rules[:, 0]] * mu[..., 1, rules[:, 1]] * mu[..., 2, rules[:, 2]]
+        fire = fire / (fire.sum(-1, keepdim=True) + 1e-9)
+        z, attack = ((fire @ w["theta"]) * phi).sum(-1) + w["stick"] * x[..., 9], None
+    elif kind == "rl":
         rules = torch.tensor(P.RULES)
         phi = torch.cat([torch.ones_like(x[..., :1]), x], -1)
         mu = torch.exp(-(x[..., list(P.RULE_IN)].unsqueeze(-1) - w["centers"]) ** 2 / (2 * torch.exp(2 * w["log_sigma"])))
@@ -115,7 +130,7 @@ def forward(w, b, kind, torch):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("rl", "ai")); ap.add_argument("--until", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("rl", "ai", "fx")); ap.add_argument("--until", required=True)
     ap.add_argument("--workers", type=int, default=5); ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--batch", type=int, default=12); ap.add_argument("--max-iters", type=int, default=10 ** 6); ap.add_argument("--val-every", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--blind", action="store_true", help="hide the fuzzy scores (ablation)")
@@ -125,7 +140,7 @@ def main():
     torch.manual_seed(a.seed); torch.set_num_threads(1)
     w = {k: torch.tensor(np.asarray(v), dtype=torch.float32, requires_grad=True) for k, v in P.init_params(a.kind, a.seed).items()}
     critic = torch.nn.Sequential(torch.nn.Linear(G, 32), torch.nn.Tanh(), torch.nn.Linear(32, 1))
-    opt = torch.optim.Adam([dict(params=list(w.values()), lr=3e-3 if a.kind == "rl" else 2e-3), dict(params=critic.parameters(), lr=3e-3)])
+    opt = torch.optim.Adam([dict(params=list(w.values()), lr=3e-3 if a.kind in ("rl", "fx") else 2e-3), dict(params=critic.parameters(), lr=3e-3)])
     save = lambda name: np.savez(a.out / name, **{k: v.detach().numpy() for k, v in w.items()})
     best, seed, it = -1e9, a.seed * 10_000_019, 0
     ckpt = a.out / "ckpt.pt"

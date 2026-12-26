@@ -16,7 +16,7 @@ def obs(t=0.0, trust=.9, dest=9, ids=(2, 3, 4)):
     return NodeObservation(simulation_time_s=t, node_id=1, destination_id=dest, queue_capacity_packets=100, estimated_hops_to_destination=3, neighbors=nb)
 
 
-@pytest.mark.parametrize("kind", ["rl", "ai"])
+@pytest.mark.parametrize("kind", ["rl", "ai", "fx"])
 def test_numpy_matches_torch_over_time(kind):
     w = P.init_params(kind, 3)
     w = {k: v + np.random.default_rng(1).normal(0, .1, np.shape(v)) for k, v in w.items()}
@@ -33,7 +33,7 @@ def test_numpy_matches_torch_over_time(kind):
         assert np.allclose(torch.sigmoid(attack[0]).numpy(), info["attack"], atol=1e-4)
 
 
-@pytest.mark.parametrize("kind", ["rl", "ai"])
+@pytest.mark.parametrize("kind", ["rl", "ai", "fx"])
 def test_backward_neighbours_are_masked_and_destination_is_forced(kind):
     p = P.Policy(kind, P.init_params(kind, 0))
     o = obs(); o.neighbors[0].route_progress = -1
@@ -50,3 +50,16 @@ def test_broken_weights_fall_back_to_fuzzy():
 def test_wide_fuzzy_uses_fuzzy_score_on_the_learner_candidates():
     p = P.Policy("fw"); info = p.decide([obs(trust=.05)])[(1, 9)]
     assert info["ids"] == [2, 3, 4] and info["hop"] == 3
+
+
+def test_fx_memory_keeps_distrust_after_evidence_expires():
+    """A neighbour that showed low trust stays suspicious after the trust engine forgets it."""
+    p = P.Policy("fx", P.init_params("fx", 0))
+    for i in range(20):  # 2 s of bad, fresh evidence about neighbour 2
+        info = p.decide([obs(i * .1, trust=.05)])[(1, 9)]
+    o = obs(3.0); o.neighbors[0].trust_score = None; o.neighbors[0].forwarding_observation_age_s = None
+    info = p.decide([o])[(1, 9)]
+    bad, amount, dis = info["x"][0, P.F:]
+    assert bad > .3 and dis > .5  # the untrained actor may still pick it: learning is measured against fx0
+    assert (info["x"][1:, P.F] < .1).all()
+    assert P.fx_risk(p.w, info["x"])[0] > P.RISK_FLAG > P.fx_risk(p.w, info["x"])[1]

@@ -6,6 +6,11 @@ fw : Fuzzy-only score on the SAME candidates rl and ai see. rl - fw is the effec
 rl : Fuzzy-MAPPO with RL active. Mamdani risk/suitability are INPUTS; a 27-rule
      ANFIS actor trained by MAPPO in ns-3 picks among every neighbour that does
      not move away from the destination. No fuzzy pre-ranking, no fixed gate.
+fx : Fuzzy-MAPPO v3. Memoryless two-stage trainable fuzzy actor. Stage 1 (16 TSK rules)
+     turns trust, confidence, long-term bad evidence and decayed peak distrust into a
+     learned risk; stage 2 (27 rules) scores risk x suitability x progress; a learned
+     hysteresis term keeps a good current next hop. The long-term memory is a
+     classical per-neighbour estimator (no neural memory), see NeighborMemory.
 ai : "Nobetci", a light recurrent policy. A GRU keeps a memory per neighbour,
      one head estimates the attack probability, one head picks the next hop, and
      explain() turns the estimate into a Turkish sentence.
@@ -28,6 +33,43 @@ TICK_S = 0.5    # memory update period
 RULES = np.array([(r // 9, (r // 3) % 3, r % 3) for r in range(27)])
 RULE_IN = (5, 6, 7)  # risk, suitability, progress
 RISK_FLAG = 0.60
+FX = F + 3      # fx adds: long-term bad-evidence share, evidence amount, decayed peak distrust
+REP_HALF_S = 20.0   # reputation half-life (trust engine itself forgets after ~2 s)
+DIS_HALF_S = 15.0   # peak-distrust half-life
+FRESH_S = 1.0       # trust evidence younger than this updates the memory
+RULES16 = np.array([(r >> 3 & 1, r >> 2 & 1, r >> 1 & 1, r & 1) for r in range(16)])  # trust, conf, bad, dis: 0=low 1=high
+
+
+class NeighborMemory:
+    """Classical per-(node, neighbour) evidence memory, independent of destination.
+
+    bad: share of discounted bad evidence, b / (g + b + 2), from fresh trust samples with a
+         20 s half-life. 0 without evidence, small for honest relays, large for droppers; it
+         survives the trust engine's 5 s window and the attacker's silence after an escape.
+    amount: (g + b) / (g + b + 2), how much evidence the memory holds.
+    dis: largest confidence-weighted distrust seen recently, decaying with a 15 s half-life.
+    Neither uses labels; both are local to the deciding node.
+    """
+
+    def __init__(self):
+        self.s, self.t = {}, {}
+
+    def update(self, now, node, n):
+        key = (node, n.node_id)
+        g, b, d = self.s.get(key, (0.0, 0.0, 0.0))
+        dt = max(0.0, now - self.t.get(key, now)); self.t[key] = now
+        g, b = g * 2 ** (-dt / REP_HALF_S), b * 2 ** (-dt / REP_HALF_S)
+        d *= 2 ** (-dt / DIS_HALF_S)
+        age = n.forwarding_observation_age_s
+        if n.trust_score is not None and age is not None and age <= FRESH_S and dt > 0:
+            w = (n.trust_confidence or 0.0) * min(dt, 1.0)
+            g += w * n.trust_score; b += w * (1 - n.trust_score)
+            d = max(d, (n.trust_confidence or 0.0) * (1 - n.trust_score))
+        self.s[key] = (g, b, d)
+
+    def features(self, node, nid):
+        g, b, d = self.s.get((node, nid), (0.0, 0.0, 0.0))
+        return b / (g + b + 2.0), (g + b) / (g + b + 2.0), d
 
 
 def candidates(o):
@@ -61,6 +103,14 @@ def fuzzy_hop(o, feats):
 def init_params(kind, seed):
     """Initial weights: prefer hop progress, know nothing about trust or attacks."""
     r = np.random.default_rng(seed)
+    if kind == "fx":
+        theta = r.normal(0, .02, (27, FX + 1))
+        theta[:, 1 + 7] += 2.0
+        # stage 1 expert start: risky if (low trust AND confident) OR much bad evidence OR high distrust
+        risk = np.array([.9 if (t == 0 and c == 1) or bd == 1 or ds == 1 else .1 for t, c, bd, ds in RULES16])
+        return dict(c1=np.array([.80, .30, .20, .15]), s1=np.full(4, math.log(.06)), q1=np.log(risk / (1 - risk)),
+                    centers=np.tile([.15, .5, .85], (3, 1)), log_sigma=np.full((3, 3), math.log(.2)), theta=theta,
+                    stick=np.array(1.0))
     if kind == "rl":
         theta = r.normal(0, .02, (27, F + 1))
         theta[:, 1 + 7] += 2.0
@@ -78,6 +128,54 @@ def anfis_logits(w, x):
     fire = mu[:, 0, RULES[:, 0]] * mu[:, 1, RULES[:, 1]] * mu[:, 2, RULES[:, 2]]
     fire = fire / (fire.sum(1, keepdims=True) + 1e-9)
     return ((fire @ w["theta"]) * phi).sum(1)
+
+
+def fx_risk(w, x):
+    """Stage 1: 16-rule TSK risk from trust, confidence, bad evidence, distrust (columns 3, 4, F, F+2)."""
+    u = x[:, [3, 4, F, F + 2]]
+    hi = _sig((u - w["c1"]) / np.exp(w["s1"]))
+    mu = np.stack([1 - hi, hi], axis=2)                       # (n, 4, 2)
+    fire = np.prod(mu[:, np.arange(4), RULES16], axis=2)      # (n, 16)
+    fire = fire / (fire.sum(1, keepdims=True) + 1e-9)
+    return fire @ _sig(w["q1"])
+
+
+def fx_logits(w, x):
+    """Stage 2: 27-rule ANFIS on (learned risk, suitability, progress) plus learned hysteresis."""
+    risk = fx_risk(w, x)
+    a = np.stack([risk, x[:, 6], x[:, 7]], axis=1)
+    phi = np.concatenate([np.ones((len(x), 1)), x], axis=1)
+    mu = np.exp(-(a[:, :, None] - w["centers"]) ** 2 / (2 * np.exp(2 * w["log_sigma"])))
+    fire = mu[:, 0, RULES[:, 0]] * mu[:, 1, RULES[:, 1]] * mu[:, 2, RULES[:, 2]]
+    fire = fire / (fire.sum(1, keepdims=True) + 1e-9)
+    return ((fire @ w["theta"]) * phi).sum(1) + w["stick"] * x[:, 9]
+
+
+FUSE_ALPHA, FUSE_TAU, OVERRIDE_MARGIN = 0.5, 0.1, 0.2
+
+
+def fuse(kind, logits, x):
+    """Training-free fusion of the fuzzy score F = suit * (1 - risk) with the unchanged rl actor (one candidate set).
+
+    af: S = a F + (1 - a) M, M = rl probability / its maximum, a = 0.5.
+    ca: pi = a pi_F + (1 - a) pi_rl, pi_F = softmax(F / tau); a = C_F / (C_F + C_M), C_F = mean(confidence * freshness),
+        C_M = 1 - H(pi_rl) / log |A|.
+    ov: fuzzy proposes argmax F; rl overrides only when its probability for its own pick exceeds the fuzzy pick's by 0.2.
+    Returns final scores (argmax = decision) and the weight given to fuzzy.
+    """
+    f = x[:, 6] * (1 - x[:, 5])
+    p = np.exp(logits - logits.max()); p /= p.sum()
+    if kind == "af":
+        return FUSE_ALPHA * f + (1 - FUSE_ALPHA) * p / p.max(), FUSE_ALPHA
+    if kind == "ca":
+        pf = np.exp((f - f.max()) / FUSE_TAU); pf /= pf.sum()
+        cf = float(np.mean(x[:, 4] * x[:, 10]))
+        cm = 1 - float(-(p * np.log(p + 1e-12)).sum() / math.log(len(p))) if len(p) > 1 else 1.0
+        a = cf / (cf + cm + 1e-6)
+        return a * pf + (1 - a) * p, a
+    fz, rl = int(np.argmax(f)), int(np.argmax(p))
+    out = np.zeros(len(p)); out[rl if p[rl] - p[fz] >= OVERRIDE_MARGIN else fz] = 1.0
+    return out, float(rl != fz and p[rl] - p[fz] < OVERRIDE_MARGIN)
 
 
 def _sig(z):
@@ -113,13 +211,22 @@ class Policy:
             cls = dict(fz=T.FuzzyOnlyAlgorithm, po=T.ProgressOnlyAlgorithm, v1=T.MappoV1Algorithm, fm=T.FuzzyMappoAlgorithm)[kind]
             self.team = cls(); self.team.initialize({"simulator_id": "ns3"}); self.team.reset()
         self.mem, self.hist, self.next_tick, self.fallbacks = {}, {}, 0.0, 0
+        self.nmem = NeighborMemory() if kind == "fx" else None
 
     def decide(self, observations, keep=False):
         """Return {agent: info}. info: hop, ids, x, and for learners logp/attack/h0/hist."""
         out = {}
         rows = []
+        if self.nmem is not None and observations:
+            now = observations[0].simulation_time_s
+            for o in {o.node_id: o for o in observations}.values():
+                for n in o.neighbors:
+                    self.nmem.update(now, o.node_id, n)
         for o in observations:
             ids, x, feats = candidates(o)
+            if self.nmem is not None:
+                extra = np.array([self.nmem.features(o.node_id, n) for n in ids], dtype=np.float32).reshape(-1, 3)
+                x = np.concatenate([x, extra], axis=1)
             if self.blind:
                 x[:, 5:7] = .5
             info = dict(obs=o, ids=ids, x=x, feats=feats, hop=None, attack=None, logp=0.0, choice=0)
@@ -136,8 +243,10 @@ class Policy:
         X = np.concatenate([i["x"] for i in rows])
         if self.kind == "fw":
             logits, attack = X[:, 6] * (1 - X[:, 5]), None
-        elif self.kind == "rl":
+        elif self.kind in ("rl", "af", "ca", "ov"):
             logits, attack = anfis_logits(self.w, X), None
+        elif self.kind == "fx":
+            logits, attack = fx_logits(self.w, X), None
         else:
             keys = [(i["obs"].node_id, i["obs"].destination_id, n) for i in rows for n in i["ids"]]
             zero = np.zeros(H, dtype=np.float32)
@@ -157,6 +266,8 @@ class Policy:
             if attack is not None:
                 info["attack"] = _sig(attack[at:at + k])
             at += k
+            if self.kind in ("af", "ca", "ov") and np.isfinite(z).all():
+                z, info["fuzzy_weight"] = fuse(self.kind, z, info["x"])
             if not np.isfinite(z).all():
                 self.fallbacks += 1
                 info["hop"] = fuzzy_hop(o, info["feats"])
@@ -186,6 +297,8 @@ class Policy:
         """Per-candidate attacker flag used for detection scoring."""
         if info["attack"] is not None:
             return info["attack"] >= .5
+        if self.kind == "fx" and len(info["x"]):
+            return fx_risk(self.w, info["x"]) >= RISK_FLAG
         return info["x"][:, 5] >= RISK_FLAG
 
     def latency_ms(self, o):
@@ -196,8 +309,13 @@ class Policy:
         else:
             ids, x, _ = candidates(o)
             if ids and self.kind != "fw":
-                if self.kind == "rl":
-                    anfis_logits(self.w, x)
+                if self.kind in ("rl", "af", "ca", "ov"):
+                    z = anfis_logits(self.w, x)
+                    if self.kind != "rl":
+                        fuse(self.kind, z, x)
+                elif self.kind == "fx":
+                    x = np.concatenate([x, np.array([self.nmem.features(o.node_id, n) for n in ids], np.float32).reshape(-1, 3)], 1)
+                    fx_logits(self.w, x)
                 else:
                     h = np.zeros((len(ids), H), np.float32)
                     ai_heads(self.w, x, gru(self.w, x, h))

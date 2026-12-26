@@ -74,3 +74,25 @@ Amaç: Yazdanypoor ve ark. 2024 (10.3390/app14177982) ile aynı yazılı koşull
 - Teknik düzeltme (17 Aralık 10:15; hiçbir teslim sonucuna bakılmadan): bellek dolduğu için 2 AODV koşusu zaman aşımına uğradı. Benzetici bekleme sınırı 30 s'den 600 s'ye çıktı, büyük ağlarda aynı anda daha az koşu çalışır. Benzetim içeriği aynı; düşen koşular yeniden çalışır.
 - Teknik düzeltme 2 (17 Aralık 11:55; teslim sonucuna bakılmadan): tek bir AODV koşusu 75 düğümde 2,1 GB bellek kullanıyor ve 11:34'te sistem belleği tükendi. Koşular artık sabit sayıda değil, beklenen bellek toplamı bütçeye sığdıkça başlar. Benzetim içeriği aynı.
 - Kapsam değişikliği (17 Aralık 12:05; teslim sonucuna bakılmadan): 100 düğümde tek bir AODV koşusu 5,5 GB'ı geçti ve 8 GB'lık ortama sığmıyor. AODV (yalnız referans) 50 ve 75 düğümlü yerleşimlerde koşar; farklar ortak yerleşimlerde hesaplanır. `fz`, `rl@1`, `ai@1` için plan aynı. Toplam 336 yerine 308 koşu.
+
+## Değişiklik 6 (17 Aralık 2026, 12:20, fx'in hiçbir test sonucu görülmeden; aynı gün ekibin Değişiklik 5'iyle birleşirken 6 olarak numaralandı)
+Bitirme çalışmasının yöntemi Fuzzy + MAPPO'dur; GRU'lu model (`ai`) yalnız denemeydi ve karşılaştırmadan çıkarıldı.
+Yeni aday `fx` (Fuzzy-MAPPO v3): hafızasız iki aşamalı eğitilebilir bulanık aktör. 1. aşama 16 TSK kuralıyla güven, kesinlik,
+uzun dönem kötü kanıt payı ve sönümlenen en yüksek güvensizlikten risk üretir. 2. aşama 27 kuralla risk x uygunluk x ilerleme puanlar.
+Öğrenilen bir histerezis terimi iyi olan mevcut komşuyu korur. Uzun dönem kanıt klasik bir sayaçtır (20 s yarı ömür), sinir ağı hafızası değildir.
+Eğitim `rl` ile aynı: aynı senaryo dağılımı, 80 tur, tohum 1-3, MAPPO + karşı-olgusal terim.
+
+Ortam: macOS üzerinde derlenen ns-3.47 (Ubuntu ikilisiyle bire bir aynı sayıları vermeyebilir). Bu yüzden bütün yöntemler aynı makinede yeniden koşulur;
+`rl` için Ubuntu'da eğitilen `stabilite_20261217/models/rl_{1,2,3}` ağırlıkları kullanılır.
+
+Test (`fx_test.py`): 24 yeni yerleşim (501-524; eğitim, ayar ve önceki testlerde kullanılmadı), 50 düğüm, yedi saldırı koşulu
+(sabit kara delik, sabit gri delik %50 ve %25, 1/3/5 m/s kara delik, 3 m/s gri delik %25) ve iki saldırısız koşul (sabit, 3 m/s).
+Yöntemler: fz, rl@1-3, fx@1-3, fx0@1 (eğitimsiz fx).
+
+Karar kuralı:
+1. Ön koşul: saldırısız iki koşulun ortalamasında fx'in PDR kaybı fz'ye göre en çok 1 puan.
+2. Her öğrenen yöntem, bu testteki saldırı koşulları ortalamasında **en kötü eğitim tohumuyla** temsil edilir.
+3. Ana ölçüt: fx − fz eşleşmiş APDR farkı, yerleşim kümeli %95 bootstrap aralığı (10000 örnek, tohum 1). Alt sınır > 0 ise "fx yalnız bulanık mantıktan iyi".
+4. fx − rl alt sınırı > −1 ise (eşdeğer ya da daha iyi) fx ana yöntem olur; değilse rl kalır.
+5. Destek: fx − fx0 (öğrenmenin etkisi), koşul bazında farklar, komşu değiştirme sıklığı, uzun rota (100 düğüm köşegen, ayrı koşu).
+6. Sonuç beklenenin tersi çıksa da kural değişmez.
