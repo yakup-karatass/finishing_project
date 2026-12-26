@@ -69,6 +69,13 @@ class NetworkConfig(BaseModel):
         gt=0
     )
 
+    # MAC attempts per unicast frame before a link break is reported (dot11ShortRetryLimit); 0 keeps the ns-3 default of 7
+    mac_retry: int = Field(
+        default=0,
+        ge=0,
+        le=16
+    )
+
     @model_validator(mode="after")
     def validate_power_limits(self):
         if self.min_tx_power_dbm > self.max_tx_power_dbm:

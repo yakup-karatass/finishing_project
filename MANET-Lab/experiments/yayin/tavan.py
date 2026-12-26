@@ -155,6 +155,10 @@ def run(job):
                 pol.prefer = int(o[1:]) / 1000
             elif o[0] == "h":  # h50 = packets 100 ms old wait 50 % of the normal time
                 pol.aged = int(o[1:]) / 100
+            elif o[0] == "y":  # y3 = MAC gives up a frame after 3 attempts instead of 7 (link breaks found sooner)
+                sc["network"]["mac_retry"] = int(o[1:])
+            elif o[0] == "u":  # u1 = after a link break, frames queued for the same neighbour go to recovery at once
+                pol.purge = int(o[1:])
             elif o[0] == "p":  # p7 = recovered packets sent with 802.11e user priority 7 (voice); QoS build only
                 pol.tos = int(o[1:]) << 5
         r, _ = ortam.episode(sc, job["topo"], pol)

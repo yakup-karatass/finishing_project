@@ -17,3 +17,10 @@ def test_twin(kind):
         b = dict(x=torch.tensor(np.concatenate([x, np.full((k, 1), m)], 1), dtype=torch.float64)[None], mask=torch.ones(1, k, dtype=bool), c=torch.tensor([c]))
         got, _, dd = egit.forward({a: torch.tensor(np.asarray(v, float)) for a, v in w.items()}, b, kind, torch)
         assert got.item() == pytest.approx(lp, abs=1e-5) and np.allclose(dd[0].numpy(), d, atol=1e-4)
+
+
+def test_delivery_uses_pdr_without_attack():
+    from experiments.yayin.ozet_gecikme import deger
+    assert deger({"case": "hareketli3_yok", "pdr": 98.0, "apdr": 0.0}, "teslim") == 98.0
+    assert deger({"case": "sabit_bh", "pdr": 98.0, "apdr": 95.0}, "teslim") == 95.0
+    assert deger({"case": "sabit_bh", "delay": None}, "delay") == 0.0

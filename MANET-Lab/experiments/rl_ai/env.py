@@ -161,6 +161,11 @@ class Reaction:
                     honest=len(self.honest), honest_flagged=sum(self.honest.values()))
 
 
+def sim_metrics(sim):
+    """Raw simulator metrics (delay histograms); empty for simulators without them, such as test doubles."""
+    return getattr(getattr(sim, "state", None), "metrics", None) or {}
+
+
 def delay_stats(hist, end, mark, m):
     """Delay percentiles and on-time delivery (share of sent packets that arrived within 50/100/150 ms), in the attack
     window when there is one, else over the whole run. Empty when the simulator has no delay histogram."""
@@ -212,7 +217,7 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
             for k, at in (("on", on), ("off", off)):
                 if bad and k not in mark and now >= at - 1e-9:
                     mark[k] = (m.packets_sent, m.packets_received)
-                    hist[k] = list(sim.state.metrics.get("delay_hist") or [])
+                    hist[k] = list(sim_metrics(sim).get("delay_hist") or [])
             obs = sim.get_observations() if policy is not None else []
             attacked = bool(bad) and on <= now < off
             dec = policy.decide(obs, keep=collect) if obs else {}
@@ -294,7 +299,13 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
         if "on" in mark:
             e = mark.get("off", (m.packets_sent, m.packets_received))
             r["apdr"] = 100 * (e[1] - mark["on"][1]) / max(1, e[0] - mark["on"][0])
-        r.update(delay_stats(hist, list(sim.state.metrics.get("delay_hist") or []), mark, m))
+        r.update(delay_stats(hist, list(sim_metrics(sim).get("delay_hist") or []), mark, m))
+        allh, rech = sim_metrics(sim).get("delay_hist"), sim_metrics(sim).get("delay_hist_rec")
+        if allh and rech:  # whole run: share and mean delay of packets that needed recovery, and of the rest
+            mid = lambda h: sum((i * 5 + 2.5) * c for i, c in enumerate(h))
+            na, nr = sum(allh), sum(rech)
+            r.update(rec_share=100 * nr / max(na, 1), rec_ms=mid(rech) / max(nr, 1),
+                     clean_ms=(mid(allh) - mid(rech)) / max(na - nr, 1), rec_left=sim_metrics(sim).get("rec_sends"))
     except Exception as e:  # one broken run must not end the night; it is reported as failed
         r, traj = dict(error=repr(e)[:300]), []
     finally:

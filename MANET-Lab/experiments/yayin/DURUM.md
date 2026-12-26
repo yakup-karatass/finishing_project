@@ -266,3 +266,12 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
 - `d500` saldırısızda -0.69 [-1.28, -0.21] kaybettiriyor, fl/jm'de apdr -7.5 [-13.4, -1.5]. Red.
 - fl/jm 701-706 (savunmali_rl.jsonl ile eşlesik): d1000 apdr -2.16 [-6.47, +2.28] (anlamlı değil), ort -138 ms [-182, -95].
 - Açık kalanlar: GRU (`ai@1+d500`) d1000'den 9.7 ms hızlı, teslim -1.1 (anlamlı değil). Kural 1 (+3 puan) ai/fz'ye karşı geçmiyor. RL katkısı teslimde değil, gecikme kuyruğunda zayıf.
+
+## 26.12 gecikme kök nedeni: MAC kuyruğunda head-of-line (manetkurtarma12/13)
+- Hedef (kullanıcı): saldırısız ağda, sabit ve hareketli, tüm paketler dahil p95 <= 50 ms; teslimden %3-5 feragat kabul.
+- Yeni ölçüler: `rec_share`/`rec_ms`/`clean_ms` (kurtarılan pay ve gecikmesi), `late`/`late_wait_s`/`link_loss`/`purged` sayaçları.
+- 611 hareketli3_yok, `kurt:rl@3+s3+l20+d1000`: kurtarılan %12.3, ort 231 ms; kurtarılmayan 17.9 ms; zamanlayıcı ort 87 ms bekliyor.
+  Geri kalan süre: kopan komşuya kuyrukta sırayla bekleyen çerçeveler, her biri 7 MAC denemesi (802.11g 6 Mbps, tek DCF kuyruğu).
+- Yeni seçenekler: `u1` (bağlantı kopunca aynı komşuya kuyruktaki çerçeveler kuyruktan alınıp kurtarmaya verilir), `y<N>` (MAC deneme sınırı, `network.mac_retry`).
+- 611 tek koşu: `+u1` pdr 99.6, ort 19.7, d95 80 (önce 97.3 / 44.3 / 215). `+u1+y3` 95.7 / 12.1 / 40, ot50 93.2. `+u1+y2` 92.2 / 10.3 / 30. `+u1+k2` 98.6 / 28.0 / 120.
+- gec12: dev 611-616, 6 eski vaka: d1000, +u1, +u1+y3, +u1+y4, +u1+y3+r5+b6.

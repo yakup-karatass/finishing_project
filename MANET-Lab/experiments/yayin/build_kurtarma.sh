@@ -37,6 +37,17 @@ t, n = re.subn(r"(void OnDroppedMpdu\([^{]*\{)", r"""\1
                 // The MAC is still inside its own drop handling: continue right after it.
                 const uint32_t next = to->second; auto frame = mpdu->GetPacket()->Copy(); auto* r = self->recovery;
                 Simulator::ScheduleNow([r, nodeId, next, frame]() { r->OnLinkLoss(nodeId, next, frame); });
+                if (reason == WIFI_MAC_DROP_REACHED_RETRY_LIMIT && r->Purge())
+                {
+                    auto device = self->wifiDevices.at(nodeId); const auto id = WifiMacQueueContainer::GetQueueId(mpdu);
+                    Simulator::ScheduleNow([r, nodeId, next, device, id]() {
+                        auto q = device->GetMac()->GetTxop()->GetWifiMacQueue();
+                        std::vector<Ptr<WifiMpdu>> out;
+                        for (auto m = q->PeekByQueueId(id); m; m = q->PeekByQueueId(id, m))
+                            if (!m->IsInFlight() && r->Handles(nodeId, m->GetPacket())) out.push_back(m);
+                        for (auto& m : out) { auto f = m->GetPacket()->Copy(); q->Remove(m); r->CountPurged(); r->OnLinkLoss(nodeId, next, f); }
+                    });
+                }
             }
         }""", t); assert n == 1
 t, n = re.subn(r"(self->forwardingEvidence\.Overhear\()", r"if (self->recovery) self->recovery->OnOverhear(receiverId, sourceId, tag.packetId);\n            \1", t); assert n == 1
@@ -79,12 +90,22 @@ t = t[:i] + """
 """ + t[i:]
 # Delay distribution of delivered packets (5 ms bins, last bin = 2 s or more): on-time delivery and percentiles.
 a = "    long double applicationDelayNs = 0;\n"; assert t.count(a) == 1
-t = t.replace(a, a + "    std::vector<uint64_t> delayHist = std::vector<uint64_t>(401, 0);\n")
+t = t.replace(a, a + "    std::vector<uint64_t> delayHist = std::vector<uint64_t>(401, 0);\n"
+              "    std::vector<uint64_t> delayHistRec = std::vector<uint64_t>(401, 0); // delivered after at least one recovery send\n"
+              "    std::vector<uint64_t> recSends = std::vector<uint64_t>(9, 0);       // [0..7]: recovered, budget left on arrival; [8]: never recovered\n")
 a = "            applicationDelayNs += Simulator::Now().GetNanoSeconds() - tag.sentNs;\n"; assert t.count(a) == 1
 t = t.replace(a, a + "            { const double ms = (Simulator::Now().GetNanoSeconds() - tag.sentNs) / 1e6;\n"
-              "              ++delayHist[std::min<size_t>(400, static_cast<size_t>(ms / 5))]; }\n")
+              "              ++delayHist[std::min<size_t>(400, static_cast<size_t>(ms / 5))];\n"
+              "              ManetBudgetTag b; const bool rec = packet->PeekPacketTag(b);\n"
+              "              if (rec) ++delayHistRec[std::min<size_t>(400, static_cast<size_t>(ms / 5))];\n"
+              "              ++recSends[rec ? std::min<size_t>(7, b.left) : 8]; }\n")
 a = "        metrics.update(telemetry.GetQueueMetrics());\n"; assert t.count(a) == 1
-t = t.replace(a, a + "        metrics[\"delay_hist\"] = delayHist;\n")
+t, n = re.subn(r'("max_queue_packets",\s*100u\s*\);)', r"""\1
+        // dot11ShortRetryLimit: 0 keeps the ns-3 default of 7 attempts
+        if (const uint32_t macRetry = network.value("mac_retry", 0u))
+            for (uint32_t i = 0; i < devices.GetN(); ++i)
+                DynamicCast<WifiNetDevice>(devices.Get(i))->GetMac()->SetFrameRetryLimit(macRetry);""", t); assert n == 1
+t = t.replace(a, a + "        metrics[\"delay_hist\"] = delayHist;\n        metrics[\"delay_hist_rec\"] = delayHistRec;\n        metrics[\"rec_sends\"] = recSends;\n")
 f.write_text(t)
 import os
 if os.environ.get("KURT_SALDIRI") == "1":

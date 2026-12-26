@@ -54,7 +54,7 @@ public:
     using json = nlohmann::json;
     struct Plan { std::vector<uint32_t> order; double timer = 0.04; uint32_t budget = 4; uint32_t tries = 0; uint32_t copies = 1;
                   double deadline = 0, first = .06, cap = .3, k = 4; uint8_t tos = 0; uint32_t defend = 0; double rate = 0;
-                  double peer = 0, prefer = 0, aged = 1; };
+                  double peer = 0, prefer = 0, aged = 1; bool purge = false; };
     // prefer > 0: after a failure, backups heard forwarding within prefer seconds go first, neighbours with 2+ failures in a row last.
     // aged < 1: a packet already 100 ms old waits only aged * the normal time (not below timer) before its next try. // peer > 0: per-neighbour wait from samples younger than peer seconds
     // defend bit 1: watchdog compares the overheard payload with the kept copy; bit 2: ignore and do not pass on route
@@ -70,7 +70,7 @@ public:
     {
         m_enabled = true;
         m_plans.clear(); // a decision without a plan withdraws the old one
-        m_defend = 0; m_rate = 0;
+        m_defend = 0; m_rate = 0; m_purge = false;
         for (const auto& p : plans)
         {
             Plan plan;
@@ -89,6 +89,7 @@ public:
             plan.peer = std::clamp(p.value("peer_age_s", 0.0), 0.0, 10.0);
             plan.prefer = std::clamp(p.value("prefer_s", 0.0), 0.0, 10.0);
             plan.aged = std::clamp(p.value("aged", 1.0), 0.1, 1.0);
+            plan.purge = p.value("purge", 0u) != 0; m_purge |= plan.purge;
             m_defend |= plan.defend; m_rate = std::max(m_rate, plan.rate);
             m_plans[{p.at("node_id").get<uint32_t>(), p.at("destination_id").get<uint32_t>()}] = plan;
         }
@@ -173,6 +174,16 @@ public:
 
     bool Watchdog() const { return m_defend & 1u; }
 
+    // purge: after a link break, frames still queued in the MAC for the same neighbour would wait their turn only to
+    // fail the same way. Those this layer can recover are taken out of the queue and sent on another way at once.
+    bool Purge() const { return m_purge; }
+    bool Handles(uint32_t node, ns3::Ptr<const ns3::Packet> frame) const
+    {
+        ns3::ManetApplicationTag tag;
+        return Enabled() && Read(frame, tag) && m_plans.count({node, tag.destinationId});
+    }
+    void CountPurged() { ++m_purged; }
+
     // Own evidence only: the neighbour missed at least 3 forwardings (never heard later) and more than it made.
     bool Suspect(uint32_t node, uint32_t neighbor) const
     {
@@ -207,7 +218,7 @@ public:
     {
         json rows = json::array();
         for (const auto& [k, e] : m_evidence) rows.push_back({k.first, k.second, e[0], e[1], e[2]});
-        return {{"evidence", rows}, {"resent", m_resent}, {"copies", m_copied}, {"returned", m_returned}, {"gave_up", m_gaveUp}, {"extra", m_extra}, {"expired", m_expired}, {"forged", m_forged}, {"limited", m_limited}};
+        return {{"evidence", rows}, {"resent", m_resent}, {"copies", m_copied}, {"returned", m_returned}, {"gave_up", m_gaveUp}, {"extra", m_extra}, {"expired", m_expired}, {"forged", m_forged}, {"limited", m_limited}, {"late", m_late}, {"late_wait_s", m_lateWait}, {"link_loss", m_loss}, {"purged", m_purged}};
     }
 
     void Clear() { for (auto& [k, h] : m_held) h.Cancel(); m_held.clear(); m_enabled = false; m_plans.clear(); m_evidence.clear(); m_delay.clear(); m_peer.clear(); m_link.clear(); m_from.clear(); }
@@ -230,7 +241,7 @@ private:
         }
     };
     bool m_enabled = false;
-    uint32_t m_defend = 0; double m_rate = 0; uint64_t m_forged = 0, m_limited = 0;
+    uint32_t m_defend = 0; double m_rate = 0; uint64_t m_forged = 0, m_limited = 0, m_purged = 0; bool m_purge = false;
     std::map<uint32_t, std::pair<double, double>> m_tokens; // node: tokens, last refill
     std::map<std::pair<uint32_t, uint32_t>, Plan> m_plans;
     std::map<std::pair<uint32_t, uint64_t>, Held> m_held;
@@ -241,6 +252,7 @@ private:
     std::map<std::pair<uint32_t, uint32_t>, std::pair<double, uint32_t>> m_link; // last heard forwarding, failures in a row
     std::map<uint32_t, std::pair<uint64_t, uint32_t>> m_from;     // last received (packet, neighbour)
     uint64_t m_resent = 0, m_copied = 0, m_returned = 0, m_gaveUp = 0, m_extra = 0, m_expired = 0;
+    uint64_t m_late = 0, m_loss = 0; double m_lateWait = 0; // timer expiries, MAC losses, total time the expired timers waited
 
     static double Now() { return ns3::Simulator::Now().GetSeconds(); }
     static bool Read(ns3::Ptr<const ns3::Packet> p, ns3::ManetApplicationTag& tag)
@@ -291,7 +303,7 @@ private:
             h.left = copy->PeekPacketTag(b) ? b.left : plan->second.budget;
         }
         h.touched = Now(); h.tried.insert(neighbor);
-        if (!acked) { ++m_link[{node, neighbor}].second; Next(node, tag.packetId); return; }
+        if (!acked) { ++m_loss; ++m_link[{node, neighbor}].second; Next(node, tag.packetId); return; }
         if (neighbor == tag.destinationId) { h.packet = nullptr; return; }
         if (!h.waiting.try_emplace(neighbor, 0).second) return; // a further copy to the same neighbour proves nothing new
         h.handed[neighbor] = Now();
@@ -314,6 +326,7 @@ private:
         auto w = it->second.waiting.find(neighbor);
         if (w == it->second.waiting.end() || w->second != 0) return;
         w->second = 1; ++m_evidence[{node, neighbor}][1]; ++m_link[{node, neighbor}].second;
+        ++m_late; m_lateWait += Now() - it->second.handed[neighbor];
         if (!it->second.Pending()) Next(node, id); // another copy may still be confirmed
     }
 

@@ -53,7 +53,7 @@ def episode(sc, seed, policy, **kw):
     try:
         r, traj = env.episode(sc, seed, policy, **kw)
         rep = getattr(policy, "report", {})
-        r.update({k: rep.get(k) for k in ("extra", "resent", "copies", "returned", "gave_up", "expired")})
+        r.update({k: rep.get(k) for k in ("extra", "resent", "copies", "returned", "gave_up", "expired", "late", "late_wait_s", "link_loss", "purged")})
         return r, traj
     finally:
         env.EXE, env.NS3Simulator = old; policy.decide = decide
@@ -67,6 +67,7 @@ def with_recovery(cls):
         gate = None  # risk of the chosen hop at or above gate: send `copies` at once (proactive duplicate)
         defend, rate = 0, 0  # defences, see manet-recovery.h (bit 1 watchdog, bit 2 advertisement filter; rate = extra sends/s/node)
         prefer, aged = 0, 1  # see manet-recovery.h Plan
+        purge = 0  # 1: on a MAC link break, take the frames still queued for that neighbour out and recover them at once
         peer = 0  # > 0: per-neighbour adaptive wait from samples younger than peer seconds
         tos = 0  # IP TOS of recovered packets; needs the QoS build (0xe0 = voice class, 0xa0 = video class)
 
@@ -110,6 +111,8 @@ def with_recovery(cls):
                 extra["prefer_s"] = self.prefer
             if self.aged != 1:
                 extra["aged"] = self.aged
+            if self.purge:
+                extra["purge"] = 1
             return [dict(node_id=a, destination_id=t, order=i["order"][:6], timer_s=self.timer, budget=self.budget, tries=self.tries,
                          copies=self.copies_for(i), **extra)
                     for (a, t), i in out.items() if i.get("order")]
