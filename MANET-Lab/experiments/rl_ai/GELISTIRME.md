@@ -1,7 +1,7 @@
 # Fuzzy-MAPPO v3 (fx) için geliştirme yönleri (23 Aralık 2026)
 
-Bu not `fx_test` sonuçları görülmeden yazıldı. Buradaki hiçbir fikir `fx_test` kararını değiştirmez (PLAN.md, Değişiklik 5).
-Bir fikir denenecekse yeni bir aday (örneğin `fx2`) olur: kuralı önceden PLAN.md'ye yazılır, test hiç kullanılmamış yerleşimlerde koşar (601-606 pilotta kullanıldığı için 701 ve sonrası).
+Bu not `fx_test` sonuçları görülmeden yazıldı. Buradaki hiçbir fikir `fx_test` kararını değiştirmez (PLAN.md, Değişiklik 6).
+Bir fikir denenecekse yeni bir aday (örneğin `fx2`) olur: kuralı önceden PLAN.md'ye yazılır, test hiç kullanılmamış yerleşimlerde koşar. Ekibin ayrımı: 601-620 geliştirme, 701-730 tek seferlik test (701-712 kullanıldı; kalan 713-730).
 
 ## 1. Şu ana kadar görülen zayıflık: hareketli koşullar
 17 Aralık birleşim pilotunda (6 yerleşim, küçük) öğrenen yöntemlerin hiçbiri hareketli koşullarda bulanık mantığı (fz) geçemedi:
