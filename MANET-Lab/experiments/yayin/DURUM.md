@@ -278,3 +278,4 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
 - gec12 (180, 0 hata): seçim `kurt:rl@3+s3+l20+d1000+u1+y4`. Saldırısız p95 sabit 25.8, hareketli 49.2 ms (önce 30.8 / 298); ort 10.3 / 13.6 ms.
   Fark d1000'e göre (36): teslim -1.17 [-2.12, -0.33], ort -26.7 ms, ot50 +5.3. `y3` teslim -3.2; `+u1` tek başına teslim +0.2 ama hareketli p95 108.
   Held-out yapılmadı; komutlar `DEVIR_TESTLER.md` T2/T3.
+- gec13 (flood/jam, 611-616, 64 koşu): `+u1+y4` - `d1000`: apdr -0.21 [-4.27, +3.53], ort -166 ms, p95 -565, ot50 +18. Teslim hâlâ düşük (hareketli fl/jm %59).

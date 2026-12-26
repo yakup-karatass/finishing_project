@@ -168,7 +168,20 @@ p95 -136 ms, 50 ms içinde teslim +5.3 [+2.3, +8.4]. Saldırısız hareketli: or
 **T2/T3 için ADAY = `kurt:rl@3+s3+l20+d1000+u1+y4`.** T1 gerekmez.
 T2'de GRU ve bulanık için de `+u1+y4` kullan: `kurt:ai@1+s3+l20+d1000+u1+y4`, `kurt:fz+s3+l20+d1000+u1+y4`.
 
-FLOODJAM_YER_TUTUCU
+### gec13: flood ve jam, geliştirme 611-616, 64 koşu, 0 hata (`results/yayin_20261217/gec13.jsonl`)
+
+`+u1+y4` - `d1000` (24 eşleşik koşu): teslim (apdr) -0.21 [-4.27, +3.53] (fark yok), ort. gecikme -166 ms [-203, -126],
+p95 -565 ms, 50 ms içinde teslim +18.0 [+11.7, +25.0].
+
+| Vaka | `d1000` apdr / ort / p95 | `+u1+y4` apdr / ort / p95 |
+|---|---|---|
+| sabit flood | 79.6 / 305 / 1209 | 82.1 / 69 / 393 |
+| sabit jam | 85.5 / 138 / 748 | 80.6 / 29 / 157 |
+| hareketli flood | 62.2 / 355 / 1386 | 59.2 / 158 / 893 |
+| hareketli jam | 54.6 / 229 / 1080 | 59.2 / 108 / 720 |
+
+Sonuç: aday flood/jam altında teslimi bozmuyor, gecikmeyi 2-5 kat düşürüyor. Teslim hâlâ düşük
+(hareketli flood/jam %59): T4 işi bu. Sabit jam'de -4.9 puan var; T3'te held-out ile kontrol et.
 
 ## 8. Bilinen tuzaklar
 
