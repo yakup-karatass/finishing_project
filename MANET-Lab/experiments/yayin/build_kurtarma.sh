@@ -182,6 +182,31 @@ patch("manet-ipc.cc", ('''    result["routing_tables"] =
     if (payload.contains("recovery")) result["recovery"] = network.SetRecovery(payload.at("recovery"));
 '''))
 PY
+# KURT_OLCU=1: network-wide measurements (manet-olcu.h: airtime, frame classes, MAC retries/drops, per-flow jitter).
+# Observation only; results must equal the build without it.
+if [ "${KURT_OLCU:-0}" = 1 ]; then
+cp "$H/manet-olcu.h" "$D/src/"
+python3 - "$D/src" <<'PY'
+import sys
+from pathlib import Path
+f = Path(sys.argv[1]) / "manet-network.h"; t = f.read_text()
+for old, new in (
+    ('#include "manet-security.h"\n', '#include "manet-security.h"\n#include "manet-olcu.h"\n'),
+    ("    ManetRecovery recovery;\n", "    ManetRecovery recovery;\n    ManetOlcu olcu;\n"),
+    ("        telemetry.Install(\n            devices,\n            nodeIds\n        );\n",
+     "        telemetry.Install(\n            devices,\n            nodeIds\n        );\n        olcu.Install(devices, nodeIds);\n"),
+    ("        ledger.Register(packet, flow.destinationId);\n",
+     "        ledger.Register(packet, flow.destinationId);\n        if (!flow.background) olcu.OnSent(flow.destinationId);\n"),
+    ("            applicationDelayNs += Simulator::Now().GetNanoSeconds() - tag.sentNs;\n",
+     "            applicationDelayNs += Simulator::Now().GetNanoSeconds() - tag.sentNs;\n"
+     "            olcu.OnDelivered(tag.destinationId, (Simulator::Now().GetNanoSeconds() - tag.sentNs) / 1e6);\n"),
+    ('        metrics["rec_sends"] = recSends;\n', '        metrics["rec_sends"] = recSends;\n        metrics["olcu"] = olcu.Snapshot();\n'),
+):
+    assert t.count(old) == 1, old
+    t = t.replace(old, new)
+f.write_text(t)
+PY
+fi
 python3 - "$NS" "$D" "$OUT" <<'PY'
 import json, shlex, subprocess, sys
 ns, d, out = sys.argv[1:]

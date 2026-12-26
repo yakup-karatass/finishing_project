@@ -279,3 +279,13 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   Fark d1000'e göre (36): teslim -1.17 [-2.12, -0.33], ort -26.7 ms, ot50 +5.3. `y3` teslim -3.2; `+u1` tek başına teslim +0.2 ama hareketli p95 108.
   Held-out yapılmadı; komutlar `DEVIR_TESTLER.md` T2/T3.
 - gec13 (flood/jam, 611-616, 64 koşu): `+u1+y4` - `d1000`: apdr -0.21 [-4.27, +3.53], ort -166 ms, p95 -565, ot50 +18. Teslim hâlâ düşük (hareketli fl/jm %59).
+
+## 26.12 gece: tüm ağ ölçütleri (Barış, macOS)
+- Amaç: yeni algoritma ve eski yöntemler yalnız teslim ve gecikmeyle değil, bant genişliği, ek yük, güvenilirlik, güvenlik ve adaletle de karşılaştırılacak.
+- macOS'ta `manetkurtarma13` derlendi. Kendi içinde belirlenimci (aynı koşu iki kez birebir aynı). Ubuntu'yla birebir değil
+  (611 sabit_bh kurt:rl@3: Ubuntu pdr 79.55 / 13.1 ms, macOS 78.18 / 19.1 ms; derleyici farkı). Karşılaştırmalar aynı makinede yapılmalı.
+- Yeni derleme seçeneği `KURT_OLCU=1` (`manet-olcu.h`, ikili `~/tools/manetkurtarma14`): yalnız gözlem. 611'de 3 koşu, 13 ile birebir aynı sonuç.
+- Yeni alanlar (`env.network_stats`): chan_mean/chan_max (radyonun meşgul olduğu süre, %), airtime_s, tx_kbps, ctrl_kbps ve nrl (HELLO/keşif yükü),
+  app_tx (teslim başına uygulama paketi iletimi, MAC tekrarları dahil), mac_retries, mac_drops, jitter, delay_sd, jain, flow_pdr_min, d99,
+  outage_s (teslimi %50'nin altında kalan saniye), det_s ve det_found (saldırganı ilk işaretleme süresi ve oranı).
+- İlk değerler (611, kurt:rl@3, sabit_bh): kanal ort. %10, en meşgul düğüm %19; kontrol yükü 259 kbit/s; jitter 6 ms; Jain 0,89 (bir akış %39).

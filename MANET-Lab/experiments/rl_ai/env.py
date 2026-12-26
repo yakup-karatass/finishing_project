@@ -184,6 +184,47 @@ def delay_stats(hist, end, mark, m):
     return dict(d50=pct(.5), d95=pct(.95), **{f"ot{x}": 100 * float(cum[x // 5 - 1]) / max(1, sent) for x in (50, 100, 150)})
 
 
+def network_stats(o, dur, recv, series, first, met, hist_end):
+    """Network-wide metrics from the KURT_OLCU=1 build (empty dict without it).
+
+    chan_mean/chan_max: % of the run a node's radio was transmitting, receiving or sensing a busy medium (mean / busiest)
+    airtime_s: summed transmit time of all nodes; tx_kbps: all transmitted bytes per second, summed over nodes
+    ctrl_kbps, nrl: untagged data frames (HELLO, discovery, ARP) as kbit/s and as frames per delivered packet
+    app_tx: transmissions of application packets per delivered packet (hops plus recovery copies)
+    mac_retries, mac_drops: failed data attempts and dropped MPDUs (all reasons)
+    jitter: mean |D_i - D_(i-1)| over arrival order, pooled over flows; delay_sd: delay standard deviation
+    jain: Jain fairness of per-flow delivery ratios (1 = all flows served equally); flow_pdr_min: worst flow
+    d99: 99th delay percentile of the whole run; outage_s: traffic seconds with delivery below 50 %
+    det_s: mean seconds from attack start until the policy first flags an attacker it routes past; det_found: share flagged
+    """
+    out = {}
+    if hist_end:
+        n = sum(hist_end)
+        if n:
+            out["d99"] = 5.0 * (int(np.searchsorted(np.cumsum(hist_end), .99 * n)) + 1)
+    out["outage_s"] = sum(1 for _, s, r in series if s > 0 and r / s < .5)
+    if met:
+        out["det_found"] = 100 * len(first) / len(met)
+        out["det_s"] = float(np.mean(list(first.values()))) if first else None
+    if not o:
+        return out
+    use = [t + r + b for t, r, b in zip(o["tx_s"], o["rx_s"], o["busy_s"])]
+    fr = o["frames"]; total_b = sum(v["bytes"] for v in fr.values())
+    fl = [f for f in o["flows"] if f["sent"]]
+    pdrs = [f["recv"] / f["sent"] for f in fl]
+    nj = sum(f["jitter_n"] for f in fl); nr = sum(f["recv"] for f in fl)
+    mean = sum(f["delay_sum_ms"] for f in fl) / nr if nr else None
+    out.update(chan_mean=100 * float(np.mean(use)) / dur, chan_max=100 * max(use) / dur, airtime_s=sum(o["tx_s"]),
+               tx_kbps=total_b * 8 / dur / 1000, ctrl_kbps=fr["other_data"]["bytes"] * 8 / dur / 1000,
+               nrl=fr["other_data"]["frames"] / max(recv, 1), app_tx=fr["app_data"]["frames"] / max(recv, 1),
+               mac_ack=fr["mac_ctl"]["frames"], mac_retries=o["mac_retries"], mac_drops=sum(o["mac_drops"].values()),
+               jitter=sum(f["jitter_sum_ms"] for f in fl) / nj if nj else None,
+               delay_sd=math.sqrt(max(0.0, sum(f["delay_sq_ms"] for f in fl) / nr - mean ** 2)) if nr else None,
+               jain=sum(pdrs) ** 2 / (len(pdrs) * sum(p * p for p in pdrs)) if pdrs and any(pdrs) else None,
+               flow_pdr_min=100 * min(pdrs) if pdrs else None)
+    return out
+
+
 def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
     """Run one episode. Returns (metrics, trajectory or None). policy=None runs native AODV."""
     t0 = time.time()
@@ -201,6 +242,7 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
     dur, dt = s.simulation.duration_s, s.simulation.decision_interval_s
     rate = s.traffic.flows[0].data_rate_kbps
     mark, det, lat, traj = {}, dict(tp=0, fp=0, fn=0, tn=0), [], []
+    met, first = set(), {}  # attackers met on a flow path, and seconds from attack start to their first flag
     hist = {}  # delay histogram (5 ms bins) at attack start and end, when the simulator reports one
     contested = agree = active = picked = decisions = 0
     react = Reaction(bad, flows, on, min(off, stop)); series = {}; buffer = deque(); churn = hops_sum = hops_n = 0
@@ -271,6 +313,10 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
                             for n, flag in zip(info["ids"], policy.suspicion(info)):
                                 if n != key[1]:
                                     det[("tp" if flag else "fn") if attacked and n in bad else ("fp" if flag else "tn")] += 1
+                                    if attacked and n in bad:
+                                        met.add(n)
+                                        if flag and n not in first:
+                                            first[n] = now - on
                     lat.append(policy.latency_ms(dec[flows[0]]["obs"]) if flows[0] in dec else 0.0)
             acts = [AlgorithmAction(routing=RoutingAction(node_id=a, destination_id=t,
                                                           decision=RoutingDecision.FORWARD if i["hop"] is not None else RoutingDecision.DROP,
@@ -306,6 +352,8 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
             na, nr = sum(allh), sum(rech)
             r.update(rec_share=100 * nr / max(na, 1), rec_ms=mid(rech) / max(nr, 1),
                      clean_ms=(mid(allh) - mid(rech)) / max(na - nr, 1), rec_left=sim_metrics(sim).get("rec_sends"))
+        r.update(network_stats(sim_metrics(sim).get("olcu"), dur, m.packets_received, r["series"], first, met,
+                               list(sim_metrics(sim).get("delay_hist") or [])))
     except Exception as e:  # one broken run must not end the night; it is reported as failed
         r, traj = dict(error=repr(e)[:300]), []
     finally:
