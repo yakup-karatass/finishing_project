@@ -1,0 +1,14 @@
+ağ: 6  (a) saldırılı ort. fark -4.76 [-9.82; -1.24] -> kaldı
+     hareketli3_bh    -3.18
+     hareketli3_fl    +3.74
+     hareketli3_jm    -3.04
+     hareketli3_sh    -19.00
+     hareketli3_tm    -3.20
+     sabit_bh         -2.87
+     sabit_fl         -1.63
+     sabit_jm         -5.98
+     sabit_sh         -12.57
+     sabit_tm         +0.11
+(b) en kötü vaka -19.00 -> kaldı
+(c) saldırısız fark -0.39 -> geçti
+KARAR: aday = kurt:fx@1+T (kb teste girmez)

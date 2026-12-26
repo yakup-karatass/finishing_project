@@ -311,3 +311,12 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   611'de rl@3+T ile: bh +5, tm +9 (sabit), sh ±2, jm ±1. fx@1+T ile: bh +4, sh -17 (hareketli), jm -13 (sabit). Tek ağın sonucu.
   Uzun test: 611-616, `~/yayin/kb_dev.jsonl`.
 - `egit_rl.py`: yeni seçenekler `--kind fx`, `--genis` (sinkhole/tamper/flood/jam/onoff sahneleri; doğrulama hepsini dolaşıyor) ve `--kb`.
+
+## 27.12 01:55: kb uzun test (611-616, 288 koşu, 0 hata) ve Kural 6 kararı
+
+- Kural 6'daki kb kuralı (`karar_kb.py`): fx@1+T+kb ile fx@1+T karşılaştırıldı. Saldırılı ortalamada -4,8 [-9,8; -1,2] puan. Sinkhole'da -19 (hareketli) ve -13 (sabit), jam'de -3 ile -6 puan;
+  yalnız hareketli flood'da +3,7. Kural (a) ve (b) koşullarında kaldı. **Aday kurt:fx@1+T; kb teste girmiyor.**
+- kb gecikmeyi düşürüyor (hareketli saldırılı ortalama -10 ms), ama teslim kaybı daha büyük. rl@3 ile de saldırılı teslim -4 puan.
+  Olası neden: güvensizlik listesi ve "kanal tıkalı" kararı sinkhole ve jam'de yeterince isabetli değil. Bu sonuçla kb'nin yeniden ayarı yapılmadı.
+- Aynı 12 vakada kb'siz fx@1+T, rl@3+T'ye göre: saldırılı sabit +2,1 [-1,2; 5,2], saldırılı hareketli +3,6 [2,4; 5,7] puan.
+- Veri: `results/kb_dev_20261227/`. Held-out test başladı: 801-818, 4 politika, 16 vaka, `~/yayin/kural6_801.jsonl`.
