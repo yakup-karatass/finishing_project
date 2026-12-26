@@ -275,3 +275,6 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
 - Yeni seçenekler: `u1` (bağlantı kopunca aynı komşuya kuyruktaki çerçeveler kuyruktan alınıp kurtarmaya verilir), `y<N>` (MAC deneme sınırı, `network.mac_retry`).
 - 611 tek koşu: `+u1` pdr 99.6, ort 19.7, d95 80 (önce 97.3 / 44.3 / 215). `+u1+y3` 95.7 / 12.1 / 40, ot50 93.2. `+u1+y2` 92.2 / 10.3 / 30. `+u1+k2` 98.6 / 28.0 / 120.
 - gec12: dev 611-616, 6 eski vaka: d1000, +u1, +u1+y3, +u1+y4, +u1+y3+r5+b6.
+- gec12 (180, 0 hata): seçim `kurt:rl@3+s3+l20+d1000+u1+y4`. Saldırısız p95 sabit 25.8, hareketli 49.2 ms (önce 30.8 / 298); ort 10.3 / 13.6 ms.
+  Fark d1000'e göre (36): teslim -1.17 [-2.12, -0.33], ort -26.7 ms, ot50 +5.3. `y3` teslim -3.2; `+u1` tek başına teslim +0.2 ama hareketli p95 108.
+  Held-out yapılmadı; komutlar `DEVIR_TESTLER.md` T2/T3.

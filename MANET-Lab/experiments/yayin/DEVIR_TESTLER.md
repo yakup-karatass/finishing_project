@@ -110,11 +110,11 @@ Seçim: saldırısız sabit ve hareketli p95 <= 50 ms olan, teslim kaybı en kü
 Kayıp 5 puandan büyükse seçme; bölüm 6'daki fikirlere geç.
 
 ### T2. Held-out, eski 6 vaka — yaklaşık 1.5 saat (288 koşu)
-`ADAY` = T1/gec12'de seçilen değişken (ör. `kurt:rl@3+s3+l20+d1000+u1+y3`).
+`ADAY` = `kurt:rl@3+s3+l20+d1000+u1+y4` (gec12 seçimi, bölüm 7). Komutlarda ADAY yerine bunu yaz.
 ```bash
 cd REPO/MANET-Lab/experiments/yayin
 BUILD=manetkurtarma13 OUT=~/yayin/olc_u.jsonl \
-  POL=ADAY,kurt:rl@3+s3+l20+d1000,kurt:ai@1+s3+l20+d1000+u1+y3,kurt:fz+s3+l20+d1000+u1+y3 bash olc_gec.sh
+  POL=ADAY,kurt:rl@3+s3+l20+d1000,kurt:ai@1+s3+l20+d1000+u1+y4,kurt:fz+s3+l20+d1000+u1+y4 bash olc_gec.sh
 python3 ozet_gecikme.py ADAY ~/yayin/olc_u.jsonl
 ```
 Geçme koşulu: saldırısız sabit ve hareketli p95 <= 50 ms; teslim kaybı `d1000`'e göre <= 5 puan
@@ -146,7 +146,29 @@ Mevcut değerler (held-out, `d1000`): hareketli jam teslim %26, hareketli flood 
 
 ## 7. Son sonuçlar
 
-(26.12 sabahı doldurulacak: gec12 ve flood/jam kısa testi.)
+### gec12: geliştirme, 611-616, eski 6 vaka, 180 koşu, 0 hata (`results/yayin_20261217/gec12.jsonl`)
+
+Ortalamalar (teslim %, gecikme ms):
+
+| Politika | Saldırısız sabit: teslim / ort / p95 | Saldırısız hareketli: teslim / ort / p95 | Saldırılı hareketli: teslim / ort / p95 |
+|---|---|---|---|
+| `d1000` (eski ana) | 100.0 / 11.5 / 30.8 | 98.5 / 62.2 / 298 | 95.9 / 71.0 / 338 |
+| `+u1` | 100.0 / 11.3 / 30.8 | 98.7 / 26.3 / 108 | 97.2 / 29.3 / 131 |
+| `+u1+y3` | 99.2 / 10.4 / 25.8 | 96.6 / 12.5 / 41.7 | 91.0 / 18.1 / 79.6 |
+| `+u1+y3+r5+b6` | 99.4 / 10.3 / 25.8 | 96.8 / 13.0 / 45.0 | 93.1 / 20.0 / 91.2 |
+| **`+u1+y4`** | **99.8 / 10.3 / 25.8** | **97.5 / 13.6 / 49.2** | **94.3 / 19.1 / 85.8** |
+
+Eşleşik fark, `+u1+y4` - `d1000`, 36 koşu: teslim -1.17 [-2.12, -0.33], ort -26.7 ms [-36.1, -17.8],
+p95 -136 ms, 50 ms içinde teslim +5.3 [+2.3, +8.4]. Saldırısız hareketli: ort -48.6 ms, p95 -249 ms, teslim -1.03 [-2.66, +0.28].
+
+**Seçim (geliştirme): `kurt:rl@3+s3+l20+d1000+u1+y4`.** Hedef saldırısız p95 <= 50 ms her iki ağda tutuyor
+(hareketlide 49.2 ms, sınırda), teslim kaybı 1 puan civarı. `y3` daha hızlı ama 3.2 puan kaybettiriyor.
+`+u1` tek başına teslimi korur, gecikmeyi yarıya indirir ama hareketlide p95 108 ms.
+
+**T2/T3 için ADAY = `kurt:rl@3+s3+l20+d1000+u1+y4`.** T1 gerekmez.
+T2'de GRU ve bulanık için de `+u1+y4` kullan: `kurt:ai@1+s3+l20+d1000+u1+y4`, `kurt:fz+s3+l20+d1000+u1+y4`.
+
+FLOODJAM_YER_TUTUCU
 
 ## 8. Bilinen tuzaklar
 
