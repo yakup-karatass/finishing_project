@@ -73,7 +73,7 @@ def with_recovery(cls):
 
         def decide(self, observations, keep=False):
             kept = []
-            names = dict(ai="ai_heads", rl="anfis_logits")
+            names = dict(ai="ai_heads", rl="anfis_logits", fx="fx_logits")  # backups follow the actor's own scores
             old = getattr(P, names[self.kind]) if self.kind in names else None
             if old:
                 def spy(*a):
@@ -93,6 +93,8 @@ def with_recovery(cls):
                 z = kept[0][at:at + k] if kept else np.array([f["suit"] * (1 - f["risk"]) for f in info["feats"]]); at += k
                 order = [info["ids"][i] for i in np.argsort(-z, kind="stable")]
                 info["order"] = [info["hop"]] + [n for n in order if n != info["hop"]] if info["hop"] is not None else order
+            if getattr(self, "kanal", None) is not None:  # +kb: fuzzy channel-or-attacker layer (kanal.py)
+                self.kanal.gate(out, self.report)
             return out
 
         def plans(self, out):
@@ -113,9 +115,10 @@ def with_recovery(cls):
                 extra["aged"] = self.aged
             if self.purge:
                 extra["purge"] = 1
-            return [dict(node_id=a, destination_id=t, order=i["order"][:6], timer_s=self.timer, budget=self.budget, tries=self.tries,
+            rows = [dict(node_id=a, destination_id=t, order=i["order"][:6], timer_s=self.timer, budget=self.budget, tries=self.tries,
                          copies=self.copies_for(i), **extra)
                     for (a, t), i in out.items() if i.get("order")]
+            return [self.kanal.plan(r) for r in rows] if getattr(self, "kanal", None) is not None else rows
 
         def copies_for(self, info):
             if self.gate is None:

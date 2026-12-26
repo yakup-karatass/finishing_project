@@ -289,3 +289,15 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   app_tx (teslim başına uygulama paketi iletimi, MAC tekrarları dahil), mac_retries, mac_drops, jitter, delay_sd, jain, flow_pdr_min, d99,
   outage_s (teslimi %50'nin altında kalan saniye), det_s ve det_found (saldırganı ilk işaretleme süresi ve oranı).
 - İlk değerler (611, kurt:rl@3, sabit_bh): kanal ort. %10, en meşgul düğüm %19; kontrol yükü 259 kbit/s; jitter 6 ms; Jain 0,89 (bir akış %39).
+
+## 27.12: fx kurtarma yığınında, tüm ölçütler (Barış, macOS, geliştirme 611-616)
+
+- Politikalar: kurt:{rl@3, ai@1, fz, fx@1, fx@2, fx@3}+s3+l20+d1000+u1+y4; eski 6 vaka; 216 koşu, 0 hata.
+  Ham veri ve özet: `results/fxk_dev_20261227/` (`ozet_tum.py`, referans kurt:rl@3+T, yerleşim kümeli bootstrap).
+- fx@1 (rl@3'e göre fark, %95 GA): saldırılı sabit teslim +1,9 [0,2; 4,2]; saldırılı hareketli teslim +3,8 [1,1; 7,0],
+  p95 -15 ms, p99 -23 ms, jitter -2,1 ms; saldırısız teslim +0,7 [-0,1; 2,0]. Kanal kullanımı sabitte -0,55 puan.
+  Kurtarma ek gönderimi sabitte -300. Rota değişimi 2,7 yerine 0,2/s. Yanlış alarm değişmedi.
+- fx@2 ve fx@3 saldırganı daha çok ve daha hızlı işaretliyor (%38-52, 2-4 s), ancak yanlış alarm %3-12'ye çıkıyor. Seçim: fx@1.
+- Kontrol yükü (HELLO, ~257-300 kbit/s) bütün politikalarda aynı; yönlendirme kararı bunu değiştirmiyor.
+- Not: bu ölçüm fx@1'i seçmek için yapıldı; doğrulama değeri yok. Doğrulama held-out ağlarda bir kez yapılacak.
+- `manetkurtarma15` (kanal katmanı kancaları: plan alanları distrust, node_rate) kb kapalıyken 14 ile birebir aynı sonucu verdi (611'de 4 koşu).

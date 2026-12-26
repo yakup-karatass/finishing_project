@@ -135,6 +135,9 @@ def run(job):
                 pol.deadline = int(o[1:]) / 1000
             elif o[0] == "f":  # f20 = first wait 20 ms, also the ceiling of the adaptive wait
                 pol.first = pol.cap = int(o[1:]) / 1000
+            elif o == "kb":  # kb = fuzzy channel-or-attacker layer (kanal.py); use with s3
+                from experiments.yayin.kanal import KanalBulanik
+                pol.kanal = KanalBulanik()
             elif o[0] == "k":  # k2 = adaptive wait mean + 2 deviations (default 4)
                 pol.k = int(o[1:])
             elif o[0] == "c":  # c2 = always 2 copies at once

@@ -70,7 +70,7 @@ public:
     {
         m_enabled = true;
         m_plans.clear(); // a decision without a plan withdraws the old one
-        m_defend = 0; m_rate = 0; m_purge = false;
+        m_defend = 0; m_rate = 0; m_purge = false; m_external = false; m_distrust.clear(); m_nodeRate.clear();
         for (const auto& p : plans)
         {
             Plan plan;
@@ -91,7 +91,11 @@ public:
             plan.aged = std::clamp(p.value("aged", 1.0), 0.1, 1.0);
             plan.purge = p.value("purge", 0u) != 0; m_purge |= plan.purge;
             m_defend |= plan.defend; m_rate = std::max(m_rate, plan.rate);
-            m_plans[{p.at("node_id").get<uint32_t>(), p.at("destination_id").get<uint32_t>()}] = plan;
+            const uint32_t self = p.at("node_id").get<uint32_t>();
+            if (p.contains("distrust")) // fuzzy layer in Python decides suspicion instead of the fixed count rule
+            { m_external = true; auto& d = m_distrust[self]; d.clear(); for (uint32_t n : p.at("distrust")) d.insert(n); }
+            if (p.contains("node_rate")) m_nodeRate[self] = std::clamp(p.at("node_rate").get<double>(), 0.0, 1000.0);
+            m_plans[{self, p.at("destination_id").get<uint32_t>()}] = plan;
         }
         const double now = Now();
         for (auto it = m_held.begin(); it != m_held.end();)
@@ -188,6 +192,7 @@ public:
     bool Suspect(uint32_t node, uint32_t neighbor) const
     {
         if (!(m_defend & 2u)) return false;
+        if (m_external) { const auto d = m_distrust.find(node); return d != m_distrust.end() && d->second.count(neighbor); }
         const auto e = m_evidence.find({node, neighbor});
         if (e == m_evidence.end()) return false;
         const auto missed = e->second[1] - std::min(e->second[1], e->second[2]);
@@ -241,6 +246,7 @@ private:
         }
     };
     bool m_enabled = false;
+    bool m_external = false; std::map<uint32_t, std::set<uint32_t>> m_distrust; std::map<uint32_t, double> m_nodeRate; // fuzzy layer (Python)
     uint32_t m_defend = 0; double m_rate = 0; uint64_t m_forged = 0, m_limited = 0, m_purged = 0; bool m_purge = false;
     std::map<uint32_t, std::pair<double, double>> m_tokens; // node: tokens, last refill
     std::map<std::pair<uint32_t, uint32_t>, Plan> m_plans;
@@ -263,11 +269,13 @@ private:
     bool Send(uint32_t node, uint32_t next, Held& h, ns3::Ptr<ns3::Packet> packet)
     {
         if (h.left == 0) return false;
-        if (m_rate > 0)
+        const auto nr = m_nodeRate.find(node);
+        const double rate = nr != m_nodeRate.end() ? nr->second : m_rate;
+        if (rate > 0)
         {
-            auto [t, fresh] = m_tokens.try_emplace(node, m_rate, Now());
+            auto [t, fresh] = m_tokens.try_emplace(node, rate, Now());
             auto& [tokens, last] = t->second;
-            if (!fresh) tokens = std::min(m_rate, tokens + (Now() - last) * m_rate);
+            if (!fresh) tokens = std::min(rate, tokens + (Now() - last) * rate);
             last = Now();
             if (tokens < 1) { ++m_limited; return false; }
             tokens -= 1;
