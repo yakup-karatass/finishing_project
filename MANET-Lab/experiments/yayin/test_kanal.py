@@ -43,3 +43,18 @@ def test_gate_moves_off_a_distrusted_hop():
     out = {(1, 7): dict(obs=obs(), hop=9, order=[9, 3, 2])}
     k.gate(out, None)
     assert out[(1, 7)]["hop"] == 3 and out[(1, 7)]["order"] == [3, 2, 9]
+
+
+def test_bad_channel_clears_neighbours_of_the_count_rule():
+    k = KanalBulanik()
+    k.update(evidence([(2, 20, 18), (3, 19, 20), (4, 22, 17), (9, 18, 21)]), 10.0)
+    k.judge(1, obs(queue=70, prr=.5))
+    assert k.plan(dict(node_id=1, tries=3))["trust"] == [2, 3, 4, 9]
+
+
+def test_sinkhole_lone_neighbour_is_not_mistaken_for_congestion():
+    k = KanalBulanik()  # all traffic drawn to one neighbour that drops it: no other neighbour to compare with
+    k.update(evidence([(9, 4, 40)]), 10.0)
+    risk, cong = k.judge(1, obs())
+    assert cong < .4 and k.trusted(1) == set() and k.distrusted(1) == {9}
+    assert k.plan(dict(node_id=1, tries=3))["tries"] == 3

@@ -6,11 +6,17 @@ learn with the recovery simulator, on the hard 25-node scenes of egit.py, with a
 Backups follow the order of the actor's own scores, so the actor decides both the next hop and the recovery order.
 
 python egit_rl.py --out DIR --until HH:MM [--start ~/stab/models/rl_3] [--no-recovery] [--delay 0.2] [--max-iters 60] [--workers 4] [--seed 1]
+                  [--kind fx] [--genis] [--kb]
+--kind fx: fine-tunes the two-stage fx actor instead (give --start, e.g. a fx_N model folder).
+--genis: scenes also carry sinkhole, tamper, insider flood, jamming and on-off attacks (needs the KURT_SALDIRI=1 build);
+  validation rotates over all of them, so best.npz is chosen across attacks. Same seeds as egit.scene.
+--kb: the fuzzy channel-or-attacker layer (kanal.py) runs inside training, so the actor learns with its distrust and rates.
 --delay L: per step, minus L * (delivered / expected) * min(4, mean delay of the step's deliveries / 25 ms). At most 0.8 per
 delivered packet, below the 1 a lost packet costs, so dropping a slow packet never pays.
 --no-recovery: identical fine-tuning without recovery; separates "trained with recovery" from "trained longer".
 Seeds: 10000+ training, 5000+ validation (egit.scene). Layouts 601+ and 701+ are never used here.
 """
+import random
 import sys
 from pathlib import Path
 
@@ -19,9 +25,26 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.rl_ai import env, policies as P, train as T  # noqa: E402
 from experiments.yayin import egit, ortam  # noqa: E402
+from experiments.yayin.kanal import KanalBulanik  # noqa: E402
 
 COST = egit.COST
-OPT = dict(start=None, recovery=True, delay=0.0)
+OPT = dict(start=None, recovery=True, delay=0.0, kind="rl", genis=False, kb=False)
+GENIS = (("none", .08, {}), ("blackhole", .2, {}), ("grayhole", .2, {}), ("sinkhole", .12, {}), ("tamper", .1, {}),
+         ("flood", .12, dict(frac=(.08, .16))), ("jam", .1, dict(frac=(.04, .04))), ("onoff", .08, {}))
+
+
+def scene_genis(seed, collect):
+    """egit.scene with the extended attacks. Training draws an attack by weight; validation cycles through all but none."""
+    r = random.Random(seed if collect else 777 + seed)
+    if collect:
+        name, _, extra = r.choices(GENIS, [g[1] for g in GENIS])[0]
+    else:
+        name, _, extra = [g for g in GENIS if g[0] != "none"][seed % (len(GENIS) - 1)]
+    on = r.uniform(9, 11); lo, hi = extra.get("frac", (.2, .36))
+    sc = env.scenario(25, (10000 if collect else 5000) + seed, attack=name, drop=r.uniform(.25, .8), frac=r.uniform(lo, hi), flows=2,
+                      rate=r.choice([100, 200, 200, 300]), speed=r.choice([0, 2, 3, 3, 5]), spacing=r.choice([.5, .5, .6]), hops=(3, 7),
+                      warm=7, on=on, off=on + 11, stop=on + 12, dur=on + 13)
+    return sc, False
 
 
 class Recovering(ortam.with_recovery(P.Policy)):
@@ -42,12 +65,14 @@ def rollout(job):
     kind, w, seed, collect, _ = job
     for k in range(50):
         try:
-            sc, _ = egit.scene(seed + k * (1_000_003 if collect else 100), collect); break
+            sc, _ = (scene_genis if OPT["genis"] else egit.scene)(seed + k * (1_000_003 if collect else 100), collect); break
         except ValueError:
             continue
     pol = (Recovering if OPT["recovery"] else P.Policy)(kind, w, sample_seed=seed if collect else None)
     if OPT["delay"] and OPT["recovery"]:
         pol.metrics_log = []
+    if OPT["kb"] and OPT["recovery"]:
+        pol.kanal = KanalBulanik()
     r, traj = ortam.episode(sc, 1 + seed % 100000, pol, collect=collect)
     if traj and OPT["recovery"]:
         fl = sc["traffic"]["flows"]; per = fl[0]["data_rate_kbps"] * 1000 * .1 / 8 / 512 * len(fl)
@@ -77,14 +102,20 @@ def start(kind, seed):
 def main():
     args = sys.argv[1:]
     OPT["recovery"] = "--no-recovery" not in args; args = [a for a in args if a != "--no-recovery"]
+    for flag in ("genis", "kb"):
+        OPT[flag] = f"--{flag}" in args; args = [a for a in args if a != f"--{flag}"]
+    if "--kind" in args:
+        i = args.index("--kind"); OPT["kind"] = args[i + 1]; del args[i:i + 2]
     if "--delay" in args:
         i = args.index("--delay"); OPT["delay"] = float(args[i + 1]); del args[i:i + 2]
     if "--start" in args:
         i = args.index("--start"); OPT["start"] = args[i + 1]; del args[i:i + 2]
-    else:
+    elif OPT["kind"] == "rl":
         OPT["start"] = "~/stab/models/rl_3"
+    else:
+        sys.exit("--kind fx needs --start (a fx model folder with best.npz)")
     T.rollout, P.init_params = rollout, start  # the pool forks after this, so workers see the new rollout
-    sys.argv = [sys.argv[0], "rl", *args]
+    sys.argv = [sys.argv[0], OPT["kind"], *args]
     T.main()
 
 

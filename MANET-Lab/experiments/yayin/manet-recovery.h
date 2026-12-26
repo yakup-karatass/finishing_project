@@ -70,7 +70,7 @@ public:
     {
         m_enabled = true;
         m_plans.clear(); // a decision without a plan withdraws the old one
-        m_defend = 0; m_rate = 0; m_purge = false; m_external = false; m_distrust.clear(); m_nodeRate.clear();
+        m_defend = 0; m_rate = 0; m_purge = false; m_external = false; m_distrust.clear(); m_trust.clear(); m_nodeRate.clear();
         for (const auto& p : plans)
         {
             Plan plan;
@@ -92,8 +92,10 @@ public:
             plan.purge = p.value("purge", 0u) != 0; m_purge |= plan.purge;
             m_defend |= plan.defend; m_rate = std::max(m_rate, plan.rate);
             const uint32_t self = p.at("node_id").get<uint32_t>();
-            if (p.contains("distrust")) // fuzzy layer in Python decides suspicion instead of the fixed count rule
+            if (p.contains("distrust")) // fuzzy layer in Python: extra suspects, and neighbours cleared because the channel is bad
             { m_external = true; auto& d = m_distrust[self]; d.clear(); for (uint32_t n : p.at("distrust")) d.insert(n); }
+            if (p.contains("trust"))
+            { m_external = true; auto& d = m_trust[self]; d.clear(); for (uint32_t n : p.at("trust")) d.insert(n); }
             if (p.contains("node_rate")) m_nodeRate[self] = std::clamp(p.at("node_rate").get<double>(), 0.0, 1000.0);
             m_plans[{self, p.at("destination_id").get<uint32_t>()}] = plan;
         }
@@ -189,10 +191,17 @@ public:
     void CountPurged() { ++m_purged; }
 
     // Own evidence only: the neighbour missed at least 3 forwardings (never heard later) and more than it made.
+    // With the fuzzy layer: also its distrusted neighbours; the count rule is skipped only for neighbours it cleared.
     bool Suspect(uint32_t node, uint32_t neighbor) const
     {
         if (!(m_defend & 2u)) return false;
-        if (m_external) { const auto d = m_distrust.find(node); return d != m_distrust.end() && d->second.count(neighbor); }
+        if (m_external)
+        {
+            const auto d = m_distrust.find(node);
+            if (d != m_distrust.end() && d->second.count(neighbor)) return true;
+            const auto t = m_trust.find(node);
+            if (t != m_trust.end() && t->second.count(neighbor)) return false;
+        }
         const auto e = m_evidence.find({node, neighbor});
         if (e == m_evidence.end()) return false;
         const auto missed = e->second[1] - std::min(e->second[1], e->second[2]);
@@ -246,7 +255,7 @@ private:
         }
     };
     bool m_enabled = false;
-    bool m_external = false; std::map<uint32_t, std::set<uint32_t>> m_distrust; std::map<uint32_t, double> m_nodeRate; // fuzzy layer (Python)
+    bool m_external = false; std::map<uint32_t, std::set<uint32_t>> m_distrust, m_trust; std::map<uint32_t, double> m_nodeRate; // fuzzy layer (Python)
     uint32_t m_defend = 0; double m_rate = 0; uint64_t m_forged = 0, m_limited = 0, m_purged = 0; bool m_purge = false;
     std::map<uint32_t, std::pair<double, double>> m_tokens; // node: tokens, last refill
     std::map<std::pair<uint32_t, uint32_t>, Plan> m_plans;

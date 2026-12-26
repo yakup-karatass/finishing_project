@@ -301,3 +301,13 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
 - Kontrol yükü (HELLO, ~257-300 kbit/s) bütün politikalarda aynı; yönlendirme kararı bunu değiştirmiyor.
 - Not: bu ölçüm fx@1'i seçmek için yapıldı; doğrulama değeri yok. Doğrulama held-out ağlarda bir kez yapılacak.
 - `manetkurtarma15` (kanal katmanı kancaları: plan alanları distrust, node_rate) kb kapalıyken 14 ile birebir aynı sonucu verdi (611'de 4 koşu).
+
+## 27.12: kb kısa test (611, 12 vaka)
+
+- kb v1, gözcü sayım kuralının yerine geçiyordu. Sinkhole'da saldırganı akladı: sabitte teslim 61'den 42'ye, hareketlide 79'dan 59'a düştü.
+  Neden: düğüm bütün trafiğini sinkhole komşusuna veriyor, elinde kanıt olan tek komşu o. Kayıp "her yerde" görünüyor, kb de bunu kanal tıkanması saydı.
+- kb v2 (`manetkurtarma16`): "her yerde kayıp" için en az 2 komşudan kanıt gerekiyor. Sayım kuralı yerinde kalıyor. kb yalnız şüpheli ekleyebiliyor (distrust)
+  ya da kanal birden çok komşuda tıkalı görünürken bir komşuyu aklayabiliyor (trust).
+  611'de rl@3+T ile: bh +5, tm +9 (sabit), sh ±2, jm ±1. fx@1+T ile: bh +4, sh -17 (hareketli), jm -13 (sabit). Tek ağın sonucu.
+  Uzun test: 611-616, `~/yayin/kb_dev.jsonl`.
+- `egit_rl.py`: yeni seçenekler `--kind fx`, `--genis` (sinkhole/tamper/flood/jam/onoff sahneleri; doğrulama hepsini dolaşıyor) ve `--kb`.
