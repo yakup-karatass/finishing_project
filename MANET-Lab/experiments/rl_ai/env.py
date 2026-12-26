@@ -161,6 +161,24 @@ class Reaction:
                     honest=len(self.honest), honest_flagged=sum(self.honest.values()))
 
 
+def delay_stats(hist, end, mark, m):
+    """Delay percentiles and on-time delivery (share of sent packets that arrived within 50/100/150 ms), in the attack
+    window when there is one, else over the whole run. Empty when the simulator has no delay histogram."""
+    if not end:
+        return {}
+    sent = m.packets_sent
+    if "on" in mark and hist.get("on"):
+        stop = hist.get("off", end)
+        end = [b - a for a, b in zip(hist["on"], stop)]
+        sent = mark.get("off", (m.packets_sent,))[0] - mark["on"][0]
+    n = sum(end)
+    if not n:
+        return dict(d50=None, d95=None, ot50=0.0, ot100=0.0, ot150=0.0)
+    cum = np.cumsum(end)
+    pct = lambda q: 5.0 * (int(np.searchsorted(cum, q * n)) + 1)  # upper edge of the bin
+    return dict(d50=pct(.5), d95=pct(.95), **{f"ot{x}": 100 * float(cum[x // 5 - 1]) / max(1, sent) for x in (50, 100, 150)})
+
+
 def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
     """Run one episode. Returns (metrics, trajectory or None). policy=None runs native AODV."""
     t0 = time.time()
@@ -178,6 +196,7 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
     dur, dt = s.simulation.duration_s, s.simulation.decision_interval_s
     rate = s.traffic.flows[0].data_rate_kbps
     mark, det, lat, traj = {}, dict(tp=0, fp=0, fn=0, tn=0), [], []
+    hist = {}  # delay histogram (5 ms bins) at attack start and end, when the simulator reports one
     contested = agree = active = picked = decisions = 0
     react = Reaction(bad, flows, on, min(off, stop)); series = {}; buffer = deque(); churn = hops_sum = hops_n = 0
     prev = {}; last = (0, 0); recent = deque(maxlen=10); tick = start + 1
@@ -193,6 +212,7 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
             for k, at in (("on", on), ("off", off)):
                 if bad and k not in mark and now >= at - 1e-9:
                     mark[k] = (m.packets_sent, m.packets_received)
+                    hist[k] = list(sim.state.metrics.get("delay_hist") or [])
             obs = sim.get_observations() if policy is not None else []
             attacked = bool(bad) and on <= now < off
             dec = policy.decide(obs, keep=collect) if obs else {}
@@ -274,6 +294,7 @@ def episode(sc, seed, policy, collect=False, log=None, lag=0.0):
         if "on" in mark:
             e = mark.get("off", (m.packets_sent, m.packets_received))
             r["apdr"] = 100 * (e[1] - mark["on"][1]) / max(1, e[0] - mark["on"][0])
+        r.update(delay_stats(hist, list(sim.state.metrics.get("delay_hist") or []), mark, m))
     except Exception as e:  # one broken run must not end the night; it is reported as failed
         r, traj = dict(error=repr(e)[:300]), []
     finally:

@@ -2,12 +2,12 @@
 
 python rapor.py --analiz DIR --out RAPOR.pdf [--yorum yorum.json]
                 [--tespit DIR] [--aodv STAB.jsonl AODV.jsonl]
-                [--dogrulama dogrulama_sonuc.json]
+                [--dogrulama dogrulama_sonuc.json] [--makale makale2024_sonuc.json]
 
 yorum.json bir nesnedir. Bölüm kimliklerinin değeri, bölümün sonuna
 eklenecek kısa bir düz metin paragrafıdır. Bölüm kimlikleri:
 sonuc, sistem, dugum, gru, test, stabilite, hareket, tespit, gecikme, uzun,
-olcek, sinirlar, aodv, tespit_yeni, hafif, literatur_yorum, dogrulama, kosullar.
+olcek, sinirlar, aodv, tespit_yeni, hafif, literatur_yorum, dogrulama, kosullar, makale.
 literatur ise calisma, yontem, ortam, sonuc ve bizimle_fark alanlarını
 içeren nesnelerin listesidir. kosul_tablosu ise basliklar, satirlar ve
 not alanlarını içerir ve yayınların test koşullarını gösterir.
@@ -665,6 +665,45 @@ def paper_conditions(data):
             + f'<p class="note">{escape(data["not"])}</p>')
 
 
+def paper_setup(data, planned=12):
+    """Our delivery under the written conditions of the 2024 paper (makale2024.py analyze)."""
+    ours = [("ai", "ai@1"), ("rl", "rl@1"), ("fz", "fz"), ("aodv", "aodv")]
+    ours = [(LABELS.get(m, NAMES[m]), p) for m, p in ours if p in data["pdr"]]
+    groups, done = ("bh", "gh", "yok"), data["complete"]
+    out = ("<h2>2024 makalesinin koşullarında test</h2>"
+           "<p>Yazdanypoor ve arkadaşlarının yazdığı koşulları ns-3 ortamımızda kurduk ve yöntemlerimizi orada ölçtük. "
+           "Modelleri yeniden eğitmedik ve ayarlamadık. Kuralı koşulardan önce yazdık.</p>")
+    if done < planned:
+        out += f"<aside>Ara sonuç: planlanan {planned} yerleşimin {done} tanesi tamamlandı.</aside>"
+    if not ours:
+        return out
+    out += table(["Koşul", "Makale", "Bizim kurulum"], [
+        ["Düğüm", "50-100, rastgele yerleşim", "50, 75 ve 100, rastgele yerleşim"],
+        ["Alan ve hız", "1000x1000 m, 1-20 m/s", "320x320 m, 0,32-6,4 m/s (aynı oranda küçültüldü)"],
+        ["Menzil", "Belirtilmemiş", "Varsayım: 250 m (ölçekli 80 m)"],
+        ["Trafik", "512 bayt, 0,1 s arayla. Akış sayısı belirtilmemiş", "512 bayt, 0,1 s arayla. Varsayım: 5 akış"],
+        ["Saldırgan", "%5, %10 ve %20", "%5, %10 ve %20"],
+        ["Gri delik", "İçeriğe göre düşürür, oran belirtilmemiş", "Varsayım: paketlerin %50’si"],
+        ["Süre", "1000 s", "60 s trafik, saldırı baştan sona sürer"]], "text compact literature")
+    out += "<h3>Paket teslimi (%)</h3>" + table(
+        ["Yöntem", "Kara delik", "Gri delik", "Saldırısız"],
+        [[f"{name} (bizim ölçüm)", *[f'{num(data["pdr"][p][g], 1)}\n{interval(data["pdr"][p][g])}' for g in groups]] for name, p in ours]
+        + [[f"{name} (makaleden)", *[num(data["paper"][g][k], 0) for g in groups]]
+           for name, k in (("Makalenin hibrit yöntemi", "hibrit"), ("DSR", "dsr"), ("Watchdog", "watchdog"))], "compact attack")
+    out += (f'<p class="note">Bizim sayılar {done} yerleşimin ortalamasıdır; köşeli parantez %95 güven aralığıdır. '
+            "Saldırı sütunları üç saldırgan oranının ortalamasıdır. Makale güven aralığı ve oranlara göre sonuç vermiyor.</p>")
+    if "aodv" in data["pdr"]:
+        same = ", ".join(f'{name} {num(data["small"][p]["bh"], 1)} / {num(data["small"][p]["gh"], 1)} / {num(data["small"][p]["yok"], 1)}'
+                         for name, p in ours if p in data["small"])
+        out += (f'<p class="note">AODV yalnız 50 ve 75 düğümlü {data["pdr"]["aodv"]["bh"]["layouts"]} yerleşimde koştu; 100 düğümde '
+                f"belleğe sığmadı. Aynı yerleşimlerde teslim (kara delik / gri delik / saldırısız, %): {same}.</p>")
+    shares = [("bh", "Kara delik"), ("gh", "Gri delik")]
+    out += "<h3>Saldırgan oranına göre teslim (%)</h3>" + table(
+        ["Yöntem", *[f"{t} %{s}" for _, t in shares for s in (5, 10, 20)]],
+        ([name, *[num(data["shares"][p][f"{k}{s}"], 1) for k, _ in shares for s in (5, 10, 20)]] for name, p in ours), "compact")
+    return out
+
+
 def delays(rows, folder):
     out = ("<h2>Yavaş kararın bedeli</h2><p>Yapay gecikme deneyinde önceki karar, seçilen komşu hâlâ "
            "kullanılabiliyorsa uygulanır. Kayıp, gecikmesiz APDR’den gecikmeli APDR çıkarılarak hesaplanır.</p>")
@@ -696,7 +735,7 @@ def limits(d, missing):
     return out
 
 
-def build_html(d, folder, comments=None, *, tespit=None, aodv=None, dogrulama=None):
+def build_html(d, folder, comments=None, *, tespit=None, aodv=None, dogrulama=None, makale=None):
     def section(key, body):
         comment = (comments or {}).get(key)
         extra = f'<p class="review">{escape(comment)}</p>' if comment else ""
@@ -739,6 +778,8 @@ def build_html(d, folder, comments=None, *, tespit=None, aodv=None, dogrulama=No
     has_conditions = "kosul_tablosu" in (comments or {})
     if has_conditions:
         pages.append(section("kosullar", paper_conditions(comments["kosul_tablosu"])))
+    if makale is not None:
+        pages.append(section("makale", paper_setup(read_json(makale))))
     pages += routes
     closing = ""
     if not routes and "stab" not in missing:
@@ -746,7 +787,7 @@ def build_html(d, folder, comments=None, *, tespit=None, aodv=None, dogrulama=No
         if any(r["lost"] for r in d["series"]):
             closing += figure(folder, "kayip", "Saldırı başlangıcından sonra saniye başına ortalama paket kaybı.", 77)
     pages.append(closing + section("sinirlar", limits(d, missing)))
-    css = CSS + EXTRA_CSS if aodv is not None or tespit is not None or check is not None or has_literature or has_conditions else CSS
+    css = CSS + EXTRA_CSS if aodv is not None or tespit is not None or check is not None or makale is not None or has_literature or has_conditions else CSS
     html = ('<!doctype html><html lang="tr"><meta charset="utf-8">'
             '<title>Hareketli ağlarda güvenli yönlendirme</title><style>' + css + '</style><body>')
     for i, body in enumerate(pages, 1):
@@ -819,6 +860,7 @@ def main(argv=None):
     parser.add_argument("--aodv", type=Path, nargs=2, metavar=("STAB.jsonl", "AODV.jsonl"),
                         help="Saldırı altındaki AODV karşılaştırması")
     parser.add_argument("--dogrulama", type=Path, help="Bağımsız doğrulamanın analiz çıktısı")
+    parser.add_argument("--makale", type=Path, help="2024 makalesinin koşullarındaki testin analiz çıktısı")
     args = parser.parse_args(argv)
     if args.out.suffix.lower() != ".pdf":
         parser.error("--out bir PDF yolu olmalı")
@@ -828,7 +870,7 @@ def main(argv=None):
         for path in args.aodv or ():
             require_file(path)
         content = build_html(d, args.analiz, comments, tespit=args.tespit, aodv=args.aodv,
-                             dogrulama=args.dogrulama)
+                             dogrulama=args.dogrulama, makale=args.makale)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(f"Rapor verisi okunamadı. {exc}")
     html = args.out.with_suffix(".html")

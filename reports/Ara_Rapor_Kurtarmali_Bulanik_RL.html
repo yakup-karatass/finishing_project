@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Ara rapor: kurtarmalı bulanık + pekiştirmeli öğrenme yönlendirme</title>
+<style>
+@page{size:A4;margin:16mm 16mm 16mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;color:#151515;font:10.5pt/1.5 "Segoe UI",Calibri,Arial,sans-serif}
+h1{font-size:19pt;line-height:1.15;margin:0 0 4px;font-weight:600}
+h2{font-size:13pt;margin:20px 0 6px;padding-top:6px;border-top:2px solid #151515;font-weight:600;break-after:avoid}
+p{margin:0 0 7px}ul,ol{margin:0 0 7px;padding-left:20px}li{margin-bottom:3px}
+.meta{color:#55585c;font-size:9.5pt;margin-bottom:10px}
+.ozet{background:#f1f1ee;padding:10px 14px;margin:10px 0}
+.ozet ul{margin:0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:4px 0 4px;break-inside:avoid}
+th,td{text-align:left;vertical-align:top;padding:4px 7px;border-bottom:1px solid #d8d8d4}
+th{font-weight:600;border-bottom:1.5px solid #151515}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{color:#55585c;font-size:9pt;margin:3px 0 10px}
+.iyi{color:#1f6b3a;font-weight:600}.kotu{color:#b5382b;font-weight:600}
+.kutu{border-left:3px solid #0b5394;padding:2px 0 2px 10px;margin:8px 0}
+</style></head><body>
+
+<h1>Ara rapor: kayıp paketi kurtaran bulanık mantık + pekiştirmeli öğrenme yönlendirme</h1>
+<div class="meta">Kablosuz ağlarda güvenlik ve dinamik trafik farkındalıklı bulanık mantık ve pekiştirmeli öğrenme tabanlı dağıtık yönlendirme ve kaynak tahsisi<br>
+Tarih: 24.12.2026 &nbsp;·&nbsp; Hazırlayan: </div>
+
+<div class="ozet"><ul>
+<li><b>Ne yaptık:</b> Mevcut bulanık + pekiştirmeli öğrenme (Fuzzy-MAPPO) yönlendirmemize bir <b>kayıp paket kurtarma</b> katmanı ekledik. Şimdi modeli bu katman açıkken yeniden eğitiyoruz.</li>
+<li><b>Bulgu:</b> Saldırı altında teslim oranı belirgin arttı. Örneğin eski yapay zekâ yöntemimiz 4 geliştirme ağında %74,5'ten %89,7'ye çıktı. Bulanık + RL yöntemi kurtarmayla %96,5'e ulaştı.</li>
+<li><b>Durum:</b> Sonuçlar geliştirme ağlarından. Hiç kullanılmamış test ağlarında (30 yerleşim) henüz denemedik. Kesin sonuç 27 Aralık raporunda.</li>
+</ul></div>
+
+<h2>1. Problem</h2>
+<p>Hareketli ve sabit kablosuz ağlarda (MANET) bazı düğümler saldırgandır ve kendilerine gelen paketleri atar.
+<b>Kara delik</b> saldırgan paketlerin hepsini, <b>gri delik</b> saldırgan bir kısmını atar (burada %25).
+Her düğüm paketi hangi komşusuna vereceğine yalnız kendi gözlemiyle karar verir; merkezi bir yönetici yoktur.
+Başarı ölçüsü, saldırı sürerken hedefe ulaşan paketlerin oranıdır (<b>teslim oranı</b>).</p>
+
+<h2>2. Yöntem</h2>
+<ol>
+<li><b>Bulanık mantık katmanı:</b> Her komşu için güvenlik riski ve ağ uygunluğu (bağlantı kalitesi, kuyruk, hedefe ilerleme) bulanık kurallarla hesaplanır. 27 kurallı bir ANFIS yapısı bu girdileri birleştirerek komşuya bir puan verir.</li>
+<li><b>Pekiştirmeli öğrenme (MAPPO):</b> Bütün düğümler aynı karar modelini paylaşır. Kuralların sonuç katsayılarını eğitim öğrenir; eğitim sırasında genel durumu gören bir değerlendirici kullanılır. Ödül hedefe ulaşan paketlerden gelir. Kurtarmalı eğitimde fazladan her gönderim ödülden düşülür.</li>
+<li><b>Kayıp paket kurtarma:</b> Paketi veren düğüm bir kopyasını kısa süre tutar ve komşusunun paketi ilettiğini havadan dinler. İletimi duymazsa paketi sıradaki en iyi komşuya yeniden gönderir.
+Bekleme süresi ölçülen gecikmeye göre ayarlanır. Bir paket en fazla 4 kez kurtarılır, böylece ağ tıkanmaz.</li>
+</ol>
+<div class="kutu">Yeni olan, son ikisinin birlikte çalışmasıdır. Yedek komşu sırasını bulanık + RL modelinin kendi puanı belirler.
+Model kurtarma açıkken eğitildiği için kaybolan paketin başka yoldan gideceğini ve fazladan gönderimin bir bedeli olduğunu birlikte öğrenir.</div>
+
+<h2>3. Sonuçlar (geliştirme ağları)</h2>
+<p>ns-3 simülasyonu, 50 düğüm. Hareketli ağda düğümler 3 m/s hızla dolaşır. Bütün yöntemler aynı ağlarda aynı koşullarla koşturuldu.</p>
+
+<table><tr><th>Kurtarma katmanının etkisi (4 ağ, 3 saldırı durumu)</th><th class="r">Saldırı altında teslim</th></tr>
+<tr><td>Eski yapay zekâ yöntemi, kurtarmasız</td><td class="r">%74,5</td></tr>
+<tr><td>Aynı yöntem, kurtarmalı</td><td class="r iyi">%89,7</td></tr></table>
+<div class="cap">Saldırı durumları: sabit ağ + kara delik, sabit ağ + gri delik %25, hareketli ağ + kara delik.</div>
+
+<table><tr><th>Yöntem (hepsi kurtarmalı)</th><th class="r">Ortalama</th><th class="r">Hareketli + kara delik</th><th class="r">Gecikme (ms)</th><th class="r">Ek gönderim</th></tr>
+<tr><td><b>Bulanık + RL (Fuzzy-MAPPO)</b></td><td class="r iyi">%96,5</td><td class="r iyi">%92,0</td><td class="r">68</td><td class="r">1652</td></tr>
+<tr><td>Yalnız bulanık mantık</td><td class="r">%95,1</td><td class="r">%88,7</td><td class="r">59</td><td class="r">1499</td></tr>
+<tr><td>Eski yapay zekâ yöntemi</td><td class="r">%94,6</td><td class="r">%88,0</td><td class="r">52</td><td class="r">1110</td></tr>
+<tr><td>Denenen başka yaklaşım: düğümlerin yol değerini paylaşması</td><td class="r kotu">%90,6</td><td class="r kotu">%75,0</td><td class="r">57</td><td class="r">1138</td></tr></table>
+<div class="cap">4-5 geliştirme ağı, 4 saldırı durumu (sabit/hareketli × kara delik/gri delik %25). Ek gönderim: bir koşudaki yeniden gönderim sayısı. Bulanık + RL en yüksek teslimi alıyor; karşılığında biraz daha fazla gecikme ve ek gönderim var.</div>
+
+<table><tr><th>Kurtarmalı eğitim (sürüyor; 18 zor doğrulama ağı, 25 düğüm)</th><th class="r">Saldırı altında teslim</th></tr>
+<tr><td>Eğitimden önce (mevcut model, kurtarmalı)</td><td class="r">%90,9</td></tr>
+<tr><td>Kurtarmalı eğitim, 1. tohum, 20. tur</td><td class="r iyi">%91,7</td></tr>
+<tr><td>Kurtarmalı eğitim, 2. tohum, 20. tur</td><td class="r iyi">%93,1</td></tr>
+<tr><td>Karşılaştırma: aynı eğitim kurtarmasız, 10-30. tur</td><td class="r kotu">%58,8-63,1</td></tr></table>
+<div class="cap">Zor ağlar: çok saldırgan, hareket ve yüksek trafik. Eğitim 80 tur sürecek; rakamlar ara değerdir.</div>
+
+<h2>4. İşe yaramayan deneme</h2>
+<p>Düğümlerin "bu hedefe benden ne kadar iyi ulaşılır" değerini komşularına bildirdiği ayrı bir bulanık + RL yöntemi geliştirdik ve 8 sürümünü denedik.
+Hiçbiri, kurtarma eklenmiş mevcut yöntemi geçmedi; en çok hareketli ağda geride kaldı. Bu yaklaşımı bıraktık ve mevcut modeli geliştirmeye döndük.</p>
+
+<h2>5. Sınırlar</h2>
+<ul>
+<li>Rakamlar az sayıda geliştirme ağından; güven aralığı henüz hesaplanmadı. Kanıt olarak sunulmamalı.</li>
+<li>Kurtarma ağa fazladan gönderim yükü getiriyor; bunu raporda ayrıca ölçüyoruz.</li>
+<li>Hiç kullanılmamış 30 test ağı yöntem tamamlanana kadar kapalı tutuluyor, böylece sonuç ayarlamaya göre şişirilmiyor.</li>
+</ul>
+
+<h2>6. Plan</h2>
+<ol>
+<li>24.12: kurtarmalı eğitimin bitmesi ve 16 geliştirme ağında karşılaştırma.</li>
+<li>25-26.12: paketi yeniden gönderme ya da kopyalama kararının da bulanık kurallara verilmesi; 30 test ağında son test.</li>
+<li>27.12: sonuç raporu (önceden yazılmış başarı ölçütleriyle).</li>
+<li>13-14.01: algoritmanın ayrıntılı sunumu. İkinci dönem: bu algoritmayla ürün.</li>
+</ol>
+</body></html>

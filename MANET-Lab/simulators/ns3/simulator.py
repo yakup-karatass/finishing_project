@@ -321,7 +321,7 @@ class NS3Simulator(BaseSimulator):
                 )
 
         attack_type = scenario.attack.attack_type.value
-        if attack_type not in {"none", "blackhole", "grayhole"}:
+        if attack_type not in {"none", "blackhole", "grayhole", "sinkhole", "onoff", "tamper", "flood", "jam", "mixed"}:
             raise NotImplementedError(f"Unsupported ns-3 attack: {attack_type}")
         if attack_type != "none":
             if algorithm_id in self.NATIVE_ALGORITHMS:

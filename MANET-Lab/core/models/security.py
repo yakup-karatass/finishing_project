@@ -23,8 +23,8 @@ class NodeSecurityStatistics(SecurityCounters):
 
 class SecurityStatistics(SecurityCounters):
     model_config = ConfigDict(allow_inf_nan=False)
-    model: Literal["forwarding_only"] = "forwarding_only"
-    attack_type: Literal["none", "blackhole", "grayhole"]
+    model: Literal["forwarding_only", "extended"] = "forwarding_only"
+    attack_type: Literal["none", "blackhole", "grayhole", "sinkhole", "onoff", "tamper", "flood", "jam", "mixed"]
     active: bool
     start_time_s: float = Field(ge=0)
     end_time_s: float = Field(gt=0)

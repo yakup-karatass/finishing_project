@@ -61,3 +61,16 @@ Seçim kuralı ve adaylar AYNI. Aşağıdakiler ek deneydir; ana seçimi değiş
 - Destek: `ai@1 - fz`, `rl@3 - fz`. Kararı değiştirmez.
 - Tek sefer yapılır. Yerleşim sonradan eklenmez. 24 yerleşim tamamlanmazsa sonuç "eksik" diye yazılır ve karar değiştirmez.
 - Sıra (17 Aralık 00:10): `olcek`, `ainf` eğitiminden önce koşar; gece sınırı 10:00. İçerik değişmedi.
+
+## Değişiklik 5: 2024 makalesinin koşulları (17 Aralık 2026; bu koşullarda tek koşu yapılmadan yazıldı)
+Amaç: Yazdanypoor ve ark. 2024 (10.3390/app14177982) ile aynı yazılı koşullarda kendi teslim oranımızı ölçmek. Yöntem seçimini değiştirmez; modeller yeniden eğitilmez ve ayarlanmaz.
+- Makalede yazan: 50-100 düğüm, 1000x1000 m, rastgele yerleşim, random waypoint 1-20 m/s, rastgele çiftler, 512 bayt / 0,1 s, %5-10-20 saldırgan, kara delik her paketi düşürür, teslim = alınan / gönderilen.
+- Makalede yazmayan, bizim VARSAYIM: 250 m menzil, 5 akış, gri delik %50, saldırı trafik boyunca sürer, saldırgan uç düğüm olmaz. Uçlar süzülmez (kopuk veya dürüst yolsuz çift olabilir).
+- Radyo modelimiz 80 m için ayarlı. Uzunluk ve hızlar 80/250 ile çarpılır (320x320 m, 0,32-6,4 m/s); atlama sayısı ve bağ ömrü aynı kalır. Trafik 1000 s yerine 60 s.
+- Yerleşimler 501-512 (düğüm sayısı sırayla 50, 75, 100). Yöntemler: `fz`, `rl@1`, `ai@1` (doğrulama seçimi, `olcek` ile aynı), referans `aodv`.
+- Ana ölçü: saldırgan oranları üzerinden ortalama teslim; kara delik, gri delik, saldırısız ayrı. Yalnız bütün koşulları tamamlanan yerleşimler sayılır, %95 GA yerleşim kümeli.
+- Makalenin sayıları (hibrit 88 / 87 / 97, DSR 78 / 79 / 93) aynı tabloda verilir. Makale yöntemi bizim benzeticimizde koşmadığı için üstünlük iddiası yazılmaz. AODV'nin DSR sayılarına yakınlığı yalnız zorluk göstergesidir.
+- Süre ölçümü 29001+ deneme yerleşimlerinde yapılır; varsayımlar sonuç görülünce değiştirilmez.
+- Teknik düzeltme (17 Aralık 10:15; hiçbir teslim sonucuna bakılmadan): bellek dolduğu için 2 AODV koşusu zaman aşımına uğradı. Benzetici bekleme sınırı 30 s'den 600 s'ye çıktı, büyük ağlarda aynı anda daha az koşu çalışır. Benzetim içeriği aynı; düşen koşular yeniden çalışır.
+- Teknik düzeltme 2 (17 Aralık 11:55; teslim sonucuna bakılmadan): tek bir AODV koşusu 75 düğümde 2,1 GB bellek kullanıyor ve 11:34'te sistem belleği tükendi. Koşular artık sabit sayıda değil, beklenen bellek toplamı bütçeye sığdıkça başlar. Benzetim içeriği aynı.
+- Kapsam değişikliği (17 Aralık 12:05; teslim sonucuna bakılmadan): 100 düğümde tek bir AODV koşusu 5,5 GB'ı geçti ve 8 GB'lık ortama sığmıyor. AODV (yalnız referans) 50 ve 75 düğümlü yerleşimlerde koşar; farklar ortak yerleşimlerde hesaplanır. `fz`, `rl@1`, `ai@1` için plan aynı. Toplam 336 yerine 308 koşu.

@@ -11,6 +11,13 @@ class AttackType(str, Enum):
     FLOODING = "flooding"
     WORMHOLE = "wormhole"
     SYBIL = "sybil"
+    # Extended ns-3 attack model (experiments/yayin/manet-security.h, KURT_SALDIRI=1 build)
+    SINKHOLE = "sinkhole"
+    ONOFF = "onoff"
+    TAMPER = "tamper"
+    FLOOD = "flood"
+    JAM = "jam"
+    MIXED = "mixed"
 
 
 class AttackConfig(BaseModel):
