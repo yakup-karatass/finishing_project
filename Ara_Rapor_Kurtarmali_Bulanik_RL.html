@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ara rapor: kayıp paketi kurtaran bulanık mantık + pekiştirmeli öğrenme yönlendirme</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #222; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: #666; font-size: 9pt; margin: 0 0 14px; }
+  .box { background: #f0f0ec; padding: 10px 18px 10px 34px; margin: 0 0 14px; }
+  .box ul { margin: 0; padding: 0; }
+  .box li { margin: 4px 0; }
+  h2 { font-size: 12.5pt; font-weight: 600; border-top: 2px solid #222; padding-top: 8px; margin: 18px 0 6px; break-after: avoid; }
+  h3 { font-size: 10.5pt; font-weight: 600; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 5px 0; }
+  ol, ul { margin: 5px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .note { border-left: 4px solid #1f5fa8; padding: 2px 0 2px 12px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 9.5pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 600; border-bottom: 2px solid #222; padding: 4px 6px; }
+  td { border-bottom: 1px solid #ddd; padding: 4px 6px; }
+  th.n, td.n { text-align: right; white-space: nowrap; }
+  .g { color: #1e7a34; font-weight: 600; }
+  .r { color: #b42318; font-weight: 600; }
+  .cap { color: #666; font-size: 8.5pt; margin: 2px 0 10px; }
+  .new { border: 1.5px solid #1f5fa8; padding: 4px 14px 8px; margin: 0; break-before: page; }
+  .new h2 { border-top: none; padding-top: 4px; margin-top: 4px; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Ara rapor: kayıp paketi kurtaran bulanık mantık + pekiştirmeli öğrenme yönlendirme</h1>
+<div class="sub">Kablosuz ağlarda güvenlik ve dinamik trafik farkındalıklı bulanık mantık ve pekiştirmeli öğrenme tabanlı dağıtık yönlendirme ve kaynak tahsisi<br>Tarih: 24.12.2026 · Hazırlayan:</div>
+
+<div class="box"><ul>
+  <li><b>Ne yaptık:</b> Mevcut bulanık + pekiştirmeli öğrenme (Fuzzy-MAPPO) yönlendirmemize bir <b>kayıp paket kurtarma</b> katmanı ekledik. Şimdi modeli bu katman açıkken yeniden eğitiyoruz.</li>
+  <li><b>Bulgu:</b> Saldırı altında teslim oranı belirgin arttı. Örneğin eski yapay zekâ yöntemimiz 4 geliştirme ağında %74,5'ten %89,7'ye çıktı. Bulanık + RL yöntemi kurtarmayla %96,5'e ulaştı.</li>
+  <li><b>Ön kayıtlı test (23 Aralık, kurtarmasız):</b> Fuzzy-MAPPO v3, hiç kullanılmamış 24 ağda saldırı altında yalnız bulanık mantıktan <b>+5,5 puan</b>, mevcut Fuzzy-MAPPO'dan (27 kural) <b>+5,0 puan</b> önde çıktı. Ancak saldırısız hareketli ağda 1,1 puan kayıp verdiği için önceden yazılan ön koşulu geçemedi. Kurala göre <b>mevcut Fuzzy-MAPPO ana yöntem olarak kalır</b> (bkz. bölüm 4).</li>
+  <li><b>Durum:</b> Kurtarma sonuçları geliştirme ağlarından. Hiç kullanılmamış test ağlarında (30 yerleşim) henüz denemedik. Kesin sonuç 27 Aralık raporunda.</li>
+</ul></div>
+
+<h2>1. Problem</h2>
+<p>Hareketli ve sabit kablosuz ağlarda (MANET) bazı düğümler saldırgandır ve kendilerine gelen paketleri atar. <b>Kara delik</b> saldırgan paketlerin hepsini, <b>gri delik</b> saldırgan bir kısmını atar (burada %25). Her düğüm paketi hangi komşusuna vereceğine yalnız kendi gözlemiyle karar verir; merkezi bir yönetici yoktur. Başarı ölçüsü, saldırı sürerken hedefe ulaşan paketlerin oranıdır (<b>teslim oranı</b>).</p>
+
+<h2>2. Yöntem</h2>
+<ol>
+  <li><b>Bulanık mantık katmanı:</b> Her komşu için güvenlik riski ve ağ uygunluğu (bağlantı kalitesi, kuyruk, hedefe ilerleme) bulanık kurallarla hesaplanır. 27 kurallı bir ANFIS yapısı bu girdileri birleştirerek komşuya bir puan verir.</li>
+  <li><b>Pekiştirmeli öğrenme (MAPPO):</b> Bütün düğümler aynı karar modelini paylaşır. Kuralların sonuç katsayılarını eğitim öğrenir; eğitim sırasında genel durumu gören bir değerlendirici kullanılır. Ödül hedefe ulaşan paketlerden gelir. Kurtarmalı eğitimde fazladan her gönderim ödülden düşülür.</li>
+  <li><b>Kayıp paket kurtarma:</b> Paketi veren düğüm bir kopyasını kısa süre tutar ve komşusunun paketi ilettiğini havadan dinler. İletimi duymazsa paketi sıradaki en iyi komşuya yeniden gönderir. Bekleme süresi ölçülen gecikmeye göre ayarlanır. Bir paket en fazla 4 kez kurtarılır, böylece ağ tıkanmaz.</li>
+</ol>
+<div class="note">Yeni olan, son ikisinin birlikte çalışmasıdır. Yedek komşu sırasını bulanık + RL modelinin kendi puanı belirler. Model kurtarma açıkken eğitildiği için kaybolan paketin başka yoldan gideceğini ve fazladan gönderimin bir bedeli olduğunu birlikte öğrenir.</div>
+
+<h2>3. Sonuçlar (geliştirme ağları)</h2>
+<p>ns-3 simülasyonu, 50 düğüm. Hareketli ağda düğümler 3 m/s hızla dolaşır. Bütün yöntemler aynı ağlarda aynı koşullarla koşturuldu.</p>
+<table>
+  <tr><th>Kurtarma katmanının etkisi (4 ağ, 3 saldırı durumu)</th><th class="n">Saldırı altında teslim</th></tr>
+  <tr><td>Eski yapay zekâ yöntemi, kurtarmasız</td><td class="n">%74,5</td></tr>
+  <tr><td>Aynı yöntem, kurtarmalı</td><td class="n g">%89,7</td></tr>
+</table>
+<div class="cap">Saldırı durumları: sabit ağ + kara delik, sabit ağ + gri delik %25, hareketli ağ + kara delik.</div>
+
+<table>
+  <tr><th>Yöntem (hepsi kurtarmalı)</th><th class="n">Ortalama</th><th class="n">Hareketli + kara delik</th><th class="n">Gecikme (ms)</th><th class="n">Ek gönderim</th></tr>
+  <tr><td><b>Bulanık + RL (Fuzzy-MAPPO)</b></td><td class="n g">%96,5</td><td class="n g">%92,0</td><td class="n">68</td><td class="n">1652</td></tr>
+  <tr><td>Yalnız bulanık mantık</td><td class="n">%95,1</td><td class="n">%88,7</td><td class="n">59</td><td class="n">1499</td></tr>
+  <tr><td>Eski yapay zekâ yöntemi</td><td class="n">%94,6</td><td class="n">%88,0</td><td class="n">52</td><td class="n">1110</td></tr>
+  <tr><td>Denenen başka yaklaşım: düğümlerin yol değerini paylaşması</td><td class="n r">%90,6</td><td class="n r">%75,0</td><td class="n">57</td><td class="n">1138</td></tr>
+</table>
+<div class="cap">4-5 geliştirme ağı, 4 saldırı durumu (sabit/hareketli × kara delik/gri delik %25). Ek gönderim: bir koşudaki yeniden gönderim sayısı. Bulanık + RL en yüksek teslimi alıyor; karşılığında biraz daha fazla gecikme ve ek gönderim var.</div>
+
+<table>
+  <tr><th>Kurtarmalı eğitim (sürüyor; 18 zor doğrulama ağı, 25 düğüm)</th><th class="n">Saldırı altında teslim</th></tr>
+  <tr><td>Eğitimden önce (mevcut model, kurtarmalı)</td><td class="n">%90,9</td></tr>
+  <tr><td>Kurtarmalı eğitim, 1. tohum, 20. tur</td><td class="n g">%91,7</td></tr>
+  <tr><td>Kurtarmalı eğitim, 2. tohum, 20. tur</td><td class="n g">%93,1</td></tr>
+  <tr><td>Karşılaştırma: aynı eğitim kurtarmasız, 10-30. tur</td><td class="n r">%58,8-63,1</td></tr>
+</table>
+<div class="cap">Zor ağlar: çok saldırgan, hareket ve yüksek trafik. Eğitim 80 tur sürecek; rakamlar ara değerdir.</div>
+
+<div class="new">
+<h2>4. Ön kayıtlı test: Fuzzy-MAPPO v3 (kurtarmasız, 24 yeni ağ)</h2>
+<p>Bu bölüm kurtarma katmanından <b>bağımsız</b> bir testtir; kurtarma kapalıdır. Bu yüzden rakamlar bölüm 3 ile doğrudan karşılaştırılmamalıdır. Test edilen model <b>Fuzzy-MAPPO v3</b>'tür (fx). Yapısı şöyledir:</p>
+<ul>
+  <li>Hafızası yoktur ve iki aşamalı, eğitilebilir bir bulanık aktördür.</li>
+  <li>1. aşama (16 kural): güven, kesinlik, uzun dönem kötü kanıt payı ve sönümlenen en yüksek güvensizlikten bir risk değeri üretir. Uzun dönem kanıt, 20 s yarı ömürlü klasik bir sayaçtır.</li>
+  <li>2. aşama (27 kural): risk × uygunluk × ilerleme ile komşuyu puanlar.</li>
+  <li>Öğrenilen bir histerezis terimi, iyi olan mevcut komşuyu korur.</li>
+</ul>
+<p>Eğitim, bölüm 2'deki mevcut Fuzzy-MAPPO (rl) ile aynıdır: MAPPO, 80 tur, 3 eğitim tohumu. Karar kuralı, hiçbir test sonucu görülmeden 17 Aralık'ta yazıldı.</p>
+
+<h3>Senaryo</h3>
+<table class="keep">
+  <tr><td style="width:28%">Benzetici, ağ</td><td>ns-3.47; 50 düğüm, titreşimli (hafif kaydırılmış) ızgara, menzil 80 m; sabit ya da random waypoint ile 1, 3, 5 m/s</td></tr>
+  <tr><td>Trafik, süre</td><td>3 akış × 100 kbps, uçlar arası 4-8 atlama; 40 s, saldırı 18-34 s arası (16 s)</td></tr>
+  <tr><td>Saldırı</td><td>Düğümlerin %20'si saldırgan; kara delik (%100 düşürme), gri delik (%50 ve %25 düşürme); her akışa en az bir dürüst yol bırakılır</td></tr>
+  <tr><td>Koşullar</td><td>7 saldırılı (sabit: kara delik, gri delik %50, gri delik %25; hareketli: 1/3/5 m/s kara delik, 3 m/s gri delik %25) + 2 saldırısız (sabit, 3 m/s)</td></tr>
+  <tr><td>Test ağları</td><td>24 yeni yerleşim (501-524), eğitim ve ayarda hiç kullanılmadı; 1728 simülasyon, 0 hata</td></tr>
+  <tr><td>Yöntemler</td><td>fz: yalnız bulanık mantık · rl: mevcut Fuzzy-MAPPO, bölüm 2'deki 27 kurallı ANFIS aktör (3 tohum) · fx: Fuzzy-MAPPO v3 (3 tohum) · fx0: eğitimsiz fx</td></tr>
+</table>
+<div class="cap">Aynı ağ ve koşulda bütün yöntemler aynı saldırganları, akışları ve simülasyon tohumunu paylaşır (eşleşmiş karşılaştırma). Ölçüt: saldırılı koşullarda saldırı süresince teslim (APDR), saldırısız koşullarda teslim (PDR).</div>
+
+<h3>Karar kuralı ve sonuç</h3>
+<table class="keep">
+  <tr><th>Adım (önceden yazılmış)</th><th class="n">Değer [%95 aralık]</th><th class="n">Sonuç</th></tr>
+  <tr><td>1. Ön koşul: saldırısız iki koşulda fx'in PDR kaybı fz'ye göre ≤ 1 puan</td><td class="n">1,12 [0,07; 2,21]</td><td class="n r">geçmedi</td></tr>
+  <tr><td>2. Her öğrenen yöntem en kötü eğitim tohumuyla temsil edilir</td><td class="n">fx@2, rl@3</td><td class="n">–</td></tr>
+  <tr><td>3. fx − fz, saldırı altında teslim farkı</td><td class="n">+5,47 [2,93; 7,99]</td><td class="n g">geçti</td></tr>
+  <tr><td>4. fx − rl alt sınırı &gt; −1</td><td class="n">+5,03 [2,26; 7,93]</td><td class="n g">geçti</td></tr>
+  <tr><td><b>Karar</b></td><td class="n"></td><td class="n"><b>rl (mevcut Fuzzy-MAPPO) kalır</b></td></tr>
+</table>
+<div class="cap">Aralıklar yerleşim kümeli bootstrap ile hesaplandı (10000 örnek). Kuralda "sonuç beklenenin tersi çıksa da kural değişmez" yazılıdır; bu yüzden ön koşul kaçırılınca 3. ve 4. adımlar kararı değiştirmez.</div>
+
+<h3>Koşul bazında teslim (en kötü tohum temsilci)</h3>
+<table class="keep">
+  <tr><th>Koşul</th><th class="n">Yalnız bulanık (fz)</th><th class="n">Mevcut Fuzzy-MAPPO (rl)</th><th class="n">Fuzzy-MAPPO v3 (fx)</th><th class="n">fx − fz</th></tr>
+  <tr><td><b>Saldırı altında ortalama</b></td><td class="n">%66,8</td><td class="n">%67,3</td><td class="n g">%72,3</td><td class="n g">+5,5</td></tr>
+  <tr><td>Sabit, kara delik</td><td class="n">%55,1</td><td class="n">%58,0</td><td class="n g">%69,7</td><td class="n g">+14,6</td></tr>
+  <tr><td>Sabit, gri delik %50</td><td class="n">%71,9</td><td class="n">%72,3</td><td class="n g">%83,7</td><td class="n g">+11,8</td></tr>
+  <tr><td>Sabit, gri delik %25</td><td class="n">%84,8</td><td class="n">%84,1</td><td class="n">%86,8</td><td class="n">+2,0</td></tr>
+  <tr><td>1 m/s, kara delik</td><td class="n">%60,1</td><td class="n">%62,5</td><td class="n g">%70,3</td><td class="n g">+10,2</td></tr>
+  <tr><td>3 m/s, kara delik</td><td class="n">%62,6</td><td class="n">%61,6</td><td class="n">%62,4</td><td class="n">−0,2</td></tr>
+  <tr><td>5 m/s, kara delik</td><td class="n">%59,2</td><td class="n">%56,9</td><td class="n">%58,7</td><td class="n">−0,5</td></tr>
+  <tr><td>3 m/s, gri delik %25</td><td class="n">%74,0</td><td class="n">%75,5</td><td class="n">%74,4</td><td class="n">+0,4</td></tr>
+  <tr><td>Saldırısız, sabit</td><td class="n">%99,7</td><td class="n">%99,2</td><td class="n">%99,8</td><td class="n">+0,1</td></tr>
+  <tr><td>Saldırısız, 3 m/s</td><td class="n">%82,2</td><td class="n">%82,3</td><td class="n r">%79,9</td><td class="n r">−2,3</td></tr>
+</table>
+<div class="cap">Yeşil: %95 aralığı sıfırın üstünde. Koşul bazında sabit gri delik %25'te fark anlamlı değildir [−0,6; 4,6]; 3-5 m/s koşullarında fx ile fz ayırt edilemez.</div>
+
+<h3>Destek bulguları</h3>
+<ul>
+  <li><b>Öğrenmenin etkisi büyük:</b> eğitilmiş fx, eğitimsiz başlangıcından (fx0) saldırı altında +13,5 puan önde [9,9; 17,3].</li>
+  <li><b>Tohumlar arası tutarlılık:</b> fx'in 3 tohumunun saldırı ortalaması %72,3-73,3, rl'ninki %67,3-72,4 aralığındadır.</li>
+  <li><b>Kararlı rota:</b> fx, saniyede akış başına 0,32 komşu değiştirir; fz 0,76, rl 1,3-3,0. Gecikme fz'ye yakındır (12,2 ms; fz 11,2, rl 14,0-14,4).</li>
+  <li><b>Mevcut Fuzzy-MAPPO (rl), bu testte yalnız bulanıktan ayırt edilemedi:</b> rl − fz farkı +0,4 [−1,5; 2,4].</li>
+</ul>
+
+<h3>Yorum</h3>
+<p>fx'in kazancı sabit ağda ve yavaş harekette çok büyüktür; 3-5 m/s'de fark kaybolur. fx'i eleyen etken saldırı altındaki başarı değil, saldırısız hareketli ağdaki 2,3 puanlık kayıptır. Muhtemel neden, kötü kanıtı uzun tutması ve komşu değiştirmeye isteksiz olmasıdır. Bu ihtiyatlılık, bağlantılar sık koptuğunda teslim kaybettirir. Sonraki aday (fx2) için iki geliştirme hedefleniyor:</p>
+<ul>
+  <li>Bağlantının ne zaman kopacağını gösteren bir özellik eklemek (mesafe ve sinyal eğimi).</li>
+  <li>Saldırısız teslim sınırını eğitime kısıt olarak koymak.</li>
+</ul>
+<p>fx2 de önceden yazılacak yeni bir kuralla, hiç kullanılmamış ağlarda test edilecek.</p>
+</div>
+
+<h2>5. İşe yaramayan deneme</h2>
+<p>Düğümlerin "bu hedefe benden ne kadar iyi ulaşılır" değerini komşularına bildirdiği ayrı bir bulanık + RL yöntemi geliştirdik ve 8 sürümünü denedik. Hiçbiri, kurtarma eklenmiş mevcut yöntemi geçmedi; en çok hareketli ağda geride kaldı. Bu yaklaşımı bıraktık ve mevcut modeli geliştirmeye döndük.</p>
+
+<h2>6. Sınırlar</h2>
+<ul>
+  <li>Kurtarma rakamları az sayıda geliştirme ağından; güven aralığı henüz hesaplanmadı. Kanıt olarak sunulmamalı.</li>
+  <li>Kurtarma ağa fazladan gönderim yükü getiriyor; bunu raporda ayrıca ölçüyoruz.</li>
+  <li>Bölüm 4'teki test kurtarmasızdır ve macOS'ta derlenen ns-3 ile koşmuştur. Ubuntu ikilisiyle bire bir aynı sayıları vermeyebilir; bu yüzden bütün yöntemler aynı makinede yeniden koşuldu.</li>
+  <li>Hiç kullanılmamış 30 test ağı yöntem tamamlanana kadar kapalı tutuluyor, böylece sonuç ayarlamaya göre şişirilmiyor.</li>
+</ul>
+
+<h2>7. Plan</h2>
+<ol>
+  <li>24.12: kurtarmalı eğitimin bitmesi ve 16 geliştirme ağında karşılaştırma.</li>
+  <li>25-26.12: paketi yeniden gönderme ya da kopyalama kararının da bulanık kurallara verilmesi; 30 test ağında son test.</li>
+  <li>27.12: sonuç raporu (önceden yazılmış başarı ölçütleriyle).</li>
+  <li>13-14.01: algoritmanın ayrıntılı sunumu. İkinci dönem: bu algoritmayla ürün.</li>
+</ol>
+
+</body>
+</html>
