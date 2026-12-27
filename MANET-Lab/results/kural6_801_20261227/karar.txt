@@ -1,0 +1,10 @@
+aday kurt:fx@1+s3+l20+d1000+u1+y4  referans kurt:rl@3+s3+l20+d1000+u1+y4  vaka 16 (saldırılı 14)  ağ 18
+K1 teslim farkı +1.28 [+0.07; +2.54] (ağ 18)
+K2 saldırısız p95 hareketli3_yok 56.9 ms, sabit_yok 23.1 ms; saldırılı p95 farkı -8.9 [-20.4; +3.1]
+K3 oranlar chan_mean 0.983, tx_kbps 0.964, extra 0.914
+K4 yanlış alarm +0.12 puan, en kötü akış +1.32 puan, kesinti -0.02 s
+K5 saldırısız teslim farkı +0.10 [-0.62; +0.84]
+K6 aday - kurt:fz+s3+l20+d1000+u1+y4: -0.56 [-1.59; +0.37]
+K6 aday - kurt:ai@1+s3+l20+d1000+u1+y4: +1.68 [+0.44; +2.96]
+SONUÇ K1:geçti  K2:kaldı  K3:geçti  K4:geçti  K5:geçti  K6:kaldı
+KARAR: kurt:rl@3+T ana aday olarak kalır

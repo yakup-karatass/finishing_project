@@ -1,0 +1,201 @@
+
+=== saldirili_sabit (7 vaka) ===
+ölçüt                       kurt:rl@3+s3+l20+d1000+u  kurt:ai@1+s3+l20+d1000+u  kurt:fx@1+s3+l20+d1000+u  kurt:fz+s3+l20+d1000+u1+
+Teslim %                               87.54 (n=126)             86.46 (n=126)             89.57 (n=126)             89.84 (n=126)
+Ort. gecikme ms                        27.40 (n=126)             25.35 (n=126)             25.65 (n=126)             26.60 (n=126)
+p95 ms                                161.98 (n=126)            143.25 (n=126)            143.13 (n=126)            152.70 (n=126)
+p99 ms                                248.89 (n=126)            222.58 (n=126)            221.63 (n=126)            235.00 (n=126)
+Jitter ms                              16.45 (n=126)             15.14 (n=126)             14.43 (n=126)             15.36 (n=126)
+100 ms içinde %                        81.51 (n=126)             81.00 (n=126)             83.82 (n=126)             84.10 (n=126)
+Goodput kbit/s                        179.38 (n=126)            177.64 (n=126)            182.04 (n=126)            182.51 (n=126)
+Kanal ort. %                           14.21 (n=126)             14.21 (n=126)             13.88 (n=126)             13.93 (n=126)
+Kanal en meşgul %                      27.70 (n=126)             27.99 (n=126)             26.96 (n=126)             27.00 (n=126)
+Havadaki trafik kbit/s               2530.36 (n=126)           2526.31 (n=126)           2429.87 (n=126)           2438.60 (n=126)
+Kontrol yükü kbit/s                   481.30 (n=126)            481.54 (n=126)            481.61 (n=126)            481.60 (n=126)
+Kontrol çerçevesi/teslim                2.11 (n=126)              2.14 (n=126)              2.06 (n=126)              2.05 (n=126)
+İletim/teslim                          10.22 (n=126)             10.39 (n=126)              9.56 (n=126)              9.58 (n=126)
+Kurtarma ek gönderim                 2070.79 (n=126)           1932.28 (n=126)           1846.12 (n=126)           1992.71 (n=126)
+MAC tekrar                           5452.08 (n=126)           5169.86 (n=126)           5454.02 (n=126)           5747.37 (n=126)
+MAC düşürme                          1076.21 (n=126)            993.03 (n=126)           1085.00 (n=126)           1150.02 (n=126)
+Jain adalet                             0.99 (n=126)              0.99 (n=126)              0.99 (n=126)              0.99 (n=126)
+En kötü akış %                         86.41 (n=126)             84.81 (n=126)             88.24 (n=126)             88.63 (n=126)
+Kesinti s                               1.02 (n=126)              1.11 (n=126)              1.01 (n=126)              0.72 (n=126)
+Enerji J                             1699.01 (n=126)           1699.00 (n=126)           1697.64 (n=126)           1697.81 (n=126)
+Rota değişimi/s                         2.46 (n=126)              0.76 (n=126)              0.42 (n=126)              0.86 (n=126)
+Saldırgana karar payı                   9.36 (n=126)              7.15 (n=126)              8.15 (n=126)             11.69 (n=126)
+Saldırgan işaretlenen %                 4.79 (n=126)              2.79 (n=126)             13.06 (n=126)              5.37 (n=126)
+Tespit süresi s                         5.55 (n= 42)              6.85 (n= 23)              4.88 (n= 74)              4.69 (n= 42)
+Yanlış alarm %                          0.18 (n=126)              0.01 (n=126)              0.40 (n=126)              0.09 (n=126)
+-- fark (yöntem - kurt:rl@3+s3+l20+d1000+u1+y4), yerleşim kümeli %95 GA --
+  Teslim %                 kurt:ai@1+s3+l20+d1000+u1+y4                -1.08 [   -2.47,    +0.40]
+  Teslim %                 kurt:fx@1+s3+l20+d1000+u1+y4                +2.03 [   +0.22,    +3.87] *
+  Teslim %                 kurt:fz+s3+l20+d1000+u1+y4                  +2.30 [   +0.70,    +4.01] *
+  Ort. gecikme ms          kurt:ai@1+s3+l20+d1000+u1+y4                -2.05 [   -4.17,    +0.14]
+  Ort. gecikme ms          kurt:fx@1+s3+l20+d1000+u1+y4                -1.74 [   -4.22,    +1.01]
+  Ort. gecikme ms          kurt:fz+s3+l20+d1000+u1+y4                  -0.80 [   -3.11,    +1.65]
+  p95 ms                   kurt:ai@1+s3+l20+d1000+u1+y4               -18.73 [  -37.06,    -0.16] *
+  p95 ms                   kurt:fx@1+s3+l20+d1000+u1+y4               -18.85 [  -37.02,    +1.27]
+  p95 ms                   kurt:fz+s3+l20+d1000+u1+y4                  -9.29 [  -29.25,   +13.34]
+  p99 ms                   kurt:ai@1+s3+l20+d1000+u1+y4               -26.31 [  -55.91,    +4.96]
+  p99 ms                   kurt:fx@1+s3+l20+d1000+u1+y4               -27.26 [  -50.04,    -3.33] *
+  p99 ms                   kurt:fz+s3+l20+d1000+u1+y4                 -13.89 [  -37.42,   +13.69]
+  Jitter ms                kurt:ai@1+s3+l20+d1000+u1+y4                -1.32 [   -2.93,    +0.51]
+  Jitter ms                kurt:fx@1+s3+l20+d1000+u1+y4                -2.02 [   -3.59,    -0.45] *
+  Jitter ms                kurt:fz+s3+l20+d1000+u1+y4                  -1.09 [   -3.15,    +1.09]
+  100 ms içinde %          kurt:ai@1+s3+l20+d1000+u1+y4                -0.50 [   -1.87,    +0.91]
+  100 ms içinde %          kurt:fx@1+s3+l20+d1000+u1+y4                +2.31 [   +0.30,    +4.34] *
+  100 ms içinde %          kurt:fz+s3+l20+d1000+u1+y4                  +2.60 [   +0.57,    +4.70] *
+  Goodput kbit/s           kurt:ai@1+s3+l20+d1000+u1+y4                -1.73 [   -3.55,    +0.19]
+  Goodput kbit/s           kurt:fx@1+s3+l20+d1000+u1+y4                +2.66 [   +0.38,    +4.93] *
+  Goodput kbit/s           kurt:fz+s3+l20+d1000+u1+y4                  +3.14 [   +1.10,    +5.28] *
+  Kanal ort. %             kurt:ai@1+s3+l20+d1000+u1+y4                -0.00 [   -0.21,    +0.21]
+  Kanal ort. %             kurt:fx@1+s3+l20+d1000+u1+y4                -0.33 [   -0.52,    -0.14] *
+  Kanal ort. %             kurt:fz+s3+l20+d1000+u1+y4                  -0.28 [   -0.46,    -0.10] *
+  Kontrol yükü kbit/s      kurt:ai@1+s3+l20+d1000+u1+y4                +0.24 [   -1.40,    +2.12]
+  Kontrol yükü kbit/s      kurt:fx@1+s3+l20+d1000+u1+y4                +0.32 [   -1.20,    +1.83]
+  Kontrol yükü kbit/s      kurt:fz+s3+l20+d1000+u1+y4                  +0.30 [   -1.19,    +1.82]
+  Kurtarma ek gönderim     kurt:ai@1+s3+l20+d1000+u1+y4              -138.52 [ -295.60,    +5.37]
+  Kurtarma ek gönderim     kurt:fx@1+s3+l20+d1000+u1+y4              -224.67 [ -374.64,   -56.76] *
+  Kurtarma ek gönderim     kurt:fz+s3+l20+d1000+u1+y4                 -78.09 [ -235.74,   +80.93]
+  Jain adalet              kurt:ai@1+s3+l20+d1000+u1+y4                -0.00 [   -0.01,    -0.00] *
+  Jain adalet              kurt:fx@1+s3+l20+d1000+u1+y4                -0.00 [   -0.01,    +0.00]
+  Jain adalet              kurt:fz+s3+l20+d1000+u1+y4                  +0.00 [   -0.00,    +0.00]
+  Saldırgan işaretlenen %  kurt:ai@1+s3+l20+d1000+u1+y4                -2.00 [   -3.56,    -0.54] *
+  Saldırgan işaretlenen %  kurt:fx@1+s3+l20+d1000+u1+y4                +8.27 [   +5.59,   +11.08] *
+  Saldırgan işaretlenen %  kurt:fz+s3+l20+d1000+u1+y4                  +0.58 [   -1.15,    +2.47]
+  Yanlış alarm %           kurt:ai@1+s3+l20+d1000+u1+y4                -0.17 [   -0.22,    -0.13] *
+  Yanlış alarm %           kurt:fx@1+s3+l20+d1000+u1+y4                +0.21 [   +0.10,    +0.36] *
+  Yanlış alarm %           kurt:fz+s3+l20+d1000+u1+y4                  -0.09 [   -0.13,    -0.05] *
+
+=== saldirili_hareketli (7 vaka) ===
+ölçüt                       kurt:rl@3+s3+l20+d1000+u  kurt:ai@1+s3+l20+d1000+u  kurt:fx@1+s3+l20+d1000+u  kurt:fz+s3+l20+d1000+u1+
+Teslim %                               77.28 (n=126)             77.58 (n=126)             77.82 (n=126)             78.68 (n=126)
+Ort. gecikme ms                        54.59 (n=126)             56.96 (n=126)             54.98 (n=126)             56.05 (n=126)
+p95 ms                                325.99 (n=126)            338.97 (n=126)            326.98 (n=126)            333.93 (n=126)
+p99 ms                                422.70 (n=126)            444.84 (n=126)            435.99 (n=126)            435.67 (n=126)
+Jitter ms                              30.90 (n=126)             30.79 (n=126)             29.63 (n=126)             30.49 (n=126)
+100 ms içinde %                        67.28 (n=126)             67.58 (n=126)             68.18 (n=126)             68.64 (n=126)
+Goodput kbit/s                        163.84 (n=126)            164.70 (n=126)            164.77 (n=126)            166.26 (n=126)
+Kanal ort. %                           20.79 (n=126)             20.95 (n=126)             20.56 (n=126)             20.65 (n=126)
+Kanal en meşgul %                      33.10 (n=126)             33.38 (n=126)             32.82 (n=126)             32.72 (n=126)
+Havadaki trafik kbit/s               2458.48 (n=126)           2465.53 (n=126)           2384.69 (n=126)           2438.00 (n=126)
+Kontrol yükü kbit/s                   507.17 (n=126)            506.82 (n=126)            508.17 (n=126)            507.97 (n=126)
+Kontrol çerçevesi/teslim                2.46 (n=126)              2.44 (n=126)              2.45 (n=126)              2.44 (n=126)
+İletim/teslim                          11.17 (n=126)             11.13 (n=126)             10.73 (n=126)             11.21 (n=126)
+Kurtarma ek gönderim                 2429.40 (n=126)           2369.03 (n=126)           2270.65 (n=126)           2381.21 (n=126)
+MAC tekrar                           7514.30 (n=126)           6467.13 (n=126)           7468.44 (n=126)           7581.34 (n=126)
+MAC düşürme                          1845.73 (n=126)           1554.78 (n=126)           1855.17 (n=126)           1888.02 (n=126)
+Jain adalet                             0.98 (n=126)              0.98 (n=126)              0.98 (n=126)              0.98 (n=126)
+En kötü akış %                         74.78 (n=126)             74.58 (n=126)             75.99 (n=126)             76.05 (n=126)
+Kesinti s                               2.80 (n=126)              2.75 (n=126)              2.77 (n=126)              2.71 (n=126)
+Enerji J                             1711.86 (n=126)           1712.19 (n=126)           1710.96 (n=126)           1711.40 (n=126)
+Rota değişimi/s                         4.19 (n=126)              1.36 (n=126)              1.09 (n=126)              1.86 (n=126)
+Saldırgana karar payı                  11.93 (n=126)              8.06 (n=126)              9.68 (n=126)             12.69 (n=126)
+Saldırgan işaretlenen %                 3.61 (n=126)              1.24 (n=126)              8.42 (n=126)              4.97 (n=126)
+Tespit süresi s                         4.90 (n= 34)              6.05 (n= 11)              5.93 (n= 64)              2.97 (n= 47)
+Yanlış alarm %                          0.19 (n=126)              0.00 (n=126)              0.28 (n=126)              0.15 (n=126)
+-- fark (yöntem - kurt:rl@3+s3+l20+d1000+u1+y4), yerleşim kümeli %95 GA --
+  Teslim %                 kurt:ai@1+s3+l20+d1000+u1+y4                +0.30 [   -1.59,    +2.12]
+  Teslim %                 kurt:fx@1+s3+l20+d1000+u1+y4                +0.54 [   -1.33,    +2.40]
+  Teslim %                 kurt:fz+s3+l20+d1000+u1+y4                  +1.40 [   -0.57,    +3.58]
+  Ort. gecikme ms          kurt:ai@1+s3+l20+d1000+u1+y4                +2.36 [   -2.69,    +8.37]
+  Ort. gecikme ms          kurt:fx@1+s3+l20+d1000+u1+y4                +0.39 [   -3.63,    +4.38]
+  Ort. gecikme ms          kurt:fz+s3+l20+d1000+u1+y4                  +1.46 [   -2.61,    +6.01]
+  p95 ms                   kurt:ai@1+s3+l20+d1000+u1+y4               +12.98 [   -8.33,   +36.90]
+  p95 ms                   kurt:fx@1+s3+l20+d1000+u1+y4                +0.99 [  -18.29,   +21.07]
+  p95 ms                   kurt:fz+s3+l20+d1000+u1+y4                  +7.94 [  -14.48,   +36.67]
+  p99 ms                   kurt:ai@1+s3+l20+d1000+u1+y4               +22.14 [   -0.36,   +48.69]
+  p99 ms                   kurt:fx@1+s3+l20+d1000+u1+y4               +13.29 [   -4.33,   +32.70]
+  p99 ms                   kurt:fz+s3+l20+d1000+u1+y4                 +12.98 [  -10.12,   +40.16]
+  Jitter ms                kurt:ai@1+s3+l20+d1000+u1+y4                -0.11 [   -2.43,    +2.85]
+  Jitter ms                kurt:fx@1+s3+l20+d1000+u1+y4                -1.27 [   -3.06,    +0.63]
+  Jitter ms                kurt:fz+s3+l20+d1000+u1+y4                  -0.41 [   -2.38,    +1.66]
+  100 ms içinde %          kurt:ai@1+s3+l20+d1000+u1+y4                +0.30 [   -1.42,    +2.05]
+  100 ms içinde %          kurt:fx@1+s3+l20+d1000+u1+y4                +0.90 [   -1.16,    +2.95]
+  100 ms içinde %          kurt:fz+s3+l20+d1000+u1+y4                  +1.36 [   -0.90,    +3.89]
+  Goodput kbit/s           kurt:ai@1+s3+l20+d1000+u1+y4                +0.86 [   -2.05,    +3.86]
+  Goodput kbit/s           kurt:fx@1+s3+l20+d1000+u1+y4                +0.93 [   -1.58,    +3.38]
+  Goodput kbit/s           kurt:fz+s3+l20+d1000+u1+y4                  +2.42 [   -0.18,    +5.69]
+  Kanal ort. %             kurt:ai@1+s3+l20+d1000+u1+y4                +0.16 [   -0.11,    +0.42]
+  Kanal ort. %             kurt:fx@1+s3+l20+d1000+u1+y4                -0.23 [   -0.39,    -0.07] *
+  Kanal ort. %             kurt:fz+s3+l20+d1000+u1+y4                  -0.14 [   -0.47,    +0.27]
+  Kontrol yükü kbit/s      kurt:ai@1+s3+l20+d1000+u1+y4                -0.34 [   -1.76,    +1.17]
+  Kontrol yükü kbit/s      kurt:fx@1+s3+l20+d1000+u1+y4                +1.00 [   -0.45,    +2.78]
+  Kontrol yükü kbit/s      kurt:fz+s3+l20+d1000+u1+y4                  +0.80 [   -0.68,    +2.33]
+  Kurtarma ek gönderim     kurt:ai@1+s3+l20+d1000+u1+y4               -60.37 [ -174.74,   +55.83]
+  Kurtarma ek gönderim     kurt:fx@1+s3+l20+d1000+u1+y4              -158.75 [ -240.50,   -71.64] *
+  Kurtarma ek gönderim     kurt:fz+s3+l20+d1000+u1+y4                 -48.20 [ -189.69,   +75.60]
+  Jain adalet              kurt:ai@1+s3+l20+d1000+u1+y4                -0.00 [   -0.00,    +0.00]
+  Jain adalet              kurt:fx@1+s3+l20+d1000+u1+y4                +0.00 [   -0.00,    +0.01]
+  Jain adalet              kurt:fz+s3+l20+d1000+u1+y4                  -0.00 [   -0.01,    +0.00]
+  Saldırgan işaretlenen %  kurt:ai@1+s3+l20+d1000+u1+y4                -2.37 [   -4.51,    -0.78] *
+  Saldırgan işaretlenen %  kurt:fx@1+s3+l20+d1000+u1+y4                +4.81 [   +1.53,    +7.69] *
+  Saldırgan işaretlenen %  kurt:fz+s3+l20+d1000+u1+y4                  +1.36 [   -1.25,    +4.16]
+  Yanlış alarm %           kurt:ai@1+s3+l20+d1000+u1+y4                -0.19 [   -0.22,    -0.16] *
+  Yanlış alarm %           kurt:fx@1+s3+l20+d1000+u1+y4                +0.09 [   -0.00,    +0.18]
+  Yanlış alarm %           kurt:fz+s3+l20+d1000+u1+y4                  -0.05 [   -0.08,    -0.01] *
+
+=== saldirisiz (2 vaka) ===
+ölçüt                       kurt:rl@3+s3+l20+d1000+u  kurt:ai@1+s3+l20+d1000+u  kurt:fx@1+s3+l20+d1000+u  kurt:fz+s3+l20+d1000+u1+
+Teslim %                               97.66 (n= 36)             97.01 (n= 36)             97.76 (n= 36)             97.98 (n= 36)
+Ort. gecikme ms                        12.66 (n= 36)             13.03 (n= 36)             12.32 (n= 36)             11.93 (n= 36)
+p95 ms                                 42.22 (n= 36)             44.03 (n= 36)             40.00 (n= 36)             38.89 (n= 36)
+p99 ms                                 73.75 (n= 36)             77.08 (n= 36)             70.00 (n= 36)             72.92 (n= 36)
+Jitter ms                               6.77 (n= 36)              6.81 (n= 36)              6.35 (n= 36)              6.36 (n= 36)
+100 ms içinde %                        96.91 (n= 36)             96.07 (n= 36)             97.13 (n= 36)             97.31 (n= 36)
+Goodput kbit/s                        190.21 (n= 36)            188.94 (n= 36)            190.40 (n= 36)            190.83 (n= 36)
+Kanal ort. %                           12.84 (n= 36)             13.11 (n= 36)             12.46 (n= 36)             12.39 (n= 36)
+Kanal en meşgul %                      22.82 (n= 36)             23.53 (n= 36)             22.04 (n= 36)             21.77 (n= 36)
+Havadaki trafik kbit/s               2028.15 (n= 36)           2061.10 (n= 36)           1938.94 (n= 36)           1914.80 (n= 36)
+Kontrol yükü kbit/s                   279.98 (n= 36)            280.13 (n= 36)            280.18 (n= 36)            280.10 (n= 36)
+Kontrol çerçevesi/teslim                1.08 (n= 36)              1.09 (n= 36)              1.08 (n= 36)              1.08 (n= 36)
+İletim/teslim                           8.12 (n= 36)              8.34 (n= 36)              7.70 (n= 36)              7.57 (n= 36)
+Kurtarma ek gönderim                 1479.50 (n= 36)           1458.36 (n= 36)           1346.17 (n= 36)           1379.94 (n= 36)
+MAC tekrar                           4840.50 (n= 36)           4463.33 (n= 36)           5043.08 (n= 36)           4954.53 (n= 36)
+MAC düşürme                           532.39 (n= 36)            400.08 (n= 36)            590.14 (n= 36)            582.19 (n= 36)
+Jain adalet                             1.00 (n= 36)              0.99 (n= 36)              1.00 (n= 36)              1.00 (n= 36)
+En kötü akış %                         95.24 (n= 36)             93.42 (n= 36)             95.15 (n= 36)             95.30 (n= 36)
+Kesinti s                               0.08 (n= 36)              0.06 (n= 36)              0.11 (n= 36)              0.03 (n= 36)
+Enerji J                             1686.94 (n= 36)           1687.75 (n= 36)           1685.61 (n= 36)           1685.30 (n= 36)
+Rota değişimi/s                         2.87 (n= 36)              0.60 (n= 36)              0.43 (n= 36)              1.02 (n= 36)
+Saldırgana karar payı                              -                         -                         -                         -
+Saldırgan işaretlenen %                            -                         -                         -                         -
+Tespit süresi s                                    -                         -                         -                         -
+Yanlış alarm %                          0.16 (n= 36)              0.00 (n= 36)              0.06 (n= 36)              0.09 (n= 36)
+-- fark (yöntem - kurt:rl@3+s3+l20+d1000+u1+y4), yerleşim kümeli %95 GA --
+  Teslim %                 kurt:ai@1+s3+l20+d1000+u1+y4                -0.65 [   -1.40,    +0.06]
+  Teslim %                 kurt:fx@1+s3+l20+d1000+u1+y4                +0.10 [   -0.62,    +0.84]
+  Teslim %                 kurt:fz+s3+l20+d1000+u1+y4                  +0.32 [   -0.44,    +1.15]
+  Ort. gecikme ms          kurt:ai@1+s3+l20+d1000+u1+y4                +0.37 [   -0.42,    +1.28]
+  Ort. gecikme ms          kurt:fx@1+s3+l20+d1000+u1+y4                -0.33 [   -0.89,    +0.21]
+  Ort. gecikme ms          kurt:fz+s3+l20+d1000+u1+y4                  -0.73 [   -1.39,    -0.12] *
+  p95 ms                   kurt:ai@1+s3+l20+d1000+u1+y4                +1.81 [   -1.81,    +5.83]
+  p95 ms                   kurt:fx@1+s3+l20+d1000+u1+y4                -2.22 [   -4.44,    -0.14] *
+  p95 ms                   kurt:fz+s3+l20+d1000+u1+y4                  -3.33 [   -5.83,    -1.11] *
+  p99 ms                   kurt:ai@1+s3+l20+d1000+u1+y4                +3.33 [   -1.39,    +8.33]
+  p99 ms                   kurt:fx@1+s3+l20+d1000+u1+y4                -3.75 [   -7.22,    -0.42] *
+  p99 ms                   kurt:fz+s3+l20+d1000+u1+y4                  -0.83 [   -6.53,    +5.70]
+  Jitter ms                kurt:ai@1+s3+l20+d1000+u1+y4                +0.05 [   -0.43,    +0.57]
+  Jitter ms                kurt:fx@1+s3+l20+d1000+u1+y4                -0.41 [   -0.71,    -0.11] *
+  Jitter ms                kurt:fz+s3+l20+d1000+u1+y4                  -0.41 [   -0.78,    -0.05] *
+  100 ms içinde %          kurt:ai@1+s3+l20+d1000+u1+y4                -0.84 [   -1.75,    -0.00] *
+  100 ms içinde %          kurt:fx@1+s3+l20+d1000+u1+y4                +0.22 [   -0.51,    +0.98]
+  100 ms içinde %          kurt:fz+s3+l20+d1000+u1+y4                  +0.40 [   -0.40,    +1.27]
+  Goodput kbit/s           kurt:ai@1+s3+l20+d1000+u1+y4                -1.27 [   -2.73,    +0.13]
+  Goodput kbit/s           kurt:fx@1+s3+l20+d1000+u1+y4                +0.20 [   -1.20,    +1.63]
+  Goodput kbit/s           kurt:fz+s3+l20+d1000+u1+y4                  +0.62 [   -0.86,    +2.24]
+  Kanal ort. %             kurt:ai@1+s3+l20+d1000+u1+y4                +0.27 [   -0.04,    +0.60]
+  Kanal ort. %             kurt:fx@1+s3+l20+d1000+u1+y4                -0.38 [   -0.62,    -0.15] *
+  Kanal ort. %             kurt:fz+s3+l20+d1000+u1+y4                  -0.45 [   -0.72,    -0.20] *
+  Kontrol yükü kbit/s      kurt:ai@1+s3+l20+d1000+u1+y4                +0.15 [   -0.03,    +0.33]
+  Kontrol yükü kbit/s      kurt:fx@1+s3+l20+d1000+u1+y4                +0.19 [   +0.05,    +0.34] *
+  Kontrol yükü kbit/s      kurt:fz+s3+l20+d1000+u1+y4                  +0.11 [   -0.05,    +0.27]
+  Kurtarma ek gönderim     kurt:ai@1+s3+l20+d1000+u1+y4               -21.14 [ -154.95,  +125.71]
+  Kurtarma ek gönderim     kurt:fx@1+s3+l20+d1000+u1+y4              -133.33 [ -285.89,   +30.78]
+  Kurtarma ek gönderim     kurt:fz+s3+l20+d1000+u1+y4                 -99.56 [ -223.70,   +24.35]
+  Jain adalet              kurt:ai@1+s3+l20+d1000+u1+y4                -0.00 [   -0.00,    +0.00]
+  Jain adalet              kurt:fx@1+s3+l20+d1000+u1+y4                +0.00 [   -0.00,    +0.00]
+  Jain adalet              kurt:fz+s3+l20+d1000+u1+y4                  +0.00 [   -0.00,    +0.00]
+  Yanlış alarm %           kurt:ai@1+s3+l20+d1000+u1+y4                -0.16 [   -0.21,    -0.12] *
+  Yanlış alarm %           kurt:fx@1+s3+l20+d1000+u1+y4                -0.10 [   -0.16,    -0.03] *
+  Yanlış alarm %           kurt:fz+s3+l20+d1000+u1+y4                  -0.07 [   -0.12,    -0.03] *

@@ -320,3 +320,27 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   Olası neden: güvensizlik listesi ve "kanal tıkalı" kararı sinkhole ve jam'de yeterince isabetli değil. Bu sonuçla kb'nin yeniden ayarı yapılmadı.
 - Aynı 12 vakada kb'siz fx@1+T, rl@3+T'ye göre: saldırılı sabit +2,1 [-1,2; 5,2], saldırılı hareketli +3,6 [2,4; 5,7] puan.
 - Veri: `results/kb_dev_20261227/`. Held-out test başladı: 801-818, 4 politika, 16 vaka, `~/yayin/kural6_801.jsonl`.
+
+## 27.12 05:40: Kural 6 held-out sonucu (801-818, 1152 koşu, 0 hata, macOS)
+
+`karar_k6.py` (sonuçtan önce commit edildi). Aday kurt:fx@1+T, referans kurt:rl@3+T; T = s3+l20+d1000+u1+y4.
+
+| Kural | Sonuç | |
+|---|---|---|
+| K1 teslim (14 saldırılı vaka) | +1,28 [0,07; 2,54] | geçti |
+| K2 gecikme | saldırısız p95: sabit 23,1 ms, hareketli **56,9 ms** (>50); saldırılı p95 farkı -8,9 [-20,4; +3,1] | **kaldı** |
+| K3 bant/yük | kanal kullanımı 0,98×, havadaki trafik 0,96×, ek gönderim 0,91× | geçti |
+| K4 güvenilirlik | yanlış alarm +0,12 puan, en kötü akış +1,3 puan, kesinti -0,02 s | geçti |
+| K5 saldırısız zarar | +0,10 [-0,62; 0,84] | geçti |
+| K6 katkı | aday - fz: **-0,56 [-1,59; 0,37]**; aday - ai@1: +1,68 [0,44; 2,96] | **kaldı** |
+
+**Karar (kurala göre): kurt:rl@3+T ana aday olarak kalır.** fx@1 ekibe ana algoritma olarak önerilmez.
+
+- K2: hareketli saldırısız p95 değeri dört yöntemin hiçbirinde 50 ms'nin altında değil (fz 55, fx 57, rl@3 59, ai 63). Bu ağlarda 50 ms hedefini referans da tutturamıyor.
+- K6: fx'in, yalnız bulanık olan fz'ye karşı teslimde üstünlüğü yok. Bu yüzden "RL katkısı" iddiası yazılmaz.
+- Ek bulgu (kuralın parçası değil): **fz - rl@3 = +1,85 [0,69; 3,09]**, ai@1 - rl@3 = -0,39 [-1,37; 0,57].
+  Bu ağlarda ve kurtarma yığınıyla yalnız bulanık politika ekibin adayından iyi. fx bölünmesi: sabit +2,0 [0,2; 3,9], hareketli +0,5 [-1,3; 2,4] (rl@3'e göre).
+- fx'in diğer ölçütlerde rl@3'e göre farkı: gecikme ve kuyruk daha düşük (saldırılı sabit p95 143 / 162 ms), havadaki trafik %3-4 daha az,
+  rota değişimi 2,5 yerine 0,4/s, saldırganı daha çok işaretliyor (%13 / %5). Bunlar destekleyici bulgular, karar ölçütü değil.
+- Flood ve jam altında bütün yöntemler zayıf: hareketli teslim %50-55, p95 yaklaşık 1 s. Açık sorun sürüyor.
+- Veri: `results/kural6_801_20261227/` (`karar.txt`, `ozet.txt`).
