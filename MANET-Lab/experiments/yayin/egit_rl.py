@@ -8,6 +8,7 @@ Backups follow the order of the actor's own scores, so the actor decides both th
 python egit_rl.py --out DIR --until HH:MM [--start ~/stab/models/rl_3] [--no-recovery] [--delay 0.2] [--max-iters 60] [--workers 4] [--seed 1]
                   [--kind fx] [--genis] [--kb]
 --kind fx: fine-tunes the two-stage fx actor instead (give --start, e.g. a fx_N model folder).
+--kind fr: fuzzy-anchored residual actor, starts as Fuzzy-only (zero residual); train.py --res-l2 sets the price of leaving it.
 --genis: scenes also carry sinkhole, tamper, insider flood, jamming and on-off attacks (needs the KURT_SALDIRI=1 build);
   validation rotates over all of them, so best.npz is chosen across attacks. Same seeds as egit.scene.
 --kb: the fuzzy channel-or-attacker layer (kanal.py) runs inside training, so the actor learns with its distrust and rates.
@@ -95,8 +96,11 @@ def rollout(job):
     return r, traj
 
 
+INIT = P.init_params  # the original; main() replaces P.init_params with start()
+
+
 def start(kind, seed):
-    return dict(np.load(Path(OPT["start"]).expanduser() / "best.npz")) if OPT["start"] else P.init_params(kind, seed)
+    return dict(np.load(Path(OPT["start"]).expanduser() / "best.npz")) if OPT["start"] else INIT(kind, seed)
 
 
 def main():
@@ -112,6 +116,8 @@ def main():
         i = args.index("--start"); OPT["start"] = args[i + 1]; del args[i:i + 2]
     elif OPT["kind"] == "rl":
         OPT["start"] = "~/stab/models/rl_3"
+    elif OPT["kind"] == "fr":
+        OPT["start"] = None  # fr starts from its zero residual, i.e. from Fuzzy-only
     else:
         sys.exit("--kind fx needs --start (a fx model folder with best.npz)")
     T.rollout, P.init_params = rollout, start  # the pool forks after this, so workers see the new rollout

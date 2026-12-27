@@ -344,3 +344,15 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   rota değişimi 2,5 yerine 0,4/s, saldırganı daha çok işaretliyor (%13 / %5). Bunlar destekleyici bulgular, karar ölçütü değil.
 - Flood ve jam altında bütün yöntemler zayıf: hareketli teslim %50-55, p95 yaklaşık 1 s. Açık sorun sürüyor.
 - Veri: `results/kural6_801_20261227/` (`karar.txt`, `ozet.txt`).
+
+## 27.12: fr, bulanığa bağlı artık RL (Barış, macOS)
+
+Gerekçe (801-818 analizi, bkz. test raporu): RL'li yöntemler bulanıktan ayrıldıkça kaybediyor. fx'in bulanıkla uyuşması %65'in altındayken −1,3 puan, %75'in üstündeyken fark yok.
+fz ile fx arasında kusursuz bir anahtarla bile en çok +1,9 puan kazanılabiliyor. Karar mekanizmasının kurtarabileceği en büyük kayıp sinkhole'da.
+- `fr` (policies.py): puan = fz tabanı (aynı aday havuzu, uygunluk × (1 − risk) / 0,05) + öğrenilen artık. Artık, fx yapısında bir bulanık ağ.
+  Birinci aşamada 5 girdi ve 32 kural var; yeni girdi "fazla iyi ilan" (diğer adayların medyan ilanı − bu adayın ilanı). Sinkhole her hedefe tek atlamalık yol ilan ettiği için bunu yakalamalı.
+  Sonuç katsayıları sıfırdan başlıyor, yani eğitimden önce fr = fz. Eğitimde artığın karesine ceza var (`train.py --res-l2`, varsayılan 0,05).
+- Kimlik kontrolü (611, 6 vaka): eğitilmemiş fr, kararların %98-100'ünde fz ile aynı. Saldırı süresindeki teslim farkı −1,5 ile +0,7 puan;
+  farkın kaynağı yedek sırası (fr yedekleri de önce ilerleyen komşulardan seçiyor) ve simülasyonun küçük değişikliklere duyarlılığı.
+- `egit_rl.py`: başlangıç modeli verilmediğinde sonsuz özyineleme hatası vardı (`P.init_params` kendi yerine geçen fonksiyonu çağırıyordu), düzeltildi.
+- Eğitim: `egit_rl.py --kind fr --genis` (kurtarma açık, 8 saldırı türü), tohumlar 1-3, en çok 240 iterasyon. Ardından 611-616'da 14 vakalık değerlendirme.

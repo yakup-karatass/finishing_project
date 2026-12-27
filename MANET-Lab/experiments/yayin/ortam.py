@@ -73,7 +73,7 @@ def with_recovery(cls):
 
         def decide(self, observations, keep=False):
             kept = []
-            names = dict(ai="ai_heads", rl="anfis_logits", fx="fx_logits")  # backups follow the actor's own scores
+            names = dict(ai="ai_heads", rl="anfis_logits", fx="fx_logits", fr="fr_logits")  # backups follow the actor's own scores
             old = getattr(P, names[self.kind]) if self.kind in names else None
             if old:
                 def spy(*a):

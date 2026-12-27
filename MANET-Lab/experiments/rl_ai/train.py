@@ -90,10 +90,42 @@ def batchify(trajs, kind, critic, torch):
     return b, torch.tensor(np.concatenate(gs)), torch.tensor(np.concatenate(rs))
 
 
+def fr_parts(w, b, torch):
+    """Torch twin of policies.fr_logits on a padded batch: (fuzzy base, learned residual)."""
+    x, mask = b["x"], b["mask"]
+    fwd = (x[..., 7] > 0) & mask
+    pool = torch.where(fwd.any(-1, keepdim=True), fwd, mask).float()
+    base = x[..., 6] * (1 - x[..., 5]) / P.FR_TAU + P.FR_POOL * pool
+    u = x[..., [3, 4, P.F, P.F + 2, P.F + 3]]
+    hi = torch.sigmoid((u - w["c1"]) / torch.exp(w["s1"]))
+    mu1 = torch.stack([1 - hi, hi], -1)                                       # (..., 5, 2)
+    r32 = torch.tensor(P.RULES32)
+    fire1 = mu1[..., 0, r32[:, 0]] * mu1[..., 1, r32[:, 1]] * mu1[..., 2, r32[:, 2]] * mu1[..., 3, r32[:, 3]] * mu1[..., 4, r32[:, 4]]
+    fire1 = fire1 / (fire1.sum(-1, keepdim=True) + 1e-9)
+    a = torch.stack([fire1 @ torch.sigmoid(w["q1"]), x[..., 6], x[..., 7]], -1)
+    rules = torch.tensor(P.RULES)
+    phi = torch.cat([torch.ones_like(x[..., :1]), x], -1)
+    mu = torch.exp(-(a.unsqueeze(-1) - w["centers"]) ** 2 / (2 * torch.exp(2 * w["log_sigma"])))
+    fire = mu[..., 0, rules[:, 0]] * mu[..., 1, rules[:, 1]] * mu[..., 2, rules[:, 2]]
+    fire = fire / (fire.sum(-1, keepdim=True) + 1e-9)
+    return base, ((fire @ w["theta"]) * phi).sum(-1) + w["stick"] * x[..., 9]
+
+
+def residual_penalty(w, b, torch):
+    """Price for leaving the fuzzy base: mean square of the residual, centred per decision over its candidates."""
+    _, d = fr_parts(w, b, torch)
+    m = b["mask"].float()
+    c = d - (d * m).sum(-1, keepdim=True) / m.sum(-1, keepdim=True).clamp(min=1)
+    return ((c ** 2) * m).sum() / m.sum().clamp(min=1)
+
+
 def forward(w, b, kind, torch):
     """Torch twin of policies.anfis_logits / gru / ai_heads. Returns masked log-probs and attack logits."""
     x = b["x"]
-    if kind == "fx":
+    if kind == "fr":
+        base, d = fr_parts(w, b, torch)
+        z, attack = base + d, None
+    elif kind == "fx":
         u = x[..., [3, 4, P.F, P.F + 2]]
         hi = torch.sigmoid((u - w["c1"]) / torch.exp(w["s1"]))
         mu1 = torch.stack([1 - hi, hi], -1)                                   # (..., 4, 2)
@@ -130,17 +162,18 @@ def forward(w, b, kind, torch):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("rl", "ai", "fx")); ap.add_argument("--until", required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("rl", "ai", "fx", "fr")); ap.add_argument("--until", required=True)
     ap.add_argument("--workers", type=int, default=5); ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--batch", type=int, default=12); ap.add_argument("--max-iters", type=int, default=10 ** 6); ap.add_argument("--val-every", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--blind", action="store_true", help="hide the fuzzy scores (ablation)")
+    ap.add_argument("--res-l2", type=float, default=.05, help="fr: price per unit of squared residual (distance from the fuzzy base)")
     a = ap.parse_args(); end = deadline(a.until); a.out.mkdir(parents=True, exist_ok=True)
     pool = mp.get_context("fork").Pool(a.workers, maxtasksperchild=20)  # fork before torch starts threads
     import torch
     torch.manual_seed(a.seed); torch.set_num_threads(1)
     w = {k: torch.tensor(np.asarray(v), dtype=torch.float32, requires_grad=True) for k, v in P.init_params(a.kind, a.seed).items()}
     critic = torch.nn.Sequential(torch.nn.Linear(G, 32), torch.nn.Tanh(), torch.nn.Linear(32, 1))
-    opt = torch.optim.Adam([dict(params=list(w.values()), lr=3e-3 if a.kind in ("rl", "fx") else 2e-3), dict(params=critic.parameters(), lr=3e-3)])
+    opt = torch.optim.Adam([dict(params=list(w.values()), lr=3e-3 if a.kind in ("rl", "fx", "fr") else 2e-3), dict(params=critic.parameters(), lr=3e-3)])
     save = lambda name: np.savez(a.out / name, **{k: v.detach().numpy() for k, v in w.items()})
     best, seed, it = -1e9, a.seed * 10_000_019, 0
     ckpt = a.out / "ckpt.pt"
@@ -182,6 +215,8 @@ def main():
                 loss = pg - ent_coef * ent
                 if att is not None:
                     loss = loss + .5 * torch.nn.functional.binary_cross_entropy_with_logits(att[mb["mask"]], mb["y"][mb["mask"]])
+                if a.kind == "fr":
+                    loss = loss + a.res_l2 * residual_penalty(w, mb, torch)
                 vi = torch.randint(len(gs), (512,)); loss = loss + .5 * ((critic(gs[vi]).squeeze(-1) - rets[vi]) ** 2).mean()
                 opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(list(w.values()), .5); opt.step()
                 stat.append((pg.item(), ent.item(), (ratio - 1).abs().mean().item()))
