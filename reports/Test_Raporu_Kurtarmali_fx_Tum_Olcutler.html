@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Test raporu: kurtarmalı Fuzzy-MAPPO v3 ve tüm ağ ölçütleri</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #222; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: #666; font-size: 9pt; margin: 0 0 14px; }
+  .box { background: #f0f0ec; padding: 10px 18px 10px 34px; margin: 0 0 14px; }
+  .box ul { margin: 0; padding: 0; }
+  .box li { margin: 4px 0; }
+  h2 { font-size: 12.5pt; font-weight: 600; border-top: 2px solid #222; padding-top: 8px; margin: 18px 0 6px; break-after: avoid; }
+  h3 { font-size: 10.5pt; font-weight: 600; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 5px 0; }
+  ol, ul { margin: 5px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .note { border-left: 4px solid #1f5fa8; padding: 2px 0 2px 12px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 9pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 600; border-bottom: 2px solid #222; padding: 3px 5px; }
+  td { border-bottom: 1px solid #ddd; padding: 3px 5px; }
+  th.n, td.n { text-align: right; white-space: nowrap; }
+  .g { color: #1e7a34; font-weight: 600; }
+  .r { color: #b42318; font-weight: 600; }
+  .b { font-weight: 600; }
+  .cap { color: #666; font-size: 8.5pt; margin: 2px 0 10px; }
+  .keep { break-inside: avoid; }
+  .pb { break-before: page; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.8pt; background: #f4f4f1; padding: 0 3px; }
+</style>
+</head>
+<body>
+
+<h1>Test raporu: kurtarmalı Fuzzy-MAPPO v3 (fx) ve tüm ağ ölçütleri</h1>
+<div class="sub">Kablosuz ağlarda güvenlik ve dinamik trafik farkındalıklı bulanık mantık ve pekiştirmeli öğrenme tabanlı dağıtık yönlendirme ve kaynak tahsisi<br>Tarih: 27.12.2026 · Hazırlayan:</div>
+
+<div class="box"><ul>
+  <li><b>Amaç:</b> Fuzzy-MAPPO v3'ü (fx) ekibin kayıp kurtarma yığınına koymak ve diğer yöntemlerle karşılaştırmak. Karşılaştırmada yalnız teslim ve gecikmeye değil; bant genişliğine, kanal yüküne, güvenilirliğe ve tespit başarısına da bakıldı (toplam 25 ölçüt).</li>
+  <li><b>Yapılan:</b> Simülatöre ağ çapında ölçümler eklendi (hava süresi, kanal meşguliyeti, kontrol yükü, MAC sayaçları, jitter, adalet, tespit süresi). Geliştirme ağlarında fx'in en iyi tohumu seçildi. Yeni bir bulanık "kanal mı, saldırgan mı?" katmanı denendi. Ardından önceden yazılmış kurala göre hiç kullanılmamış 18 ağda (801-818) <b>tek seferlik</b> test yapıldı: 1152 koşu, 0 hata.</li>
+  <li><b>Sonuç:</b> fx, ekibin adayı <code>kurt:rl@3</code>'e göre saldırı altında teslimde <b>+1,3 puan [0,1; 2,5]</b> önde çıktı. Kanalı ve havayı daha az kullandı, daha az ek gönderim yaptı, rotayı 6 kat daha az değiştirdi. Ancak iki kuralı geçemedi:
+    <ul>
+      <li>K2: hareketli saldırısız ağda p95 gecikmesi 56,9 ms çıktı, sınır 50 ms. Bu sınırın altında kalan yöntem olmadı.</li>
+      <li>K6: yalnız bulanık mantıkla çalışan yönteme (fz) karşı üstünlük yok (−0,6 puan).</li>
+    </ul>
+    <b>Kurala göre ekibin adayı ana yöntem olarak kalıyor.</b></li>
+  <li><b>Önemli bulgu:</b> Kurtarma katmanı eklendiğinde öğrenmesiz fz, RL ile eğitilmiş <code>rl@3</code>'ten <b>+1,85 puan [0,69; 3,09]</b> daha iyi teslim yaptı. Bu ağlarda RL'nin sonraki atlama seçimine teslim açısından ek katkısını gösteremedik.</li>
+  <li><b>İşe yaramayan:</b> Bulanık kanal katmanı (kb) geliştirme ağlarında teslimi 4,8 puan düşürdü. Sinkhole altında saldırganı akladı. Kurala göre teste alınmadı.</li>
+</ul></div>
+
+<h2>1. Test düzeni</h2>
+<p><b>Simülasyon:</b> ns-3.47, 802.11g 6 Mbit/s, 80 m menzil, 50 düğüm, 3 akış × 100 kbit/s (512 bayt). Süre 40 s, saldırı 18-34 s arası. Sabit ağ ve hareketli ağ (en çok 3 m/s, rastgele yol noktası) ayrı ayrı test edildi.</p>
+<p><b>Saldırılar (8 durum × sabit/hareketli = 16 vaka):</b> blackhole (bh), %25 grayhole (gh25), sinkhole (sh), paket bozma (tm), aç-kapa blackhole (oo), içeriden trafik seli (fl), sinyal karıştırma (jm) ve saldırısız (yok).</p>
+<p><b>Karşılaştırılan yöntemler.</b> Hepsinde aynı kurtarma ve savunma katmanı vardı: <code>T = s3+l20+d1000+u1+y4</code> (gözcü ve sahte duyuru filtresi, düğüm başı 20 ek gönderim/s, 1000 ms'den eski pakete kurtarma yok, bağlantı kopunca kuyruk temizleme, MAC deneme sınırı 4). Yani yöntemler arasındaki tek fark sonraki atlamayı seçen karar mekanizması.</p>
+<table>
+<tr><th>Kısaltma</th><th>Karar mekanizması</th><th>Öğrenme</th></tr>
+<tr><td><code>kurt:fz+T</code></td><td>Yalnız bulanık mantık: elle yazılmış iki Mamdani kural tabanı (güvenlik riski, ağ uygunluğu)</td><td>Yok</td></tr>
+<tr><td><code>kurt:ai@1+T</code></td><td>GRU sinir ağı</td><td>Var</td></tr>
+<tr><td><code>kurt:rl@3+T</code></td><td>Ekibin Fuzzy-MAPPO'su: 27 kurallı ANFIS aktör, MAPPO ile eğitilmiş. <b>Referans (ekibin ana adayı)</b></td><td>Var (RL)</td></tr>
+<tr><td><code>kurt:fx@1+T</code></td><td>Fuzzy-MAPPO v3: iki aşamalı bulanık aktör (16 kurallı risk + 27 kurallı seçim), 20 s yarı ömürlü komşu belleği, öğrenilmiş histerezis; MAPPO ile eğitilmiş. <b>Aday</b></td><td>Var (RL)</td></tr>
+</table>
+<p class="cap">"@1", "@3": aynı modelin farklı eğitim tohumları. fx@1, geliştirme ağlarında üç tohum arasından seçildi (bölüm 2).</p>
+
+<p><b>İstatistik:</b> Aynı ağda eşleştirilmiş fark. %95 güven aralığı ağ kümeli bootstrap ile hesaplandı (10000 örnek, tohum 1). Saldırılı vakada teslim ölçüsü saldırı süresince teslim (apdr), saldırısız vakada genel teslim (pdr).</p>
+<p><b>Ağ ayrımı:</b> Ayarlar yalnız geliştirme ağlarında (611-616) yapıldı. Ekibin T2/T3 testleri 701-712'yi, sonraki testleri 713-730'u kullanıyor; bu ağlara dokunulmadı. Bu test, hiç kullanılmamış <b>801-818</b> ağlarında bir kez yapıldı. Başarı kuralı (Kural 6) ve değerlendirme betiği sonuçlar alınmadan önce depoya işlendi.</p>
+
+<div class="keep">
+<h3>Ölçütler</h3>
+<table>
+<tr><th>Grup</th><th>Ölçütler</th></tr>
+<tr><td>Teslim</td><td>Teslim oranı, goodput (kbit/s), en kötü akışın teslimi, Jain adalet indeksi, kesinti süresi (teslimin %50 altında kaldığı saniye)</td></tr>
+<tr><td>Gecikme</td><td>Ortalama, p95, p99, jitter (ardışık paket gecikme farkı), 100 ms içinde teslim edilen pay</td></tr>
+<tr><td>Bant genişliği ve yük</td><td>Kanal meşguliyeti (ortalama ve en meşgul düğüm, %), havadaki toplam trafik (kbit/s), kontrol yükü (HELLO ve keşif), teslim başına iletim, kurtarma ek gönderimi, MAC tekrarı ve düşürme, enerji</td></tr>
+<tr><td>Güvenilirlik ve güvenlik</td><td>Yanlış alarm oranı, işaretlenen saldırgan payı, ilk tespit süresi, saldırgana yönlendirilen karar payı, rota değişim hızı</td></tr>
+</table>
+</div>
+
+<h2>2. Aşama 1: fx'i kurtarma yığınına koyma (geliştirme 611-616)</h2>
+<p>Altı yöntem (fz, GRU, rl@3, fx@1, fx@2, fx@3) eski 6 vakada (bh, gh25, yok × sabit/hareketli) karşılaştırıldı: 216 koşu, 0 hata. Referans rl@3.</p>
+<table>
+<tr><th>fx@1 − rl@3</th><th class="n">Saldırılı sabit</th><th class="n">Saldırılı hareketli</th><th class="n">Saldırısız</th></tr>
+<tr><td>Teslim (puan)</td><td class="n g">+1,9 [0,2; 4,2]</td><td class="n g">+3,8 [1,1; 7,0]</td><td class="n">+0,7 [−0,1; 2,0]</td></tr>
+<tr><td>p95 (ms)</td><td class="n">+7,5 [−30; 50]</td><td class="n g">−15 [−22; −8]</td><td class="n">−1,3 [−4,2; 1,7]</td></tr>
+<tr><td>Kurtarma ek gönderimi</td><td class="n g">−301 [−532; −98]</td><td class="n">−55 [−276; 161]</td><td class="n">−40 [−301; 249]</td></tr>
+</table>
+<p>fx@2 ve fx@3 saldırganı daha çok ve daha hızlı işaretledi (%38-52, 2-4 s), ama yanlış alarm oranları %3-12'ye çıktı. fx@1'de yanlış alarm artmadı. Bu yüzden <b>fx@1 seçildi</b>. Bu ölçüm yalnız tohum seçimi içindi, doğrulama değeri taşımaz.</p>
+
+<h2>3. Aşama 2: bulanık kanal katmanı (kb), olumsuz sonuç</h2>
+<p><b>Fikir:</b> Flood ve jam altında komşuların hepsi paket kaçırır. Sabit gözcü kuralı (en az 3 kaçırma) bu durumda dürüst komşuları da şüpheli sayar ve kurtarma trafiği kanalı daha da tıkar. kb, bir komşuyu düğümün diğer komşularıyla karşılaştırır. Bunu iki küçük TSK kural tabanıyla yapar ve iki şey üretir:</p>
+<ul>
+  <li><b>Saldırı riski:</b> güvensiz komşu listesi.</li>
+  <li><b>Kanal tıkanıklığı:</b> daha az kurtarma denemesi ve daha düşük gönderim hızı.</li>
+</ul>
+<p><b>Sürüm 1:</b> Sinkhole'da saldırganı akladı. Düğüm bütün trafiğini sinkhole komşusuna verdiği için elinde kanıt olan tek komşu oydu; kayıp "her yerde" görüldü ve bu kanal tıkanıklığı sanıldı.</p>
+<p><b>Sürüm 2:</b> "Kanal tıkalı" yargısı için en az 2 komşudan kanıt gerektirdi. Gözcü kuralı da yerinde bırakıldı. Kural 6'daki kb kuralına göre değerlendirildi (611-616, 288 koşu):</p>
+<table>
+<tr><th>fx@1+kb − fx@1</th><th class="n">Fark (puan)</th><th>Koşul</th></tr>
+<tr><td>10 saldırılı vakanın ortalaması</td><td class="n r">−4,8 [−9,8; −1,2]</td><td>en az +1 ve alt sınır &gt; 0 → <span class="r">kaldı</span></td></tr>
+<tr><td>En kötü vaka (hareketli sinkhole)</td><td class="n r">−19,0</td><td>en çok −3 → <span class="r">kaldı</span></td></tr>
+<tr><td>Sabit sinkhole / sabit jam</td><td class="n r">−12,6 / −6,0</td><td></td></tr>
+<tr><td>Hareketli flood</td><td class="n g">+3,7</td><td></td></tr>
+<tr><td>Saldırısız</td><td class="n">−0,4</td><td>en çok −0,5 → geçti</td></tr>
+</table>
+<p>kb gecikmeyi düşürdü (hareketli saldırılı ortalamada −10 ms), ama teslim kaybı daha büyüktü. rl@3 ile kullanıldığında da teslimi yaklaşık 4 puan düşürdü. <b>Kurala göre kb teste alınmadı</b> ve sonuca bakılarak yeniden ayarlanmadı.</p>
+
+<h2 class="pb">4. Aşama 3: önceden kayıtlı test (Kural 6, ağ 801-818)</h2>
+<p>4 yöntem × 16 vaka × 18 ağ = 1152 koşu, 0 hata. Makine macOS; sayılar Ubuntu sonuçlarıyla birebir karşılaştırılmamalıdır (bkz. bölüm 6).</p>
+
+<h3>4.1 Kural sonuçları (aday fx@1, referans rl@3)</h3>
+<table>
+<tr><th>Kural</th><th>Soru</th><th>Ölçülen</th><th>Koşul</th><th>Sonuç</th></tr>
+<tr><td>K1</td><td>Teslim, 14 saldırılı vaka</td><td class="n">+1,28 [0,07; 2,54]</td><td>en az +1, alt sınır &gt; 0</td><td class="g">geçti</td></tr>
+<tr><td>K2</td><td>Gecikme</td><td>Saldırısız p95: sabit 23,1 ms, hareketli <b>56,9 ms</b>; saldırılı p95 farkı −8,9 [−20,4; +3,1]</td><td>saldırısız p95 ≤ 50 ms; saldırılı fark üst sınırı ≤ +10 ms</td><td class="r">kaldı</td></tr>
+<tr><td>K3</td><td>Bant genişliği ve yük</td><td>Kanal 0,98×, hava trafiği 0,96×, ek gönderim 0,91×</td><td>≤ 1,1× / 1,1× / 1,5×</td><td class="g">geçti</td></tr>
+<tr><td>K4</td><td>Güvenilirlik</td><td>Yanlış alarm +0,12 puan, en kötü akış +1,3 puan, kesinti −0,02 s</td><td>≤ +1 puan / ≥ −1 puan / ≤ +0,5 s</td><td class="g">geçti</td></tr>
+<tr><td>K5</td><td>Saldırısız zarar</td><td class="n">+0,10 [−0,62; 0,84]</td><td>kayıp ≤ 1 puan</td><td class="g">geçti</td></tr>
+<tr><td>K6</td><td>Bulanık ve RL katkısı</td><td>fx − fz: −0,56 [−1,59; 0,37]; fx − GRU: +1,68 [0,44; 2,96]</td><td>ikisi de en az +1, alt sınır &gt; 0</td><td class="r">kaldı</td></tr>
+</table>
+<p class="note"><b>Karar (önceden yazılmış kurala göre):</b> K1, K2 ve K5 birlikte geçmediği için fx ana yöntem olarak önerilmez; <code>kurt:rl@3+T</code> ekibin ana adayı olarak kalır. K6 kaldığı için "RL katkısı" iddiası yazılmaz.</p>
+
+<div class="keep">
+<h3>4.2 Tüm ölçütler: saldırılı ağ (sabit / hareketli; her hücre 7 vaka × 18 ağ ortalaması)</h3>
+<table>
+<tr><th>Ölçüt</th><th class="n">fz</th><th class="n">GRU</th><th class="n">rl@3 (ref.)</th><th class="n">fx@1</th></tr>
+<tr><td>Teslim %</td><td class="n b">89,8 / 78,7</td><td class="n">86,5 / 77,6</td><td class="n">87,5 / 77,3</td><td class="n">89,6 / 77,8</td></tr>
+<tr><td>Goodput kbit/s</td><td class="n">182,5 / 166,3</td><td class="n">177,6 / 164,7</td><td class="n">179,4 / 163,8</td><td class="n">182,0 / 164,8</td></tr>
+<tr><td>En kötü akış %</td><td class="n">88,6 / 76,1</td><td class="n">84,8 / 74,6</td><td class="n">86,4 / 74,8</td><td class="n">88,2 / 76,0</td></tr>
+<tr><td>Kesinti s</td><td class="n">0,72 / 2,71</td><td class="n">1,11 / 2,75</td><td class="n">1,02 / 2,80</td><td class="n">1,01 / 2,77</td></tr>
+<tr><td>Ortalama gecikme ms</td><td class="n">26,6 / 56,1</td><td class="n">25,4 / 57,0</td><td class="n">27,4 / 54,6</td><td class="n">25,7 / 55,0</td></tr>
+<tr><td>p95 ms</td><td class="n">153 / 334</td><td class="n">143 / 339</td><td class="n">162 / 326</td><td class="n">143 / 327</td></tr>
+<tr><td>p99 ms</td><td class="n">235 / 436</td><td class="n">223 / 445</td><td class="n">249 / 423</td><td class="n">222 / 436</td></tr>
+<tr><td>Jitter ms</td><td class="n">15,4 / 30,5</td><td class="n">15,1 / 30,8</td><td class="n">16,5 / 30,9</td><td class="n b">14,4 / 29,6</td></tr>
+<tr><td>100 ms içinde %</td><td class="n">84,1 / 68,6</td><td class="n">81,0 / 67,6</td><td class="n">81,5 / 67,3</td><td class="n">83,8 / 68,2</td></tr>
+<tr><td>Kanal meşguliyeti ort. %</td><td class="n">13,9 / 20,7</td><td class="n">14,2 / 21,0</td><td class="n">14,2 / 20,8</td><td class="n">13,9 / 20,6</td></tr>
+<tr><td>En meşgul düğüm %</td><td class="n">27,0 / 32,7</td><td class="n">28,0 / 33,4</td><td class="n">27,7 / 33,1</td><td class="n">27,0 / 32,8</td></tr>
+<tr><td>Havadaki trafik kbit/s</td><td class="n">2439 / 2438</td><td class="n">2526 / 2466</td><td class="n">2530 / 2458</td><td class="n b">2430 / 2385</td></tr>
+<tr><td>Kontrol yükü kbit/s</td><td class="n">482 / 508</td><td class="n">482 / 507</td><td class="n">481 / 507</td><td class="n">482 / 508</td></tr>
+<tr><td>Teslim başına iletim</td><td class="n">9,6 / 11,2</td><td class="n">10,4 / 11,1</td><td class="n">10,2 / 11,2</td><td class="n">9,6 / 10,7</td></tr>
+<tr><td>Kurtarma ek gönderimi</td><td class="n">1993 / 2381</td><td class="n">1932 / 2369</td><td class="n">2071 / 2429</td><td class="n b">1846 / 2271</td></tr>
+<tr><td>MAC tekrarı</td><td class="n">5747 / 7581</td><td class="n b">5170 / 6467</td><td class="n">5452 / 7514</td><td class="n">5454 / 7468</td></tr>
+<tr><td>MAC düşürme</td><td class="n">1150 / 1888</td><td class="n b">993 / 1555</td><td class="n">1076 / 1846</td><td class="n">1085 / 1855</td></tr>
+<tr><td>Enerji J</td><td class="n">1698 / 1711</td><td class="n">1699 / 1712</td><td class="n">1699 / 1712</td><td class="n">1698 / 1711</td></tr>
+<tr><td>Rota değişimi /s</td><td class="n">0,86 / 1,86</td><td class="n">0,76 / 1,36</td><td class="n">2,46 / 4,19</td><td class="n b">0,42 / 1,09</td></tr>
+<tr><td>Saldırgana karar payı %</td><td class="n">11,7 / 12,7</td><td class="n b">7,2 / 8,1</td><td class="n">9,4 / 11,9</td><td class="n">8,2 / 9,7</td></tr>
+<tr><td>İşaretlenen saldırgan %</td><td class="n">5,4 / 5,0</td><td class="n">2,8 / 1,2</td><td class="n">4,8 / 3,6</td><td class="n b">13,1 / 8,4</td></tr>
+<tr><td>İlk tespit süresi s</td><td class="n b">4,7 / 3,0</td><td class="n">6,9 / 6,1</td><td class="n">5,6 / 4,9</td><td class="n">4,9 / 5,9</td></tr>
+<tr><td>Yanlış alarm %</td><td class="n">0,09 / 0,15</td><td class="n b">0,01 / 0,00</td><td class="n">0,18 / 0,19</td><td class="n">0,40 / 0,28</td></tr>
+<tr><td>Jain adalet</td><td class="n">0,99 / 0,98</td><td class="n">0,99 / 0,98</td><td class="n">0,99 / 0,98</td><td class="n">0,99 / 0,98</td></tr>
+</table>
+<p class="cap">Kalın: o satırda en iyi değer (belirgin fark varsa). Tespit süresi yalnız saldırganın işaretlendiği koşuların ortalamasıdır.</p>
+</div>
+
+<div class="keep">
+<h3>4.3 Saldırısız ağ (sabit ve hareketli birlikte, 2 vaka × 18 ağ)</h3>
+<table>
+<tr><th>Ölçüt</th><th class="n">fz</th><th class="n">GRU</th><th class="n">rl@3</th><th class="n">fx@1</th></tr>
+<tr><td>Teslim %</td><td class="n">97,98</td><td class="n">97,01</td><td class="n">97,66</td><td class="n">97,76</td></tr>
+<tr><td>p95 ms (sabit / hareketli)</td><td class="n">22,8 / 55,0</td><td class="n">24,7 / 63,3</td><td class="n">25,0 / 59,4</td><td class="n">23,1 / 56,9</td></tr>
+<tr><td>Jitter ms</td><td class="n">6,36</td><td class="n">6,81</td><td class="n">6,77</td><td class="n">6,35</td></tr>
+<tr><td>Kanal meşguliyeti ort. %</td><td class="n">12,39</td><td class="n">13,11</td><td class="n">12,84</td><td class="n">12,46</td></tr>
+<tr><td>Havadaki trafik kbit/s</td><td class="n">1915</td><td class="n">2061</td><td class="n">2028</td><td class="n">1939</td></tr>
+<tr><td>Kurtarma ek gönderimi</td><td class="n">1380</td><td class="n">1458</td><td class="n">1480</td><td class="n">1346</td></tr>
+<tr><td>Yanlış alarm %</td><td class="n">0,09</td><td class="n">0,00</td><td class="n">0,16</td><td class="n">0,06</td></tr>
+</table>
+<p class="cap">Hareketli saldırısız ağda dört yöntemin hiçbiri p95 ≤ 50 ms hedefini tutturamadı. Ekibin geliştirme ağlarındaki 49 ms değeri bu ağlarda tekrarlanmadı.</p>
+</div>
+
+<div class="keep">
+<h3>4.4 Vaka bazında teslim (%; saldırılı vakada apdr, saldırısızda pdr; 18 ağ ortalaması)</h3>
+<table>
+<tr><th>Vaka</th><th class="n">fz</th><th class="n">GRU</th><th class="n">rl@3</th><th class="n">fx@1</th><th>Vaka</th><th class="n">fz</th><th class="n">GRU</th><th class="n">rl@3</th><th class="n">fx@1</th></tr>
+<tr><td>sabit bh</td><td class="n">96,5</td><td class="n">94,4</td><td class="n">96,1</td><td class="n b">97,3</td><td>hareketli bh</td><td class="n b">90,2</td><td class="n">88,8</td><td class="n">89,1</td><td class="n">89,8</td></tr>
+<tr><td>sabit gh25</td><td class="n b">99,4</td><td class="n">97,8</td><td class="n">98,6</td><td class="n">99,3</td><td>hareketli gh25</td><td class="n b">94,9</td><td class="n">93,6</td><td class="n">94,0</td><td class="n">94,4</td></tr>
+<tr><td>sabit sh</td><td class="n b">81,3</td><td class="n">68,1</td><td class="n">75,4</td><td class="n">74,8</td><td>hareketli sh</td><td class="n b">81,2</td><td class="n">74,7</td><td class="n">78,7</td><td class="n">77,2</td></tr>
+<tr><td>sabit tm</td><td class="n">92,1</td><td class="n">92,7</td><td class="n">91,3</td><td class="n b">94,0</td><td>hareketli tm</td><td class="n">85,2</td><td class="n b">89,2</td><td class="n">87,0</td><td class="n">86,9</td></tr>
+<tr><td>sabit oo</td><td class="n">96,7</td><td class="n">96,9</td><td class="n">95,3</td><td class="n b">97,8</td><td>hareketli oo</td><td class="n b">92,5</td><td class="n">91,1</td><td class="n">89,9</td><td class="n">92,3</td></tr>
+<tr><td>sabit fl</td><td class="n b">90,7</td><td class="n">85,5</td><td class="n">85,8</td><td class="n">89,8</td><td>hareketli fl</td><td class="n b">53,4</td><td class="n">50,3</td><td class="n">51,4</td><td class="n">51,9</td></tr>
+<tr><td>sabit jm</td><td class="n">72,1</td><td class="n">69,9</td><td class="n">70,2</td><td class="n b">74,0</td><td>hareketli jm</td><td class="n">53,2</td><td class="n b">55,4</td><td class="n">50,7</td><td class="n">52,3</td></tr>
+<tr><td>sabit yok</td><td class="n">99,9</td><td class="n">99,3</td><td class="n">99,8</td><td class="n b">100,0</td><td>hareketli yok</td><td class="n b">96,0</td><td class="n">94,7</td><td class="n">95,5</td><td class="n">95,6</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>4.5 Eşleştirilmiş farklar (yöntem − rl@3; %95 aralık; * = aralık sıfırı içermiyor)</h3>
+<table>
+<tr><th>Ölçüt</th><th>Grup</th><th class="n">fx@1 − rl@3</th><th class="n">fz − rl@3</th></tr>
+<tr><td rowspan="3">Teslim (puan)</td><td>saldırılı sabit</td><td class="n">+2,03 [0,22; 3,87] *</td><td class="n">+2,30 [0,70; 4,01] *</td></tr>
+<tr><td>saldırılı hareketli</td><td class="n">+0,54 [−1,33; 2,40]</td><td class="n">+1,40 [−0,57; 3,58]</td></tr>
+<tr><td>saldırısız</td><td class="n">+0,10 [−0,62; 0,84]</td><td class="n">+0,32 [−0,44; 1,15]</td></tr>
+<tr><td rowspan="2">p95 (ms)</td><td>saldırılı sabit</td><td class="n">−18,9 [−37,0; 1,3]</td><td class="n">−9,3 [−29,3; 13,3]</td></tr>
+<tr><td>saldırısız</td><td class="n">−2,2 [−4,4; −0,1] *</td><td class="n">−3,3 [−5,8; −1,1] *</td></tr>
+<tr><td>Jitter (ms)</td><td>saldırılı sabit</td><td class="n">−2,02 [−3,59; −0,45] *</td><td class="n">−1,09 [−3,15; 1,09]</td></tr>
+<tr><td>Goodput (kbit/s)</td><td>saldırılı sabit</td><td class="n">+2,66 [0,38; 4,93] *</td><td class="n">+3,14 [1,10; 5,28] *</td></tr>
+<tr><td rowspan="2">Kanal meşguliyeti (puan)</td><td>saldırılı sabit</td><td class="n">−0,33 [−0,52; −0,14] *</td><td class="n">−0,28 [−0,46; −0,10] *</td></tr>
+<tr><td>saldırılı hareketli</td><td class="n">−0,23 [−0,39; −0,07] *</td><td class="n">−0,14 [−0,47; 0,27]</td></tr>
+<tr><td rowspan="2">Kurtarma ek gönderimi</td><td>saldırılı sabit</td><td class="n">−225 [−375; −57] *</td><td class="n">−78 [−236; 81]</td></tr>
+<tr><td>saldırılı hareketli</td><td class="n">−159 [−241; −72] *</td><td class="n">−48 [−190; 76]</td></tr>
+<tr><td>Yanlış alarm (puan)</td><td>saldırılı sabit</td><td class="n">+0,21 [0,10; 0,36] *</td><td class="n">−0,09 [−0,13; −0,05] *</td></tr>
+</table>
+<p class="cap">Tüm saldırılı vakalar birlikte: fz − rl@3 = +1,85 [0,69; 3,09]; GRU − rl@3 = −0,39 [−1,37; 0,57].</p>
+</div>
+
+<h2>5. Yorum</h2>
+<ol>
+  <li><b>fx kaynakları daha az harcıyor.</b> Teslim aynı ya da biraz daha yüksekken kanal meşguliyeti, havadaki trafik ve kurtarma ek gönderimi anlamlı biçimde düşük. Rota değişim hızı rl@3'ün altıda biri. Bunun nedeni öğrenilmiş histerezis: yeni komşu belirgin biçimde daha iyi değilse mevcut yol korunuyor.</li>
+  <li><b>Teslimdeki kazanç sabit ağdan geliyor.</b> Sabit ağda fx +2,0 puan önde (anlamlı); hareketli ağda +0,5 puan (anlamlı değil).</li>
+  <li><b>Kurtarma katmanı, sonraki atlama kararının etkisini küçültüyor.</b> Kurtarmasız testte (23 Aralık, ağ 501-524) fx, fz'nin <b>+5,5 puan</b> önündeydi. Kurtarma eklenince fark −0,6 puana indi. Yanlış komşu seçildiğinde kurtarma kaybı büyük ölçüde telafi ediyor. Bu yüzden karar mekanizmaları arasındaki fark 1-2 puanla sınırlı kaldı.</li>
+  <li><b>Öğrenmesiz fz, rl@3'ten iyi.</b> En büyük fark sinkhole'da: sabit ağda 81,3'e karşı 75,4. Bu ağlarda ve bu kurtarma yığınıyla RL'nin teslime ek katkısını gösteremedik. Ekibin önceki bulgusuyla da uyumlu: kural 1-3 testlerinde de RL ve bulanık katkısı teslimde anlamlı çıkmamıştı.</li>
+  <li><b>Flood ve jam bütün yöntemler için açık sorun.</b> Hareketli ağda teslim %50-55, p95 yaklaşık 0,9-1 s. Burada darboğaz yönlendirme kararı değil, kanalın kendisi. Hangi komşu seçilirse seçilsin hava tıkalı.</li>
+  <li><b>Gecikme hedefi bu ağlarda tutmadı.</b> Saldırısız hareketli ağda p95 dört yöntemde de 55-63 ms. Geliştirme ağlarında tutan 50 ms hedefi bu ağlarda tutmadı. Hedefin genellenebilirliği ayrıca incelenmeli.</li>
+  <li><b>Güvenlik tarafında karışık tablo.</b> fx saldırganı daha çok işaretliyor (%13'e karşı %5). Yanlış alarmı biraz daha yüksek (%0,4), ama yine çok düşük. Saldırgana yönlendirilen karar payında en iyisi GRU.</li>
+</ol>
+
+<h2>6. Sınırlar</h2>
+<ul>
+  <li><b>Platform:</b> Bu test macOS'ta (clang) yapıldı. Ekibin sonuçları Ubuntu'da (gcc). Simülatör iki platformda da belirlenimci, ama sonuçlar bit düzeyinde aynı değil; aynı koşuda 1-2 puanlık fark görüldü. Yöntemler arasındaki karşılaştırma aynı makinede yapıldığı için geçerli. Sayılar Ubuntu tablolarıyla birebir karşılaştırılmamalı.</li>
+  <li><b>Ağ sayısı:</b> 18 ağ; güven aralıkları 1-2 puan genişliğinde. Küçük farklar için güç sınırlı.</li>
+  <li><b>Ağ boyutu:</b> 50 düğüm, 3 akış, 100 kbit/s. Daha yoğun trafik ve daha büyük ağlar test edilmedi.</li>
+  <li><b>Eğitim:</b> fx ve rl@3 kurtarmasız eğitildi; kurtarmayla birlikte eğitim bu testte yer almadı.</li>
+  <li><b>Ek bulgu:</b> "fz, rl@3'ten iyi" sonucu önceden yazılmış bir kuralın parçası değil; ek analiz olarak bildiriliyor.</li>
+</ul>
+
+<h2>7. Sonraki adımlar (öneri)</h2>
+<ol>
+  <li><b>RL'yi kaynak tahsisine yöneltmek.</b> Şu an sabit olan kurtarma deneme sayısı, düğüm başı gönderim hızı, MAC deneme sınırı ve paket yaşı sınırı, kanal durumuna göre öğrenilsin. Aday yöntem: düğüm başına dağıtık ve çevrimiçi bulanık Q-öğrenme. Kurallar bulanık olur, kuralların sonuçları çalışırken TD güncellemesiyle öğrenilir. Hedef, flood ve jam altında teslim ve gecikme.</li>
+  <li><b>Kurtarmayla birlikte eğitim.</b> Eğitim betiği fx, yeni saldırı sahneleri (sinkhole, tamper, flood, jam, aç-kapa) ve kb için hazır, ancak henüz koşulmadı.</li>
+  <li><b>Gecikme hedefi.</b> Hareketli ağdaki p95 kuyruğunun kaynağı (MAC tekrarları, bağlantı kopmaları) 801-818 dışındaki ağlarda incelenmeli.</li>
+  <li><b>Ekip kararı.</b> Ana aday olarak rl@3 mü, fz mi kullanılacağı, bu bulgu ve ekibin T2/T3 sonuçlarıyla birlikte değerlendirilmeli.</li>
+</ol>
+
+<h2>Ek: Yeniden üretim</h2>
+<p>Dal: <code>fx-kurtarma-tum-olcutler</code>. Başarı kuralı: <code>MANET-Lab/experiments/yayin/BASARI_KURALI.md</code> (Kural 6). Değerlendirme: <code>karar_k6.py</code>, <code>karar_kb.py</code>, <code>ozet_tum.py</code>.
+Ham veriler: <code>MANET-Lab/results/fxk_dev_20261227/</code>, <code>kb_dev_20261227/</code>, <code>kural6_801_20261227/</code>.
+Simülatör: <code>KURT_OLCU=1 KURT_SALDIRI=1 bash experiments/yayin/build_kurtarma.sh</code>; koşturucu: <code>mac_kos.sh</code>.</p>
+
+</body>
+</html>
