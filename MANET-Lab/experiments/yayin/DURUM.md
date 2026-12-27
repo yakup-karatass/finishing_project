@@ -279,3 +279,14 @@ ot50/ot100/ot150 (gönderilenin yüzde kaçı 50/100/150 ms içinde geldi) yazar
   Fark d1000'e göre (36): teslim -1.17 [-2.12, -0.33], ort -26.7 ms, ot50 +5.3. `y3` teslim -3.2; `+u1` tek başına teslim +0.2 ama hareketli p95 108.
   Held-out yapılmadı; komutlar `DEVIR_TESTLER.md` T2/T3.
 - gec13 (flood/jam, 611-616, 64 koşu): `+u1+y4` - `d1000`: apdr -0.21 [-4.27, +3.53], ort -166 ms, p95 -565, ot50 +18. Teslim hâlâ düşük (hareketli fl/jm %59).
+
+## 27.12 held-out sonucu: `kurt:rl@3+s3+l20+d1000+u1+y4` (T2 288 + T3 144 koşu, 0 hata, manetkurtarma13, 12 işçi)
+- T2 (701-712, 6 eski vaka), yeni - eski (`d1000`): teslim -1.51 [-2.77, -0.36], ort -19.8 ms, p95 -118 ms, ot50 +5.0.
+  - Saldırısız sabit: teslim 99.9 (eski 98.2), ort 9.0, p95 22.1. Saldırısız hareketli: teslim 96.5 (98.8), ort 15.0 (52.5), p95 57.9 (273). Hedef p95 <= 50 hareketlide 8 ms aşıldı (dev'de 49.2).
+  - Saldırılı hareketli teslim -3.64 [-6.71, -0.79], ort 18.7 (58.4).
+  - Aynı eklerle bulanık-yalnız (`kurt:fz+...+u1+y4`) teslimde +1.38 [+0.34, +2.51] daha iyi (hareketli saldırılı +3.19); GRU -0.40 [-1.64, +0.90]. Kural 2 (RL katkısı) geçmiyor; RL bu koşulda bulanık-yalnızdan kötü.
+- T3 (701-706, 12 yeni saldırı), yeni - eski: teslim -2.99 [-5.75, -0.22], ort -80.5 ms, p95 -332 ms, ot50 +7.9.
+  - Kazanç: jam (sabit 55.1 -> 59.6, hareketli 26.4 -> 35.0), sabit flood 75.9 -> 78.7; gecikme her saldırıda düştü (hareketli flood 382 -> 168 ms).
+  - Kayıp: tamper (sabit 94.3 -> 85.9, hareketli 94.4 -> 85.6), sinkhole (83.3 -> 75.5, 88.9 -> 83.8), hareketli karışık 94.5 -> 88.0, on-off -3/-5, hareketli flood 55.7 -> 48.2.
+  - Olası neden (test edilmedi): `y4` daha çok bağlantı kaybı bildirir, kurtarma gönderimleri artar ve `l20` hız sınırına ya da kötü komşuya takılır; `u1` boşalttığı çerçeveleri de kurtarma bütçesinden yollar.
+- Held-out'a bakılarak ayar yapılmadı. Sonraki ayar (tamper/sinkhole kaybı) yalnız geliştirme ağlarında.

@@ -189,3 +189,18 @@ Sonuç: aday flood/jam altında teslimi bozmuyor, gecikmeyi 2-5 kat düşürüyo
 - `pkill -f` desenini kendi komut satırını eşleştirmeyecek biçimde yaz (ör. `gec4[.]jsonl`).
 - `delay` ortalaması yalnız teslim edilen paketlerin ortalamasıdır; kayıplar görünmez. Her zaman teslimle birlikte oku.
 - `y` seçeneği `core/models/network.py` içindeki `mac_retry` alanını kullanır; eski ikililer bu alanı yok sayar.
+
+## 9. Held-out sonuçları (27.12, T2 ve T3 tamamlandı)
+
+`results/yayin_20261217/olc_u.jsonl` (T2) ve `olc_u_saldiri.jsonl` (T3). Ayrıntı: `DURUM.md` "27.12 held-out sonucu".
+
+| Durum | Eski `d1000` teslim / ort / p95 | Yeni `+u1+y4` teslim / ort / p95 |
+|---|---|---|
+| Saldırısız sabit | 98.2 / 10.1 / 26.7 | 99.9 / 9.0 / 22.1 |
+| Saldırısız hareketli | 98.8 / 52.5 / 273 | 96.5 / 15.0 / 57.9 |
+| Saldırılı sabit (bh, gh) | 97.2 / 16.4 / 84 | 96.6 / 16.0 / 76 |
+| Saldırılı hareketli (bh, gh) | 95.0 / 58.4 / 325 | 91.4 / 18.7 / 90 |
+| 12 yeni saldırı (ortalama fark) | | teslim -3.0, ort -80 ms, p95 -332 ms |
+
+Açık işler: tamper ve sinkhole altında 5-9 puan kayıp (geliştirme ağlarında incelenmeli); bulanık-yalnız aynı eklerle
+Fuzzy-MAPPO'dan 1.4 puan iyi (kural 2 geçmiyor); hareketli saldırısız p95 58 ms (hedef 50).
